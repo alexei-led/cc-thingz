@@ -6,6 +6,8 @@ SKILL_EVAL_WORKSPACE ?= /tmp/cc-thingz-skill-eval-workspace
 SKILL_EVAL_INCLUDE ?= **
 SKILL_EVAL_TARGET ?=
 SKILL_EVAL_JUDGE ?= $(SKILL_EVAL_TARGET)
+SKILL_EVAL_BASE_URL ?= https://api.openai.com/v1
+SKILL_EVAL_API_KEY_ENV ?= OPENAI_API_KEY
 export SKILL_EVAL_TARGET SKILL_EVAL_JUDGE
 SKILL_EVAL_LOG_FORMAT ?= jsonl
 SKILL_EVAL_LOG_FILE ?= $(SKILL_EVAL_WORKSPACE)/events.jsonl
@@ -17,7 +19,7 @@ SKILL_EVAL_STRICT ?= 1
 SKILL_EVAL_CLI ?= $(shell if command -v agent-skills-eval >/dev/null 2>&1; then printf 'agent-skills-eval'; elif command -v bunx >/dev/null 2>&1; then printf 'bunx agent-skills-eval'; elif command -v fnm >/dev/null 2>&1; then printf 'fnm exec --using $(NODE_VERSION) -- npx --yes agent-skills-eval'; else printf 'npx --yes agent-skills-eval'; fi)
 PLUGIN_EVAL_ROOT ?= /tmp/cc-thingz-plugin-eval-root
 PLUGIN_EVAL_PACKAGE ?=
-PLUGIN_EVAL_JUDGE ?= haiku
+PLUGIN_EVAL_JUDGE ?=
 PLUGIN_EVAL_MAX_COST ?= 1.00
 
 # --- Lint ---
@@ -101,7 +103,7 @@ skill-evals: skill-evals-prepare ## Run paid Agent Skills evals and print fix-fo
 	if [ -f .env ]; then set -a; . ./.env; set +a; fi; \
 	test -n "$${SKILL_EVAL_TARGET:-}" || { echo "SKILL_EVAL_TARGET missing" >&2; exit 2; }; \
 	test -n "$${SKILL_EVAL_JUDGE:-}" || SKILL_EVAL_JUDGE="$$SKILL_EVAL_TARGET"; \
-	test -n "$${OPENAI_API_KEY:-}" || { echo "OPENAI_API_KEY missing"; exit 2; }; \
+	test -n "$$(printenv "$(SKILL_EVAL_API_KEY_ENV)")" || { echo "$(SKILL_EVAL_API_KEY_ENV) missing" >&2; exit 2; }; \
 	mkdir -p $(SKILL_EVAL_WORKSPACE); \
 	baseline_flag=""; \
 	if [ "$(SKILL_EVAL_BASELINE)" != "0" ]; then baseline_flag="--baseline"; fi; \
@@ -113,8 +115,8 @@ skill-evals: skill-evals-prepare ## Run paid Agent Skills evals and print fix-fo
 		$$baseline_flag \
 		--target "$$SKILL_EVAL_TARGET" \
 		--judge "$$SKILL_EVAL_JUDGE" \
-		--base-url https://api.openai.com/v1 \
-		--api-key-env OPENAI_API_KEY \
+		--base-url "$(SKILL_EVAL_BASE_URL)" \
+		--api-key-env "$(SKILL_EVAL_API_KEY_ENV)" \
 		--concurrency $(SKILL_EVAL_CONCURRENCY) \
 		--log-format $(SKILL_EVAL_LOG_FORMAT) \
 		--log-file $(SKILL_EVAL_LOG_FILE) \
@@ -138,9 +140,10 @@ plugin-evals-prepare: ## Build a temp `claude plugin eval` tree for PLUGIN_EVAL_
 		--package $(PLUGIN_EVAL_PACKAGE) --out $(PLUGIN_EVAL_ROOT)/$(PLUGIN_EVAL_PACKAGE)
 
 plugin-evals: plugin-evals-prepare ## Run claude plugin eval (paid) for PLUGIN_EVAL_PACKAGE=<name>; pass EXTRA_ARGS for --case/--tag/etc
+	@test -n "$(PLUGIN_EVAL_JUDGE)" || { echo "set PLUGIN_EVAL_JUDGE=<model>" >&2; exit 2; }
 	claude plugin eval $(PLUGIN_EVAL_ROOT)/$(PLUGIN_EVAL_PACKAGE) \
 		--ablation with-without --trust-plugin \
-		--judge-model $(PLUGIN_EVAL_JUDGE) \
+		--judge-model "$(PLUGIN_EVAL_JUDGE)" \
 		--max-cost-usd $(PLUGIN_EVAL_MAX_COST) \
 		$(EXTRA_ARGS)
 

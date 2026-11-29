@@ -1,8 +1,11 @@
 {
   "frontmatterPatch": {
-    "tools": ["Read", "Grep", "Glob", "LS"],
-    "model": "inherit",
-    "modelRouting": "auto",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "LS"
+    ],
     "color": "cyan"
   }
 }

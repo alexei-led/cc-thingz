@@ -66,8 +66,8 @@ These follow the agentskills.io specification:
 - State each rule once. The body does not restate the description's NOT-for
   list. Required checks appear once; after they pass, repeat them only after a
   change or failure.
-- Name no specific model versions. Put a tier alias (`inherit`, `sonnet`,
-  `haiku`) in a sidecar only where the harness needs a value.
+- Do not set model, provider, routing, or effort in shipped skill or agent
+  metadata. Let the session or user-configured router select them.
 - Headers, lists, and code blocks carry structure. Use a table when it is the
   clearest form.
 - Specify an output shape only when a consumer parses it or when readers

@@ -140,7 +140,9 @@ Supported assertion types: `tool-called`, `tool-not-called`, `tool-arg-equals`, 
 
 ## Local commands
 
-Set `SKILL_EVAL_TARGET` to an available OpenAI model before running paid evals.
+Set `SKILL_EVAL_TARGET` to an available model before running paid evals.
+The endpoint defaults to OpenAI; set `SKILL_EVAL_BASE_URL` and
+`SKILL_EVAL_API_KEY_ENV` for another OpenAI-compatible provider.
 The judge uses that model unless `SKILL_EVAL_JUDGE` is set. CI reads the
 repository variable `SKILL_EVAL_TARGET`; if it is unset, the advisory eval
 reports a warning instead of calling a model.
@@ -288,7 +290,7 @@ the exact frontmatter shape before hand-writing a case.
 ```bash
 make plugin-evals-prepare PLUGIN_EVAL_PACKAGE=git-flow   # free: copies dist/claude/<package>,
                                                            # layers evals/ from tests/plugin-evals/
-make plugin-evals PLUGIN_EVAL_PACKAGE=git-flow            # paid: claude plugin eval against the copy
+make plugin-evals PLUGIN_EVAL_PACKAGE=git-flow PLUGIN_EVAL_JUDGE=<model> # paid
 ```
 
 `scripts/evals/prepare-plugin-evals.py --package <name> --out <dir>` copies the built
@@ -298,7 +300,7 @@ prompts and graders out of `dist/` and out of released plugin packages. Run
 `--inventory` to see which packages/skills currently have fixtures without writing
 anything.
 
-`make plugin-evals` always sets `--max-cost-usd` (`PLUGIN_EVAL_MAX_COST`, default
+`make plugin-evals` requires an explicit `PLUGIN_EVAL_JUDGE` and always sets `--max-cost-usd` (`PLUGIN_EVAL_MAX_COST`, default
 `1.00`) and `--ablation with-without`; pass `EXTRA_ARGS='--case ... --runs ...'` to
 narrow a run. One package per targeted run, with a fresh `PLUGIN_EVAL_ROOT` when
 comparing before/after — `claude plugin eval`'s own `--json`/`--report` flags cover
