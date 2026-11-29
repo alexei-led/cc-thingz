@@ -428,19 +428,9 @@ def test_generated_agent_frontmatter_preserves_target_envelopes() -> None:
     assert _metadata("dist/claude/dev-flow/agents/reviewer.md") == {
         "color": "cyan",
         "description": source_description,
-        "model": "inherit",
-        "modelRouting": "auto",
         "name": "reviewer",
         "tools": ["Read", "Grep", "Glob", "LS"],
     }
-    claude_models = {
-        "dev-flow/agents/engineer.md": "inherit",
-        "discovery/agents/runner.md": "haiku",
-    }
-    for path, model in claude_models.items():
-        metadata = _metadata(f"dist/claude/{path}")
-        assert metadata["model"] == model
-        assert metadata["modelRouting"] == "auto"
     assert _metadata("dist/claude/discovery/agents/runner.md")["tools"] == [
         "Read",
         "Grep",
@@ -1168,3 +1158,42 @@ def test_release_doctor_runs_without_checkout(
         ]
         assert len(versions) == len(PACKAGE_IDS)
         assert all(item["status"] == "passed" for item in versions)
+
+
+def test_shipped_agent_and_skill_metadata_does_not_select_models() -> None:
+    forbidden = {
+        "model",
+        "modelRouting",
+        "provider",
+        "thinking",
+        "effort",
+        "model_provider",
+        "model_reasoning_effort",
+        "fallbackModels",
+    }
+    source_files = [
+        *REPO_ROOT.glob("src/agents/*.md"),
+        *REPO_ROOT.glob("src/skills/*/SKILL.md"),
+    ]
+    generated_files = [
+        *REPO_ROOT.glob("dist/**/agents/*.md"),
+        *REPO_ROOT.glob("dist/**/skills/*/SKILL.md"),
+    ]
+    for path in source_files + generated_files:
+        metadata = frontmatter.load(path).metadata
+        assert not (forbidden & metadata.keys()), (
+            f"{path}: {forbidden & metadata.keys()}"
+        )
+
+    for path in REPO_ROOT.glob("src/**/.agentbundler/targets/*.json"):
+        patch = json.loads(path.read_text()).get("frontmatterPatch", {})
+        assert not (forbidden & patch.keys()), f"{path}: {forbidden & patch.keys()}"
+
+    for path in [
+        *REPO_ROOT.glob(".codex/agents/*.toml"),
+        *REPO_ROOT.glob("dist/**/agents/*.toml"),
+    ]:
+        metadata = tomllib.loads(path.read_text())
+        assert not (forbidden & metadata.keys()), (
+            f"{path}: {forbidden & metadata.keys()}"
+        )

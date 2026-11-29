@@ -1,12 +1,20 @@
 {
   "frontmatterPatch": {
     "tools": [
-      "Read", "Edit", "Write", "Bash", "Grep", "Glob", "LS",
-      "Bash(ctx7 *)", "Bash(npx ctx7@latest *)", "Bash(bunx ctx7@latest *)"
+      "Read",
+      "Edit",
+      "Write",
+      "Bash",
+      "Grep",
+      "Glob",
+      "LS",
+      "Bash(ctx7 *)",
+      "Bash(npx ctx7@latest *)",
+      "Bash(bunx ctx7@latest *)"
     ],
-    "model": "inherit",
-    "modelRouting": "auto",
     "color": "green",
-    "skills": ["looking-up-docs"]
+    "skills": [
+      "looking-up-docs"
+    ]
   }
 }

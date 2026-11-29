@@ -8,6 +8,26 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.4.0] - 2026-11-29
+
+### Changed
+
+- Shipped agents and skills no longer select a model or effort. Claude Code
+  agents use session or router policy; the runner no longer defaults to Haiku.
+  Pi agents continue to respect user and project overrides.
+- Paid plugin evals require an explicit `PLUGIN_EVAL_JUDGE`. Skill evals accept
+  a configurable OpenAI-compatible endpoint and API key environment variable.
+
+### Upgrade
+
+- After updating, review any existing subagent model overrides if agents still
+  use a different model from the session. This package does not change user
+  settings. Set `PLUGIN_EVAL_JUDGE` before running `make plugin-evals`.
+
+[Changes since v8.3.0](https://github.com/alexei-led/cc-thingz/compare/v8.3.0...v8.4.0)
+
+
+
 ## [8.3.0] - 2026-11-23
 
 

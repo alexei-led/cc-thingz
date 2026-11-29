@@ -26,7 +26,7 @@ package-owned paths. Gemini is retired.
 `TaskCreate`, `TodoWrite`, `mcp__*` tool IDs, `` !`cmd` `` preprocessor
 backticks, and `${CLAUDE_*}` variables. Put them in the target sidecar, along
 with target-only frontmatter such as `allowed-tools`, `context`,
-`user-invocable`, and `model`.
+`user-invocable`. Do not set model selection or effort in shipped metadata.
 
 Sidecar fields are `frontmatterPatch`, `bodyPatch`, `files`, and
 `deletedFiles`. `bodyPatch.mode` is one of:

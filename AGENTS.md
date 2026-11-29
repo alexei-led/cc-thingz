@@ -65,7 +65,7 @@ Three roles plus a utility lane. A role is a capability envelope plus a reasonin
 
 Envelope enforcement differs by target:
 
-- Claude: hard `tools:` allowlist. `engineer` and `reviewer` use `model: inherit`; `runner` uses `haiku`. All three set `modelRouting: auto`, which lets a model router pick the model at spawn; without a router, Claude Code ignores the key and `model` applies.
+- Claude: hard `tools:` allowlist. Agents omit model and routing metadata; the session or configured router selects the model.
 - Codex: `sandbox_mode: read-only` on every shipped profile. Profiles carry no model or effort because Agent Bundler does not render those fields; `engineer` is excluded by package policy.
 - Pi: sidecar `tools` lists plus body directives; `advisor` and `runner` rely on the directive to keep `bash` read-only.
 - Copilot, Cursor, Grok: portable artifacts without a cc-thingz runtime envelope.
@@ -74,7 +74,7 @@ Envelope enforcement differs by target:
 
 - Keep `engineer` the sole mutator. Override the model for one call instead of adding a cheaper engineer role.
 - Role descriptions omit "Use proactively" because the orchestrator selects them to pair with a skill. `runner` opts in because it is a utility lane.
-- Keep Pi agent frontmatter model-agnostic: no `model` or `thinking` keys. Users set model policy in `~/.pi/agent/settings.json` or `.pi/settings.json`. Retry and model-switch policy is in [docs/pi-extensions.md](docs/pi-extensions.md#models-and-retries).
+- Keep shipped agents and skills model-agnostic: no model, provider, routing, or effort metadata. Users set model policy in their session or router. Retry and model-switch policy is in [docs/pi-extensions.md](docs/pi-extensions.md#models-and-retries).
 - Cross-tool routing policy belongs in the chezmoi-managed top-level `CLAUDE.md`; repo role boundaries and package rules belong here.
 
 ## Repository rules
