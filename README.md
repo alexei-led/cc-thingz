@@ -77,6 +77,14 @@ metadata.
 | Grok Build     | `dist/grok/<package>/`    | Marketplace packages, agents, and hooks               |
 | Gemini CLI     | none                      | Retired                                               |
 
+## Model selection
+
+Shipped agents and skills do not select a model or effort. Your session,
+provider configuration, and optional router control selection. In Claude Code,
+the runner no longer defaults to Haiku; without a router or subagent override,
+it follows Claude Code's model precedence. For Pi subagent overrides and
+retries, see [Models and retries](docs/pi-extensions.md#models-and-retries).
+
 ## Release packages
 
 `agbun package --root . --out DIR` creates deterministic, target-native release

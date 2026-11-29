@@ -74,6 +74,12 @@ review, test, documentation, and spec-flow skills.
 
 ## Models and retries
 
+The shipped Pi agents omit model and thinking settings. pi-subagents selects
+the parent session's model unless a user or project default, agent override,
+provider-scoped override, or per-run selection takes precedence. Existing user
+overrides are not removed by an upgrade; inspect your settings if children
+continue using a different model. The package does not manage those settings.
+
 This guidance applies to current pi-subagents releases with the single-model
 launch contract. Install the current `pi-subagents` release rather than pinning
 an exact version; older releases that still support `fallbackModels` need their
