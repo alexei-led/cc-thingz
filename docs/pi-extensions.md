@@ -70,7 +70,7 @@ cc-thingz.runner
 Use `cc-thingz.reviewer` when the builtin `pi-subagents` reviewer is also
 loaded. The unqualified `reviewer` name is ambiguous in that configuration.
 The Pi reviewer is read-only, inherits project instructions, and exposes the
-review, test, documentation, and spec-flow skills.
+review, test, and documentation skills.
 
 ## Models and retries
 

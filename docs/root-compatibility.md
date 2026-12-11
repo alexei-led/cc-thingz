@@ -39,7 +39,7 @@ For a checkout under development:
 claude plugin marketplace add "$PWD"
 ```
 
-Adding a marketplace exposes its packages; it does not install all seven. Use
+Adding a marketplace exposes its packages; it does not install all six. Use
 `/plugin` or install the required IDs as `<package>@cc-thingz`.
 
 ### Codex CLI

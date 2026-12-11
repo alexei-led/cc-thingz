@@ -8,6 +8,13 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+### Removed
+
+- The `spec-flow` package: the `spec-flow` skill, its `specctl` helper, the
+  `.spec/` status report in the SessionStart hook, and the `spec-dev`
+  migration hint in `installation-doctor`. v8.4.0 is the last release that
+  ships it.
+
 ## [8.4.0] - 2026-11-29
 
 ### Changed

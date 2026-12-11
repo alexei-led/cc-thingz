@@ -25,7 +25,6 @@ PACKAGE_IDS = {
     "git-flow",
     "infra-ops",
     "programming",
-    "spec-flow",
 }
 ARCHIVE_NAMES = {
     f"alexei-led-cc-thingz-{target}.tar.gz" for target in TARGETS if target != "pi"
@@ -397,7 +396,7 @@ def test_generated_target_inventory_matches_supported_contract() -> None:
     source_skills = {
         path.parent.name for path in (REPO_ROOT / "src/skills").glob("*/SKILL.md")
     }
-    assert len(source_skills) == 28
+    assert len(source_skills) == 27
     assert f"skills-{len(source_skills)}-green" in (REPO_ROOT / "README.md").read_text()
 
     for target in TARGETS:
@@ -476,7 +475,7 @@ def test_generated_agent_frontmatter_preserves_target_envelopes() -> None:
     reviewer_metadata = _metadata("dist/pi/agents/reviewer.md")
     assert reviewer_metadata["inheritProjectContext"] is True
     assert reviewer_metadata["skills"] == (
-        "reviewing-code, improving-tests, documenting-code, spec-flow"
+        "reviewing-code, improving-tests, documenting-code"
     )
 
     for role in ("reviewer", "runner"):

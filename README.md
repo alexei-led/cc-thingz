@@ -3,7 +3,7 @@
 [![CI](https://github.com/alexei-led/cc-thingz/actions/workflows/ci.yml/badge.svg)](https://github.com/alexei-led/cc-thingz/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Targets](https://img.shields.io/badge/targets-6-00897B)](agentbundle.json)
-[![Skills](https://img.shields.io/badge/skills-28-green)](src/skills/)
+[![Skills](https://img.shields.io/badge/skills-27-green)](src/skills/)
 [![Agent Bundler](https://img.shields.io/badge/Agent_Bundler-required-00897B)](https://github.com/alexei-led/agentbundler)
 
 Portable skills, agents, hooks, and Pi-native extensions for Claude Code, Codex
@@ -153,7 +153,7 @@ grok plugin marketplace add alexei-led/cc-thingz
 pi install git:github.com/alexei-led/cc-thingz
 ```
 
-Marketplace registration exposes the seven cc-thingz packages; install the
+Marketplace registration exposes the six cc-thingz packages; install the
 required package IDs separately. Pi loads the aggregate package. Cursor uses
 the root `.cursor-plugin/marketplace.json` through Cursor Marketplace rather
 than a plugin-management CLI.
