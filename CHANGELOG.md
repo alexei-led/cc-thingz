@@ -8,12 +8,23 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.5.0] - 2026-12-11
+
 ### Removed
 
 - The `spec-flow` package: the `spec-flow` skill, its `specctl` helper, the
   `.spec/` status report in the SessionStart hook, and the `spec-dev`
   migration hint in `installation-doctor`. v8.4.0 is the last release that
   ships it.
+
+### Upgrade
+
+- If you installed `spec-flow`, uninstall it after upgrading. It has no release
+  after v8.4.0, so an installed copy gets no further fixes. To keep using it,
+  stay on v8.4.0. Existing `.spec/` directories in your projects are not
+  touched.
+
+[Changes since v8.4.0](https://github.com/alexei-led/cc-thingz/compare/v8.4.0...v8.5.0)
 
 ## [8.4.0] - 2026-11-29
 
