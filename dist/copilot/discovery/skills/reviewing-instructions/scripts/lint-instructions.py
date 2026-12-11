@@ -255,9 +255,7 @@ def _ignored(path: Path) -> bool:
     parts = set(path.parts)
     if parts & IGNORE_DIRS:
         return True
-    return any(
-        part.startswith(".") and part not in {".spec"} for part in path.parts[1:]
-    )
+    return any(part.startswith(".") for part in path.parts[1:])
 
 
 def _extract_markdown_refs(base_dir: Path, body: str) -> set[Path]:

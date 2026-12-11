@@ -3,7 +3,7 @@ description: Read-only adversarial evaluator — reviews, audits, or evaluates e
 inheritProjectContext: true
 name: reviewer
 package: cc-thingz
-skills: reviewing-code, improving-tests, documenting-code, spec-flow
+skills: reviewing-code, improving-tests, documenting-code
 tools: read, grep, find, ls, contact_supervisor
 ---
 

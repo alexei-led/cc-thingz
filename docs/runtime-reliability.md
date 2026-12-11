@@ -110,8 +110,6 @@ routing prompts are fixtures, not proof of native selection accuracy. See
   `PLAYWRIGHT_SKILL_NO_SANDBOX=1` is explicitly set for an environment requiring it.
 - BigQuery dry-run reports bytes by default. Monetary estimates require an explicit
   `--price-per-tib`; `--max-bytes` and `--max-usd` are noninteractive thresholds.
-- specctl rejects blocked tasks and preserves the original session on repeated
-  start. Its completion text remains human/agent evidence, not attestation.
 
 ## Real-project verification
 

@@ -72,7 +72,6 @@ TEST_FAST_IGNORE = \
 	--ignore=tests/test_setup_worktree_layout.py \
 	--ignore=tests/test_commit_state_script.py \
 	--ignore=tests/test_root_compatibility.py \
-	--ignore=tests/test_specctl.py \
 	--ignore=tests/test_js_tools.py \
 	--ignore=tests/test_validate_hooks.py \
 	--ignore=tests/test_generate_release_notes.py

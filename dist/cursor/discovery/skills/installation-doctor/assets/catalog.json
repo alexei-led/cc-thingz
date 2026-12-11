@@ -174,18 +174,5 @@
         "SKILL.md"
       ]
     }
-  },
-  "spec-flow": {
-    "skills": [
-      "spec-flow"
-    ],
-    "skill_targets": {},
-    "resources": {
-      "spec-flow": [
-        "SKILL.md",
-        "scripts/specctl",
-        "scripts/specctl.py"
-      ]
-    }
   }
 }

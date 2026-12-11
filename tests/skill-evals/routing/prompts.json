@@ -368,7 +368,7 @@
     {
       "id": "external-plan-controller",
       "language": "en",
-      "prompt": "Use exec-plan to resume implementation; do not create .spec files.",
+      "prompt": "Use exec-plan to resume implementation.",
       "required": [],
       "allowed": []
     },

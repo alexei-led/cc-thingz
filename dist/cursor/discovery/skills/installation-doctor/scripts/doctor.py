@@ -27,7 +27,6 @@ class CheckResult(TypedDict):
 OBSOLETE = {
     "dev-tools": ["discovery", "git-flow"],
     "dev-workflow": ["dev-flow"],
-    "spec-dev": ["spec-flow"],
     "go-dev": ["programming"],
     "py-dev": ["programming"],
     "python-dev": ["programming"],

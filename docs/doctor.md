@@ -79,7 +79,6 @@ cannot tell you which copies are loaded. The doctor never deletes them.
 
 - `dev-tools` → `discovery` and `git-flow`.
 - `dev-workflow` → `dev-flow`.
-- `spec-dev` → `spec-flow`.
 - `go-dev`, `py-dev`, `python-dev`, `rust-dev`, `ts-dev`, `typescript-dev`,
   `web-dev` → `programming`.
 - `test-e2e`, `browser-automation` → `browser`.

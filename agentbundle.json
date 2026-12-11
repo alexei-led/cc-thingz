@@ -86,8 +86,7 @@
       ".agentbundler/packages/discovery.json",
       ".agentbundler/packages/git-flow.json",
       ".agentbundler/packages/infra-ops.json",
-      ".agentbundler/packages/programming.json",
-      ".agentbundler/packages/spec-flow.json"
+      ".agentbundler/packages/programming.json"
     ]
   }
 }
