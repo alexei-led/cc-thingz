@@ -49,7 +49,3 @@ Read the workflow steps and scripts for the operation that actually creates or u
 3. Before mutating, back up the current title, body, and publication state (draft, prerelease, and latest flags) somewhere durable.
 4. Apply the repair through the owning workflow's repair path. With no workflow owner, use `gh release edit "$TAG" --repo owner/name --title "$TAG" --notes-file "$NOTES_FILE"`.
 5. Read the release back and verify its tag, exact title, body, and assets. A successful command is not proof of the published result.
-
-## Optional release guard
-
-The packaged pre-tool `release-guard` hook runs only when `HOOK_RELEASE_GUARD=1`. It checks direct `gh release create` and `gh release edit` forms against the notes checker and permits read-only queries and `--dry-run`. It is not authorization and not a shell parser: wrappers, aliases, nested shells, scripts, and other publishers are outside its scope.

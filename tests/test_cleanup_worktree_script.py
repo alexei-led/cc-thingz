@@ -166,3 +166,33 @@ def test_reachable_pr_head_at_tip_autocleans_without_force(tmp_path: Path) -> No
     assert not worktree.exists()
     branches = git(repo, "branch", "--format=%(refname:short)").splitlines()
     assert branch not in branches
+
+
+def test_ignored_only_worktree_refuses_without_force_then_force_removes(
+    tmp_path: Path,
+) -> None:
+    """Regression: gitignored-only content is reported as ignored files, not
+    uncommitted changes, and still needs --force (user consent) to remove."""
+    repo = init_repo(tmp_path, "main")
+    (repo / ".gitignore").write_text(".venv/\n")
+    git(repo, "add", ".gitignore")
+    git(repo, "commit", "-m", "ignore")
+    branch = "ignored-only"
+    git(repo, "branch", branch)
+    worktree = create_worktree(repo, tmp_path, branch)
+    (worktree / ".venv").mkdir()
+    (worktree / ".venv" / "file").write_text("x\n")
+
+    refused = run([str(SCRIPT)], worktree)
+
+    assert refused.returncode == 1, refused.stdout
+    assert "only ignored files: .venv/" in refused.stdout
+    assert "dirty" not in refused.stdout
+    assert worktree.exists()
+
+    forced = run([str(SCRIPT), "--force"], worktree)
+
+    assert forced.returncode == 0, forced.stdout
+    assert not worktree.exists()
+    branches = git(repo, "branch", "--format=%(refname:short)").splitlines()
+    assert branch not in branches

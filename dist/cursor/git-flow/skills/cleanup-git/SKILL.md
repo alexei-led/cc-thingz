@@ -26,7 +26,7 @@ A branch or its worktree is a candidate when one of these holds:
 
 It prunes worktree registrations whose directory is gone (`git worktree prune`) before listing, so a stale entry does not keep its branch forever. It removes a detached worktree when its HEAD is merged or squash-merged into the base and the tree is clean; an unmerged, dirty, locked, or current detached worktree stays.
 
-It skips the current worktree, current branch, base, and `main`/`master`/`trunk`/`develop`/`dev`. It keeps locked worktrees and worktrees with tracked, untracked, or ignored files, or unknown status. It keeps candidates with ahead commits or unknown ahead counts unless `--force --branch <name>` is passed for one approved target. No proof prints `skip ... (active)`; do not treat that as proof of unmerged work.
+It skips the current worktree, current branch, base, and `main`/`master`/`trunk`/`develop`/`dev`. It keeps locked worktrees, unknown status, and worktrees with files. It reports `dirty` for tracked changes or untracked non-ignored files, and `only ignored files: <entries>` (such as `.venv/`, `node_modules/`) when gitignored files are all that remain; both need user consent to discard. It keeps candidates with ahead commits or unknown ahead counts unless `--force --branch <name>` is passed for one approved target. No proof prints `skip ... (active)`; do not treat that as proof of unmerged work.
 
 ## Workflow
 
@@ -39,9 +39,10 @@ Stop if the directory is not a git repo. If no base is found, ask for `--base <r
 ## Approved exceptions
 
 After explicit user consent, recheck the tip and file list. If either changed,
-ask again. For one worktree, use the using-git-worktrees cleanup script with
-`--force <branch>`. For a branch-only exception, or a hook-blocked direct
-cleanup, use the command-local marker:
+ask again. `--apply --force --branch <name>` removes that one target's worktree and
+branch even with unproven merge, ahead commits, uncommitted changes, or ignored
+files. The using-git-worktrees `cleanup-worktree.sh --force <branch>` wraps it.
+For a hook-blocked direct cleanup, use the command-local marker:
 
 ```bash
 git -c cc-thingz.cleanupApproved=<full-tip-oid> worktree remove --force <exact-path>
@@ -58,11 +59,4 @@ not cryptographic proof that the user approved; the hook is a mistake guard, not
 
 ## Output
 
-```text
-GIT CLEANUP
-Status: PREVIEW | APPLIED | BLOCKED
-Base: <ref>
-Remove: <branch/worktree> — <reason>
-Keep: <branch/worktree> — <reason and decision needed>
-Verification: <command> — pass/fail/not run
-```
+Report the status (preview, applied, or blocked), the base ref, each removed and kept branch or worktree with its reason (and the decision needed for kept ones), and the verification command with its result.
