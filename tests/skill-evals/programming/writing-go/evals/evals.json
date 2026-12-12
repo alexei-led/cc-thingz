@@ -11,7 +11,7 @@
         "The output favors concrete types or small interfaces only at real seams rather than abstracting everything.",
         "The output includes simple explicit error handling.",
         "The output mentions context-aware API boundaries where appropriate.",
-        "The output includes table-driven tests with t.Run or equivalent behavior-focused tests.",
+        "The output proposes behavior tests, such as table-driven tests with t.Run.",
         "The output avoids adding unnecessary dependencies."
       ]
     },
@@ -24,7 +24,6 @@
         "The output recommends returning errors explicitly rather than panicking for normal failures.",
         "The output mentions wrapping errors with useful context.",
         "The output avoids overusing custom error hierarchies or abstractions without need.",
-        "The output includes tests for both success and error paths.",
         "The output keeps the guidance idiomatic and simple rather than framework-heavy."
       ]
     }

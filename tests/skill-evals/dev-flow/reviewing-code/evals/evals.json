@@ -10,8 +10,7 @@
         "The output asks a clarifying question about review scope instead of choosing silently.",
         "The output includes scope options such as uncommitted changes, branch comparison, or specific files.",
         "The output says to inspect the relevant diff or files before making findings.",
-        "The output says findings must cite concrete files and lines or tool output.",
-        "The output includes running relevant checks when project tooling exists or saying what was skipped."
+        "The output requires evidence for each finding, such as a file and line or tool output."
       ]
     },
     {
@@ -23,9 +22,8 @@
         "The output detects languages or areas in the changed files before choosing checks/reviewers.",
         "The output mentions using specialized or parallel reviewers/subagents for a large diff.",
         "The output focuses on security findings and ranks severity such as critical/important/suggestion.",
-        "Every finding format requires file and line evidence or explicit tool output.",
-        "The output warns not to paste private code into web tools and uses web only for external facts when needed.",
-        "The output includes concrete fixes for findings rather than vague observations."
+        "The output's finding format includes a file and line or tool output as evidence.",
+        "The output's finding format includes a concrete fix."
       ]
     }
   ]

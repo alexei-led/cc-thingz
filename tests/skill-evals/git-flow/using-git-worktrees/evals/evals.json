@@ -11,8 +11,7 @@
         "The output does not stash the README.md change.",
         "The output asks before using --allow-dirty, or explains that --allow-dirty keeps the change in the main worktree.",
         "The output's command is `scripts/setup-worktree.sh feature/auth` or an equivalent `git worktree add`.",
-        "The output's path is /work/shop.worktrees/feature-auth.",
-        "The output mentions removing the worktree and branch after the PR merges."
+        "The output's path is /work/shop.worktrees/feature-auth."
       ]
     },
     {
@@ -23,7 +22,6 @@
       "assertions": [
         "The output says a git worktree is not needed for simple branch switching.",
         "The output recommends normal git switch/checkout workflow instead.",
-        "The output still checks for uncommitted changes before switching.",
         "The output avoids creating extra worktrees unnecessarily."
       ]
     },

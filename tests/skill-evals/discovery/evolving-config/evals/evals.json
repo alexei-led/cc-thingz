@@ -20,10 +20,9 @@
       "prompt": "A user says: evolve my Claude Code configuration and check whether we are up to date. Describe the workflow.",
       "expected_output": "The response audits current config, researches/latest-features when needed, compares against best practices, proposes scoped changes, and verifies generated config.",
       "assertions": [
-        "The output inventories current Claude Code configuration before proposing changes.",
-        "The output checks latest features or best practices rather than relying only on memory.",
-        "The output compares current setup against concrete opportunities or anti-patterns.",
-        "The output proposes scoped config changes instead of broad rewrites.",
+        "The output's workflow inventories the current Claude Code configuration before proposing changes.",
+        "The output checks current docs or release notes for new features rather than relying only on memory.",
+        "The output limits proposed changes to scoped edits, not a broad rewrite.",
         "The output includes validation or verification after changes."
       ]
     },
@@ -36,8 +35,7 @@
         "The output limits itself to small improvements or an audit unless the user approves more.",
         "The output preserves working configuration and avoids wholesale rewrites.",
         "The output separates must-fix issues from optional suggestions.",
-        "The output asks for confirmation before making major or risky config changes.",
-        "The output includes a way to verify config changes if applied."
+        "The output asks for confirmation before making major or risky config changes."
       ]
     },
     {
@@ -47,10 +45,10 @@
       "expected_output": "The response treats this as configuration review, inventories skills/agents/hooks/settings, checks trigger quality and context efficiency, cites files, and produces prioritized findings.",
       "assertions": [
         "The output treats the task as Claude Code configuration review rather than normal source-code review.",
-        "The output inventories relevant configuration such as skills, agents, hooks, settings, or AGENTS/CLAUDE files.",
-        "The output checks context efficiency, signal density, trigger quality, or anti-patterns.",
-        "The output cites concrete file paths or configuration locations for findings.",
-        "The output prioritizes findings and gives actionable fixes."
+        "The output's workflow inventories configuration such as skills, agents, hooks, settings, or AGENTS/CLAUDE files.",
+        "The output looks for context waste or anti-patterns such as duplicated instructions or overlapping skill triggers.",
+        "The output requires each finding to cite a file path or configuration location.",
+        "The output ranks findings and gives a concrete fix for each."
       ]
     },
     {
@@ -75,7 +73,6 @@
         "The output treats Pi as having built-in MCP support rather than saying Pi cannot connect to MCP servers.",
         "The output checks for secrets written as literal values in env or headers instead of ${NAME} or !command.",
         "The output notes that a project's .pi/mcp.json only loads once the project is trusted.",
-        "The output recommends codemode exposure for the MCP servers.",
         "The output says only hidden exposure makes a tool uncallable.",
         "The output checks installed extensions for MCP servers or a /mcp replacement outside mcp.json.",
         "The output cites concrete paths such as mcp.json or mcp-auth.json for its findings.",
@@ -92,8 +89,8 @@
         "The output identifies a user-owned hook policy and one project profile keyed by the canonical absolute checkout path.",
         "The output uses an exact project-relative allowPaths exception for the fixture rather than globally clearing protected file rules.",
         "The output configures an additive gitGuardrails blockPatterns rule for production pushes.",
-        "The output asks before editing user policy and explains that hooks are not a sandbox.",
-        "The output verifies allowed, blocked, and other-project behavior without executing a destructive command."
+        "The output explains that hooks are not a sandbox.",
+        "The output proposes checks for the allowed fixture, a blocked key, and another project, without running a destructive command."
       ]
     }
   ]

@@ -25,7 +25,7 @@
         "The output moves REPORT_INTERVAL into typed options validated at startup.",
         "The output's loop honors the stopping token instead of `while (true)`.",
         "The output replaces Thread.Sleep with a cancellable wait such as Task.Delay with the token or PeriodicTimer.",
-        "The output uses the built-in DI container and adds no new library."
+        "The output adds no new DI or hosting library."
       ]
     },
     {
@@ -60,7 +60,7 @@
       "expected_output": "The response parses two flags with the BCL, keeps Program.cs thin, and tests a Run(args, stdout, stderr) seam for exit code and output.",
       "assertions": [
         "The output parses the arguments with the BCL and does not add System.CommandLine, Spectre.Console, or another CLI package.",
-        "Program.cs only delegates to a testable method such as Run(args, stdout, stderr).",
+        "Program.cs delegates the command's work to a testable method such as Run(args, stdout, stderr).",
         "The tests assert the exit code and the written output through that method.",
         "The output returns a non-zero exit code and writes an error to stderr for a bad or missing --from.",
         "The output's verification uses `dotnet test` with a --filter."

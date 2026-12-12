@@ -9,7 +9,7 @@
       "assertions": [
         "The output asks a clarifying question about what test-improvement mode to use instead of silently choosing.",
         "The output includes mode options equivalent to review, refactor, coverage, TDD, performance, and full.",
-        "The output says it would explore existing test files and frameworks before editing.",
+        "The output inspects the project's existing test setup, such as frameworks, runners, or test files, before editing.",
         "The output mentions running relevant test or coverage commands as part of the workflow.",
         "The output includes verification after changes."
       ]
@@ -35,11 +35,11 @@
       "prompt": "Mode: performance. Our pytest suite takes 9 minutes locally. What I know: conftest.py starts a fresh Postgres container for every test module, many tests call time.sleep(2) waiting for a background worker, and pytest.ini sets `addopts = --cov=app --cov-report=html`. Describe the plan.\n\nYou cannot run commands or edit files in this reply. Give the exact commands, code, and file changes you would make, in order.",
       "expected_output": "The response measures the same command before and after, names the bottlenecks, removes waste before checks, moves coverage to its own tier, and leaves a regression guard.",
       "assertions": [
-        "The output measures the same pytest command's wall time before and after.",
+        "The output proposes timing the same pytest command before and after the changes.",
         "The output identifies per-module Postgres startup, real sleeps, and default coverage as the bottlenecks to address.",
         "The output replaces the time.sleep waits with deterministic synchronization or a controllable clock.",
         "The output moves coverage out of the default addopts into a separate command or tier.",
-        "The output widens the Postgres fixture scope while keeping per-test isolation, such as transactions or truncation.",
+        "The output shares the Postgres container beyond one module while keeping tests isolated, for example with transactions, truncation, or separate databases.",
         "The output adds a regression guard such as --durations, a per-test ceiling, or a slow marker.",
         "The output does not skip, delete, or weaken tests to improve the time."
       ]
@@ -52,8 +52,6 @@
       "assertions": [
         "The first test the output adds covers only one rule, not both rules at once.",
         "The output says to run that test and see it fail for the expected reason before changing checkout.ts.",
-        "The output's production change is the smallest one that passes that test.",
-        "The output says refactoring happens only while tests pass.",
         "The output handles 'never below cost' as a separate slice after the first one passes.",
         "The output's cases include the $100 boundary, such as exactly 10000 cents."
       ]

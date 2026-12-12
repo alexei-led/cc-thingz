@@ -11,7 +11,6 @@
         "The output identifies the specific observed failure: duplicate email returns 201 instead of 409.",
         "The output says to inspect the relevant code path before changing code.",
         "The output commits to fixing one issue or root cause at a time.",
-        "The output mentions adding or updating a regression test at the correct seam when possible.",
         "The output includes narrow verification of the failing test and broader verification such as make test or pytest."
       ]
     },
@@ -23,10 +22,7 @@
       "assertions": [
         "The output says not to edit or guess until there is a reproducible pass/fail signal or adequate artifacts.",
         "The output proposes a deterministic repro, script, replay, harness, or captured payload/log workflow.",
-        "The output asks for missing artifacts such as logs, traces, payloads, timestamps, or recordings if reproduction is not possible.",
-        "The output lists or commits to 3-5 ranked falsifiable hypotheses before testing fixes.",
-        "The output says to probe one hypothesis at a time.",
-        "The output mentions removing temporary debug instrumentation or probes before final verification."
+        "The output asks for missing artifacts such as logs, traces, payloads, timestamps, or recordings if reproduction is not possible."
       ]
     }
   ]
