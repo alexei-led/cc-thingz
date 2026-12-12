@@ -8,99 +8,66 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.6.0] - 2026-12-12
+
 ### Changed
 
-- The `test-runner` Stop hook now runs as a Python 3 standard-library script
-  (`hook.py`) instead of a 2,200-line Bash script. Supported languages and
-  runners, environment variables (`SKIP_TESTS`, `TEST_RUNNER_FULL`,
-  `TEST_RUNNER_TIMEOUT_SECS`, `TEST_RUNNER_DIFF_FALLBACK_LIMIT`,
-  `TEST_RUNNER_DEBUG`, `HOOK_PROJECT_FALLBACK`), output text, and the
-  always-exit-0 contract are unchanged. Package-script detection no longer
-  falls back to `node` or `bun` to read `package.json`.
-- `lint-instructions.py` moved to `src/skills/writing-skills/scripts/`. It now
-  also checks skill `name` length (at most 64) and match with its directory,
-  `description` length (at most 1024), and verification or thinking rituals
-  ("double-check", "think step by step", "think carefully", "take your time",
-  "re-read your answer"), and model versions (a model family name followed by a version number).
+- Skills and agents carry about 10% less instruction text: duplicated rules,
+  fixed report templates, re-verification steps, and advice current models
+  follow unprompted are gone. Each skill ends with one completion check of its
+  own. Approval rules and safety limits are unchanged.
 - Claude Code: 15 skills now load into the main conversation instead of a
-  forked subagent: the eight `writing-*` language skills, `brainstorming-ideas`,
-  `fixing-code`, `improving-tests`, `evolving-config`, `operating-infra`,
-  `configuring-git-hygiene`, and `committing-code`. A forked skill gets no
-  conversation history and cannot ask questions, so these skills now see the
-  task's context and can ask through `AskUserQuestion`. The language skills no
-  longer hand work to the `engineer` agent or pre-approve `Bash`, `Edit`, and
-  `Write`, and `operating-infra` no longer pre-approves every `Bash` command.
-- Claude Code: `reviewing-code` and `using-git-worktrees` still fork and no
-  longer list `AskUserQuestion`, which a forked subagent cannot use;
-  `browser-automation` no longer tells its fork to ask. A review with no scope
-  now covers uncommitted changes, or else the branch, and names the scope in
-  its report.
-- Skills carry fewer duplicated rules and fixed report templates: the
-  `documenting-code` style reference and the sentence-length, contraction, and
-  semicolon lint rules are gone, and language skills keep only linting policy
-  and non-overlapping testing guidance.
+  forked subagent, so they see the task's context and can ask questions: the
+  eight `writing-*` language skills, `brainstorming-ideas`, `fixing-code`,
+  `improving-tests`, `evolving-config`, `operating-infra`,
+  `configuring-git-hygiene`, and `committing-code`. They no longer pre-approve
+  `Bash`, `Edit`, or `Write`. `reviewing-code` and `using-git-worktrees` still
+  fork; a review with no scope covers uncommitted changes, else the branch.
+- The `test-runner` Stop hook is a Python 3 standard-library script instead of
+  Bash. Runners, environment variables, output, and the always-exit-0 contract
+  are unchanged; package-script detection no longer reads `package.json`
+  through `node` or `bun`.
+- `lint-instructions.py`, now in `writing-skills`, also checks skill `name` and
+  `description` limits, thinking and verification rituals, and model version
+  pins.
 - The Claude Code `runner` agent no longer allows `Bash(find*)`; use Glob.
-  Claude Code doc links in `evolving-config` point to `code.claude.com`.
-- Skills and agents carry about 10% less instruction text. Each skill ends with
-  one completion check specific to it instead of a shared generic line; fixed
-  report templates, standing delegation lines, re-verification steps, advice a
-  current model follows unprompted, and the "without write access" fallback
-  are gone. Approval rules, safety limits, and tool facts are unchanged. The
-  per-target agent envelope details moved from `AGENTS.md` to `CONTRIBUTING.md`.
-- `releasing-code` gives the commands for its tag and existing-release checks
-  (`git rev-parse "$TAG^{commit}"`, `gh release view`), and the Claude
-  `reviewing-code` skill picks uncommitted changes when `git status --porcelain`
-  prints anything.
 
 ### Removed
 
-- The `session-start` hook, which only printed the detected project type, and the
-  opt-in `release-guard` hook with its `HOOK_RELEASE_GUARD=1` switch, plus the
-  "Optional release guard" section of the `releasing-code` skill.
-- The `reviewing-instructions` skill, folded into `writing-skills`. Its review
-  procedure is now `references/review.md` in `writing-skills`, and the
-  weighted 0-10 scoring, caps, and calibration are gone: reviews report
-  pass/fail findings. `installation-doctor` flags an installed
-  `reviewing-instructions` skill and points to `writing-skills`.
+- The `session-start` hook, which only printed the project type, and the
+  opt-in `release-guard` hook.
+- The `reviewing-instructions` skill, folded into `writing-skills`
+  (`references/review.md`). Reviews report pass/fail findings instead of
+  weighted 0-10 scores, and `installation-doctor` flags a leftover install.
+- The `documenting-code` style reference and its sentence-length, contraction,
+  and semicolon lint rules.
 
 ### Fixed
 
-- `cleanup-git` and `cleanup-worktree.sh` reported a worktree that held only
-  gitignored files (`.venv`, `node_modules`, caches) as having uncommitted
-  changes. They now report `dirty` for tracked changes or untracked files and
-  `only ignored files: <entries>` otherwise. Removing a worktree with ignored
-  files still needs explicit consent (`--force --branch <name>`).
-- `cleanup-worktree.sh` now delegates to the `cleanup-git` script for one branch,
-  so merge proof and safety checks live in one place. `cleanup-git.sh --force
-  --branch <name>` now also removes that target's worktree when it holds
-  uncommitted or ignored files or its merge is unproven.
-
-- Skill commands that failed as written now run: the unscoped Maven `-Dtest`
-  line passes `-Dsurefire.failIfNoSpecifiedTests=false`, so modules without the
-  test no longer fail the build; the unscoped Gradle `--tests` line is marked
-  single-project; and `operating-infra` names `helm diff` as the helm-diff
-  plugin. `writing-go` now says `encoding/json/v2` is a standard package from
-  Go 1.27.
-- `check-links.py` and `lint-instructions.py` print usage for `--help` and exit 2
-  on an unknown flag. `check-links.py` exits 2 for a missing path instead of
-  reporting 0 broken links; `lint-instructions.py` no longer accepts `--model`.
+- Skill commands that failed as written: an unscoped Maven `-Dtest` failed
+  modules without the test (it now passes
+  `-Dsurefire.failIfNoSpecifiedTests=false`), the unscoped Gradle `--tests`
+  line works only in single-project builds and says so, `helm diff` is named as
+  the helm-diff plugin, and `encoding/json/v2` is standard from Go 1.27.
+- `check-links.py` reported 0 broken links for a missing path; it now exits 2.
+  It and `lint-instructions.py` print usage for `--help` and reject unknown
+  flags, including the unused `--model`.
+- `cleanup-git` reported a worktree holding only ignored files as dirty; it now
+  lists them as `only ignored files: …`. `cleanup-worktree.sh` delegates to it,
+  and `cleanup-git.sh --force --branch <name>` removes that one target's
+  worktree even with uncommitted or ignored files or an unproven merge.
 
 ### Upgrade
 
-- The Stop test runner needs `python3` 3.9 or newer on `PATH`. The Bash version
-  already required `python3` but accepted older releases. Bash is no longer
-  required for it.
-- The first Stop after upgrading in a session that already has saved test state
-  can rerun the focused tests once, because the change fingerprint format
-  changed.
-- If you set `HOOK_RELEASE_GUARD=1`, remove it: no hook reads it now, and direct
-  `gh release create` or `gh release edit` calls are no longer checked. Publish
-  releases by pushing the tag, as `CONTRIBUTING.md` describes.
-- If you installed `reviewing-instructions`, remove it and use `writing-skills`
-  for linting, auditing, and reviewing instruction files. Update any script or
-  permission rule that calls
-  `src/skills/reviewing-instructions/scripts/lint-instructions.py` to the
-  `writing-skills` path.
+- The Stop test runner needs `python3` 3.9 or newer on `PATH`; it no longer
+  needs Bash. The first Stop after upgrading may rerun the focused tests once
+  because the change fingerprint format changed.
+- If you set `HOOK_RELEASE_GUARD=1`, remove it: nothing checks
+  `gh release create` or `gh release edit` now.
+- If you installed `reviewing-instructions`, uninstall it and use
+  `writing-skills`. Point any script or permission rule that calls
+  `src/skills/reviewing-instructions/scripts/lint-instructions.py` at
+  `src/skills/writing-skills/scripts/lint-instructions.py`.
 
 ## [8.5.0] - 2026-12-11
 
