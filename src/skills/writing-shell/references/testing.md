@@ -15,7 +15,7 @@ shellspec                     # POSIX or multi-shell behavior
 
 ## Test Design
 
-- Drive the script through its entrypoint. Assert exit status, stdout, stderr, and changed files.
+- Drive the script through its entrypoint; assert exit status, stdout, stderr, and changed files.
 - Cover invalid input, a missing dependency, an unsafe path, and failure propagation.
-- Work in temp directories. Never touch the real home, git config, cloud, or system state.
-- Pin `PATH`, locale, env vars, and working directory so tests are deterministic. Use `PATH` fixtures to stub external commands.
+- Work in temp directories; do not touch the real home, git config, cloud, or system state.
+- Pin `PATH`, locale, env vars, and working directory; stub external commands with `PATH` fixtures.

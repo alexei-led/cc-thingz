@@ -8,7 +8,6 @@ git check-ignore -v <path>
 git ls-files <path>
 ```
 
-- Ignore build outputs, caches, local env files, editor files, and generated logs.
 - Keep source files, lockfiles, CI config, security config, and release artifacts tracked unless the repo already ignores them.
 - Use directory-specific patterns when a broad pattern would hide real source.
 

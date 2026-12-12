@@ -13,8 +13,7 @@ name the files and the risk.
 ## Applying
 
 - Apply only approved findings; leave opportunistic cleanup for a later audit.
-- Prefer small edits over rewrites, and keep secrets redacted.
-- Show a short diff summary and run the closest validation for the touched
-  config.
+- Keep secrets redacted.
+- Run the closest validation for the touched config.
 - If validation fails, revert the change unless the user asks to keep it, quote
   the failing line, and state the next safe action.

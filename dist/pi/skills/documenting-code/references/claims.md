@@ -1,7 +1,6 @@
 # Claims
 
-Use this reference to check each statement in a doc against its source. Docs
-that look correct often contain small false claims. Each class below produced
+Check each statement in a doc against its source. Each class below produced
 real errors in reviewed docs.
 
 ## Check against the source

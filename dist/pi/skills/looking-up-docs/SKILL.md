@@ -35,7 +35,7 @@ Stop at the first tier that grounds the answer.
   missing, incomplete, or version-mismatched. Issues, PR comments, blogs, and
   generated summaries are clues, not authority.
 - Tier 4, gap report: state the version needed versus found, what you tried,
-  and the safest next step. Do not fabricate syntax.
+  and the safest next step.
 
 If the request turns into a comparison, current-state, or release-behavior
 question, hand it to researching-web and offer a docs lookup for the chosen
@@ -43,8 +43,7 @@ library afterwards.
 
 ## Response
 
-Give the answer, not a transcript of the lookup, unless the user asks for the
-process. Include:
+Give the answer, not a transcript of the lookup. Include:
 
 1. Library and version, or `version unknown`.
 2. The tier that produced the answer and any fallback used.

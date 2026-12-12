@@ -33,7 +33,13 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   also checks skill `name` length (at most 64) and match with its directory,
   `description` length (at most 1024), and verification or thinking rituals
   ("double-check", "think step by step", "think carefully", "take your time",
-  "re-read your answer").
+  "re-read your answer"), and pinned model versions such as "Opus 5.5".
+- Skills and agents carry about 10% less instruction text. Each skill ends with
+  one completion check specific to it instead of a shared generic line; fixed
+  report templates, standing delegation lines, re-verification steps, advice a
+  current model follows unprompted, and the "without write access" fallback
+  are gone. Approval rules, safety limits, and tool facts are unchanged. The
+  per-target agent envelope details moved from `AGENTS.md` to `CONTRIBUTING.md`.
 
 ### Removed
 

@@ -4,16 +4,16 @@
 
 # TypeScript Development
 
-Follow the repository's TypeScript version, tsconfig, package manager, framework, and test runner. In a monorepo, work from the nearest `package.json` and `tsconfig.json` and name the package you chose.
+In a monorepo, work from the nearest `package.json` and `tsconfig.json` and name the package you chose.
 
 ## Defaults
 
-- Never weaken compiler options to pass a check. New configs enable `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `useUnknownInCatchVariables`, `noImplicitOverride`, and `noFallthroughCasesInSwitch`.
-- Treat HTTP responses, JSON, env, storage, form data, and SDK output as `unknown`. Narrow at the boundary with the project's schema library or a small type guard; never cast `await res.json()` to a domain type.
+- Do not weaken compiler options to pass a check. New configs enable `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `useUnknownInCatchVariables`, `noImplicitOverride`, and `noFallthroughCasesInSwitch`.
+- Treat HTTP responses, JSON, env, storage, form data, and SDK output as `unknown`. Narrow at the boundary with the project's schema library or a small type guard, not a cast of `await res.json()`.
 - Avoid `any`, `as` casts, non-null `!`, and broad index signatures unless a runtime check or an external type gap justifies them.
 - Discriminated unions for variants and async state, with an exhaustive `never` check. Literal unions or `as const` arrays instead of new enums. `satisfies` for config maps.
 - Result unions for recoverable failures callers must branch on; throw `Error` instances otherwise.
-- Pass dependencies as parameters; no singletons or hidden module state. Thread `AbortSignal` through work that can outlive its caller.
+- Thread `AbortSignal` through work that can outlive its caller.
 - Ask before adding a schema, form, query, or state library the project does not already use.
 
 ## React
@@ -25,11 +25,11 @@ Follow the repository's TypeScript version, tsconfig, package manager, framework
 
 ## Tooling
 
-Typecheck with the project script or `tsc --noEmit`. Use one formatter and one linter per file; the selection order is in linting.md.
+Typecheck with the project script or `tsc --noEmit`. Formatter and linter selection is in linting.md.
 
 ## References
 
 - [testing.md](references/testing.md): read when adding or changing tests, including React component tests.
 - [linting.md](references/linting.md): read when choosing a formatter or linter, changing lint config, or diagnosing slow lint.
 
-Done when the relevant build/test/lint checks pass on what you changed, or you name each check that did not run and why.
+Done when the typecheck and the tests covering the changed code pass, or you name each check that did not run and why.

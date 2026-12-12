@@ -1,13 +1,9 @@
 # Code Comments and API Docs
 
-Read when the change touches code comments, docstrings, public API docs, or code
-examples.
-
 ## All languages
 
 - Public API docs state what the name and types do not: behavior, constraints,
-  errors, side effects, concurrency, and compatibility. Follow the project's
-  existing doc style.
+  errors, side effects, concurrency, and compatibility.
 - Keep comments that explain why: invariants, business rules, external limits,
   ordering requirements, workarounds, and deliberate suppressions (`unsafe`, `!`,
   `#[allow]`, casts). Delete comments that restate the code.

@@ -18,16 +18,7 @@ Ask exactly one question per turn, as the only question mark in the turn. Give:
 
 When code contradicts an assumption, show the path and resolve the discrepancy
 before continuing. If the user deflects, repeat the open branch or offer to defer
-it. Defer new topics that come up mid-branch and finish the current one.
+it. Defer new topics that come up mid-branch.
 
-Finish with:
-
-```text
-GRILL COMPLETE
-Locked:
-- <decision>: <outcome>
-Deferred:
-- <item>: <reason>
-Constraints surfaced:
-- <constraint>
-```
+Finish by listing the locked decisions with outcomes, the deferred items with
+reasons, and the constraints surfaced.

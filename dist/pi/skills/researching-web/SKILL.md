@@ -16,17 +16,14 @@ query; answer those from local context and say what that limits.
 
 ## Sources
 
-Fetch enough primary sources to support each claim. For source ranking, stale-source signals, and Pi web tools, read [references/sources.md](references/sources.md).
+Cite a primary source for each claim. For source ranking, stale-source signals, and Pi web tools, read [references/sources.md](references/sources.md).
 
 ## Judgment
 
-- Prefer specifications, official docs, maintainer release notes, and primary
-  announcements. Treat blogs and forum answers as supporting evidence.
 - Check sourced facts against the local project's constraints before
   recommending a change.
 - When sources conflict, cite both sides and lower confidence unless one is
   clearly more authoritative or current.
-- Flag stale-source risk when recency matters.
 - When live web access is unavailable, say so and label the answer as limited
   instead of presenting an uncited recommendation as fact.
 

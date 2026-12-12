@@ -5,12 +5,9 @@ downgrade it or move it to Needs review.
 
 ## Finding fields
 
-- Severity: Critical, Warning, Suggestion, or Needs review.
-- Category: one of the dimensions below.
-- Confidence: high, medium, or low.
-- Evidence: `file:line` or quoted tool output.
-- Scenario: how the bug, exploit, missed behavior, or future failure happens.
-- Fix: the smallest concrete change that resolves it.
+Severity (Critical, Warning, Suggestion, Needs review), category (a dimension
+below), confidence, evidence (`file:line` or quoted tool output), scenario (how
+it fails), and the smallest concrete fix.
 
 ## Dimensions
 
@@ -53,14 +50,13 @@ Needs review:
 
 - **High**: evidence directly proves the issue; the fix is clear and local.
 - **Medium**: evidence is strong, but one assumption depends on nearby code, config, or runtime behavior.
-- **Low**: missing context prevents confirmation. Prefer Needs review unless the risk is severe and the gap is explicit.
+- **Low**: missing context prevents confirmation. Use Needs review unless the risk is severe and the gap is explicit.
 
 ## Decision rules
 
-- No evidence, no finding. No concrete scenario, at most Suggestion.
-- Missing context goes to Needs review, not hedged language.
+- No concrete scenario, at most Suggestion. Missing context goes to Needs review, not hedged language.
 - Style, naming, or formatting is a finding only when it materially harms correctness, maintainability, docs, or tests.
-- Map tool warnings by impact; not every warning is Critical.
+- Map tool warnings by impact.
 - Security findings need an attack path or sensitive asset.
 - Test findings name the missing behavior or branch, not "coverage is low".
 
@@ -90,5 +86,3 @@ Anchors:
 - 4: one Critical in correctness, security, reliability, or build/test health.
 - 2: high-confidence exploitable security issue, data loss, or broken core path.
 
-Between two plausible scores, take the lower only when evidence matches a cap;
-otherwise take the midpoint with medium confidence.

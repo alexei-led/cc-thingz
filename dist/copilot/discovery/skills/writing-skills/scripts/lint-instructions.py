@@ -460,6 +460,10 @@ RITUAL_RE = re.compile(
     r"(?i)\b(?:double[\s-]?check\w*|think\s+step[\s-]+by[\s-]+step"
     r"|think\s+carefully|take\s+your\s+time|re-?read\s+your\s+answer)\b"
 )
+MODEL_PIN_RE = re.compile(
+    r"(?i)\b(?:claude|opus|sonnet|haiku|fable|gpt|astra|gemini|grok|kimi|qwen"
+    r"|deepseek|glm|minimax|mistral|llama|composer)[\s-]?v?\d+(?:[.-]\d+)*[a-z]*\b"
+)
 
 
 def check_f_no_emphasis(f: InstructionFile) -> Finding | None:
@@ -492,6 +496,21 @@ def check_f_no_ritual(f: InstructionFile) -> Finding | None:
     return None
 
 
+def check_f_no_model_pin(f: InstructionFile) -> Finding | None:
+    """Pinned model versions go stale; name a family only where behavior differs."""
+    for line in _iter_unfenced_lines(f.body):
+        if match := MODEL_PIN_RE.search(line):
+            return Finding(
+                f.rel,
+                "F-NO-MODEL-PIN",
+                (
+                    f"Contains '{match.group(0)}' — drop the model version; "
+                    "name the family only where its behavior differs."
+                ),
+            )
+    return None
+
+
 # -------------------------------------------------------------------
 # Registry
 # -------------------------------------------------------------------
@@ -505,6 +524,7 @@ ALL_CHECKS = [
     check_f_no_diagram,
     check_f_no_emphasis,
     check_f_no_ritual,
+    check_f_no_model_pin,
 ]
 
 

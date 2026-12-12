@@ -1,14 +1,12 @@
 # Python Tests
 
-Use writing-python for toolchain commands. Read `conftest.py` before changing
-fixtures.
+Use writing-python for toolchain commands.
 
 ## Patterns
 
 - `@pytest.mark.parametrize` with readable IDs (`pytest.param(..., id="empty-input")`).
 - Fixture scope as narrow as correctness needs. Reuse fixtures to hide noise, not behavior.
 - Patch where the object is used, not where it is defined. Use `autospec`/`create_autospec` on important boundaries and `AsyncMock` for async.
-- Test async code through its async public behavior with the project's configured async plugin.
 - Import errors and collection failures are blocking.
 
 ## Speed

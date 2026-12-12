@@ -8,7 +8,7 @@
 
 # Configure Git Hygiene
 
-Set up project-local hygiene that stays fast enough to keep enabled. Stop if the directory is not a git repo.
+Set up project-local hygiene that stays fast enough to keep enabled.
 
 ## Ask first
 
@@ -21,7 +21,7 @@ Propose the plan (current facts, files and config to change, verification, risks
 
 If the repo is dirty, show `git status --short` and ask before hook or config edits.
 
-When asked for a plan, give the whole plan in one answer. If you have not inspected the repo yet, make the inspection commands below its first step, mark current state as unverified, and still lay out the hook, Gitleaks, or `.gitignore` changes from the policy and how you will verify them.
+When asked for a plan before inspecting the repo, make the inspection commands its first step, mark current state as unverified, and still lay out the changes and their verification.
 
 ## Inspect
 
@@ -56,8 +56,4 @@ Details by topic:
 - `.gitignore`: `git check-ignore -v <path>` and `git ls-files <path>`.
 - Hook scripts: the project's shell lint, format, and test gates.
 
-Done when the relevant build/test/lint checks pass on what you changed, or you name each check that did not run and why.
-
-## Output
-
-Report the scope, status (proposed, applied, or blocked), current state, plan, files or config changed, verification results (pass, fail, or not run), and the next step.
+Done when each hook, Gitleaks, or `.gitignore` change has passed its check above, or you name each check that did not run and why.

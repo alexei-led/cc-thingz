@@ -26,7 +26,7 @@ package-owned paths. Gemini is retired.
 `TaskCreate`, `TodoWrite`, `mcp__*` tool IDs, `` !`cmd` `` preprocessor
 backticks, and `${CLAUDE_*}` variables. Put them in the target sidecar, along
 with target-only frontmatter such as `allowed-tools`, `context`,
-`user-invocable`. Do not set model selection or effort in shipped metadata.
+`user-invocable`.
 
 Sidecar fields are `frontmatterPatch`, `bodyPatch`, `files`, and
 `deletedFiles`. `bodyPatch.mode` is one of:
@@ -40,9 +40,7 @@ Sidecar fields are `frontmatterPatch`, `bodyPatch`, `files`, and
 - `replace` — replaces the whole body. Use it only for a deliberate full fork.
 
 Write sidecar JSON with a script (`json.dump`) rather than hand-escaping
-newlines. After `make build`, open
-`dist/claude/<package>/skills/<name>/SKILL.md` and confirm it holds the base
-body, its reference links, and the patched section.
+newlines.
 
 ## Adding, removing, or renaming a skill
 
@@ -50,17 +48,6 @@ body, its reference links, and the patched section.
 - Update `tests/skill-evals/**`, tests, and `README.md` mentions that name it.
 - Check `AGENTS.md` when it lists the public skill surface.
 - Run `make build` so removed output disappears from `dist/`.
-
-## Checks
-
-```bash
-make build   # needs the sandbox disabled: the uv cache is restricted
-make check   # generated drift
-make ci      # lint + validate + check + test + test-ts
-```
-
-`make lint-instructions` is an advisory structural pass over the repo; the
-review in `references/review.md` makes the quality call.
 
 ## Neighbor skills
 

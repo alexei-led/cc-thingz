@@ -1,20 +1,14 @@
 # Visuals
 
-Use this reference for Mermaid diagrams, charts, and small annotated visuals in
-human docs. A visual earns its place when it answers a question faster than
-prose. Every visual needs a render check, because a diagram that parses can
-still be hard to read.
+Mermaid diagrams, charts, and small annotated visuals in human docs. Every
+visual needs a render check, because a diagram that parses can still be hard to
+read.
 
 ## Publication support
 
-Check what the destination renders, not just what the local preview supports.
 Use Mermaid only on a surface that renders it. Otherwise use a supported image
-with alt text and a text explanation, or a list or table. Avoid raw diagram
-source when readers would see it as code.
-
-Use the smallest visual that answers the question. Short notes rarely need a
-diagram. Verify the final destination's layout and theme when accessible;
-otherwise name that verification gap.
+with alt text and a text explanation, or a list or table. Verify the final
+destination's layout and theme when accessible; otherwise name that gap.
 
 ## Pick the form by the question
 
@@ -76,10 +70,9 @@ classDef down  fill:#e0f2fe,stroke:#0284c7,color:#082f49   decrease
 
 ## Render and look
 
-1. Run `bash <skill-dir>/scripts/render-mermaid.sh <doc.md>`. It writes one PNG for each
-   Mermaid block and reports each block that fails to parse.
-2. Open each PNG and check the fault list.
-3. Fix, render again, and look again.
+Run `bash <skill-dir>/scripts/render-mermaid.sh <doc.md>`. It writes one PNG for each
+Mermaid block and reports each block that fails to parse. Open each PNG and
+check the fault list.
 
 If `mmdc` is not installed, the script says so. Then report that the diagrams
 are not render-checked. Keep them small, with one direction and few crossings.

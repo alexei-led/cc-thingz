@@ -19,12 +19,9 @@ apply to agent bodies and other AI-facing instruction files, and the review
 step checks against them.
 
 Done when the skill meets the shape and writing rules below, the rendered Claude
-skill still holds the base body and its reference links, and the relevant
-build/test/lint checks pass on what you changed, or you name each check that did
-not run and why.
-
-Without write access, return proposed changes (file, change, reason) instead of
-applying them.
+skill still holds the base body and its reference links, and the repo checks
+that cover the changed skill pass, or you name each check that did not run and
+why.
 
 ## References
 
@@ -57,12 +54,14 @@ emphasis, and verification or think-harder rituals.
   where order is a real constraint: safety gates, deterministic tooling, apply
   flows.
 - Cut what the model already knows: language idioms, textbook debugging, what a
-  commit or test is, "read the code first".
+  commit or test is, "read the code first". Cut think-carefully exhortations,
+  verification rituals, emphasis boosters, and standing delegation lines.
 - Keep what is local, non-obvious, opinionated, version-gated, or costly to
   rediscover.
 - Hard constraints are short and explicit and may be negative: secrets,
-  destructive commands, prod apply, release publishing, external actions. Write
-  preferences as positive statements.
+  destructive commands, prod apply, release publishing, external actions. Each
+  absolute rule states its scope and reason. Write preferences as positive
+  statements.
 - Name the actor, trigger, action, and result where ambiguity changes behavior.
   Use one term per concept and explicit referents. Shortening must preserve
   conditions, exceptions, safety limits, and uncertainty.
@@ -75,14 +74,9 @@ emphasis, and verification or think-harder rituals.
   clearest form.
 - Specify an output shape only when a consumer parses it or when readers
   need consistent state, evidence, or next actions.
-- A skill that changes code ends with the done line below instead of long
-  verification or final-response sections. A skill that may run in a read-only
-  role carries the read-only line.
-
-```text
-Done when the relevant build/test/lint checks pass on what you changed, or you name each check that did not run and why.
-Without write access, return proposed changes (file, change, reason) instead of applying them.
-```
+- A skill that changes code ends with one done line specific to that skill: the
+  check that exercises the change, or a statement of which check did not run.
+  It adds no separate verification or final-response section.
 
 ## Overlays
 
@@ -98,7 +92,3 @@ full fork: it discards the whole base body, including its reference links.
 To lint, audit, or review an instruction file, follow
 [references/review.md](references/review.md). The advisory linter is
 `scripts/lint-instructions.py`, run through `make lint-instructions`.
-
-## Report
-
-Summarize the changes, routing decisions, and checks; name any follow-up.

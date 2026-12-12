@@ -10,8 +10,7 @@ In GitHub Actions, this skill owns the shell inside `run:` blocks; operating-inf
 
 - Follow the existing shebang and tooling. New portable scripts: POSIX `sh` for simple logic; Bash when you need arrays, `pipefail`, `[[ ]]`, or regex.
 - Zsh and Fish only for existing files, interactive config, or explicit requests.
-- Never rely on the agent's own shell. Name the shell in the shebang, and invoke it explicitly in tests.
-- Shell is glue. Move data modeling, business logic, or CPU-heavy work to the project's real language.
+- Name the shell in the shebang and invoke it explicitly in tests; the agent's own shell differs from the target.
 
 ## Safety and Portability
 
@@ -29,11 +28,11 @@ In GitHub Actions, this skill owns the shell inside `run:` blocks; operating-inf
 - Use non-interactive, pipe-friendly tools with stable stdout and exit codes: no TUI, pager, color, or prompts when output is consumed.
 - Parse structured data with `jq`, `yq`, `mlr`, or `dasel`, not `grep`/`sed` scraping. Search with `rg` and `fd`.
 - Preview replacements before applying them (`sd -p`, `rg --replace`).
-- Check for non-standard tools and fail with a clear message. Never install them silently.
-- Look up exact flags with looking-up-docs instead of guessing.
+- Check for non-standard tools and fail with a clear message; do not install them silently.
+- Look up exact flags with looking-up-docs.
 
 ## References
 
 - [testing.md](references/testing.md): gate commands (shfmt, ShellCheck, checkbashisms, Bats, ShellSpec) and test design; read when adding tests or choosing checks.
 
-Done when the relevant build/test/lint checks pass on what you changed, or you name each check that did not run and why.
+Done when shfmt, ShellCheck, and the Bats/ShellSpec tests that cover the changed scripts pass, or you name each check that did not run and why.

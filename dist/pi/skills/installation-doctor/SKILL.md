@@ -26,8 +26,7 @@ installations.
    root option restricts inspection to supplied roots.
 4. Optionally pass `--config-root <.codex-directory>` to check agent profile
    presence, or `--repo <cc-thingz-checkout>` for comparison with source manifests.
-5. Summarize failed checks with paths, migration suggestions, and verification
-   gaps. Exit 1 means findings; exit 2 means invalid arguments.
+5. Exit 1 means findings; exit 2 means invalid arguments.
 
 ## Interpretation
 
@@ -42,8 +41,8 @@ installations.
   sessions.
 - Hook support, helper dependencies, active plugins, and effective permissions
   remain unsupported by static inventory; exit 0 does not verify them.
-- Report missing Python or unreadable metadata precisely. Do not install tools,
-  change configuration, or delete caches as part of this diagnostic run.
+- Do not install tools, change configuration, or delete caches during this
+  diagnostic run.
 
 ## Output
 

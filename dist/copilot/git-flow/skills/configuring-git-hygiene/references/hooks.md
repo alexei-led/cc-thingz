@@ -2,7 +2,7 @@
 
 ## Existing hooks
 
-Read any hook at the target path and merge its behavior into the new one. Plain `.git/hooks/*` files suit local experiments only; shared setups belong in `pre-commit` or a committed hooks directory.
+Merge the behavior of any hook at the target path into the new one. Plain `.git/hooks/*` files suit local experiments only; shared setups belong in `pre-commit` or a committed hooks directory.
 
 ## Pre-commit
 
@@ -35,7 +35,6 @@ done
 ## Script discipline
 
 - Bash hooks start with `#!/usr/bin/env bash` and `set -euo pipefail`.
-- Quote paths and pass `--` before user-controlled operands.
+- Pass `--` before user-controlled operands.
 - Send diagnostics to stderr when another tool consumes stdout.
-- Exit non-zero to block and zero to allow.
 - Commit hook scripts as executable.

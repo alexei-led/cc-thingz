@@ -9,15 +9,14 @@ name: writing-go
 
 # Go Development
 
-Check `go.mod` (`go` and `toolchain` lines) and CI before using version-gated APIs. Project conventions win over these defaults.
+Check `go.mod` (`go` and `toolchain` lines) and CI before using version-gated APIs.
 
 ## Defaults
 
-- Stdlib first: `net/http`, `testing`, `flag`, `log/slog`. Add a module only for a concrete requirement.
+- Stdlib first: `net/http`, `testing`, `flag`, `log/slog`.
 - Concrete types in domain code. Consumers own small private interfaces; producers return concrete types.
 - Keep HTTP, CLI, database, and vendor SDK types out of domain packages. Map errors to status, exit code, or retry at the edge.
 - New binaries: `cmd/<name>` plus `internal/`. Use `pkg/` only for code meant for external import.
-- Avoid package stutter: `user.Store`, not `user.UserStore`.
 - Doc comments on exported names start with the identifier and end with a period.
 - Every goroutine has an owner, a cancellation path, and a completion path. Use `errgroup` for errors or shared cancellation when the module already has it.
 
@@ -33,11 +32,10 @@ Check `go.mod` (`go` and `toolchain` lines) and CI before using version-gated AP
 
 - Use the existing framework. Otherwise `flag` for single-command tools, Cobra for large command trees with completions, urfave/cli for small multi-command tools. Skip Viper unless already used.
 - Keep `main` thin: it calls `run(ctx, args, stdin, stdout, stderr) error` and maps the result to an exit code. Tests call `run`. Avoid `log.Fatal`; it skips deferred cleanup.
-- Config precedence: flag, env, config file, default.
 
 ## References
 
 - [testing.md](references/testing.md): read when adding or reshaping tests, or when the test loop is slow.
 - [linting.md](references/linting.md): read when changing lint commands or golangci-lint config.
 
-Done when the relevant build/test/lint checks pass on what you changed, or you name each check that did not run and why.
+Done when `go build ./...`, the affected package tests (with `-race` for concurrency changes), and the configured golangci-lint set pass, or you name each check that did not run and why.

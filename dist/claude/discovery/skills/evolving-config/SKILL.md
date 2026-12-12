@@ -6,8 +6,7 @@
 
 Audit AI coding-agent configuration and report prioritized, evidence-backed
 findings with the smallest fix for each. Local files come first; official docs
-and changelogs settle syntax, feature availability, and deprecation. Do not
-recommend a change on the strength of an uncited blog.
+and changelogs settle syntax, feature availability, and deprecation, not blogs.
 
 For installed cc-thingz resource or version diagnostics, use installation-doctor
 first and continue here for broader review or authorized changes.
@@ -28,10 +27,8 @@ first and continue here for broader review or authorized changes.
 - Review: every finding cites a `path:line`, setting key, tool output, or doc
   URL, and findings are sorted by severity. With an unclear target, list the
   detected config surfaces and ask which to audit.
-- Fix: only approved changes are applied. Done when the relevant
-  build/test/lint checks pass on what you changed, or you name each check that
-  did not run and why. Without write access, return proposed changes (file,
-  change, reason) instead of applying them.
+- Fix: only approved changes are applied. Done when the touched config passes
+  its closest validation, or you name each validation that did not run and why.
 
 ## References
 
@@ -53,14 +50,11 @@ deployment is part of the request.
 
 ## Output
 
-Use finding tags such as `routing/thin-router`, `context/weak-pointer`, or
-`invocation/over-model-invoked` when they sharpen the issue.
-
-Report scope, mode (review-only or fix-approved), sources checked, confidence, and files reviewed. Group findings by severity (Critical, Important, Suggested), each as `path:line` with category, issue, evidence, and fix. Add what works well and the verification run or recommended.
-
-Omit empty severity sections. If no findings are confirmed, say `No confirmed
-findings.` When official docs are unavailable, rely on local evidence, lower
-confidence, and name the gap.
+Report scope, mode (review-only or fix-approved), sources checked, and
+confidence. Group findings by severity (Critical, Important, Suggested), each
+as `path:line` with category, issue, evidence, and fix; omit empty severities.
+If no findings are confirmed, say `No confirmed findings.` When official docs
+are unavailable, rely on local evidence, lower confidence, and name the gap.
 
 ## Platform additions
 

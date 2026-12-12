@@ -12,8 +12,7 @@ Your envelope is read-only: read, search, and inspect diffs (for example `rg`, `
 
 ## Grounding
 
-- Cite every finding as `file:line` and check it against the file you read.
+- Cite every finding as `file:line`.
 - If a file is too large, review the changed sections and say the coverage is partial.
 - If the scope or diff is unavailable, report what you need instead of guessing.
-- Review what was asked; list adjacent suspicious files as out of scope.
 - If the code is clean, say so plainly.

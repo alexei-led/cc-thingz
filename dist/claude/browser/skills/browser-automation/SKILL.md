@@ -27,7 +27,6 @@ Use the cheapest runtime that proves the claim:
 - Data: use seeded users, fixed dates, reset state, and mocked external
   services. Credentials, production data, and destructive actions need explicit
   user approval.
-- Locators: role, label, text, or test id first; CSS last.
 - Waiting: wait on observable state such as a selector, URL, network response,
   or accessibility snapshot. Never add fixed sleeps. For SPA or HTMX pages,
   assert the DOM after swaps and client-side route changes.
@@ -39,8 +38,8 @@ Use the cheapest runtime that proves the claim:
   the skill directory.
 - Failures: fix the app or tests only when that is in scope. After two failed
   scoped attempts, save evidence, quote the failing line or UI state, and stop.
-- Permanent tests: done when the relevant build/test/lint checks pass on what
-  you changed, or you name each check that did not run and why.
+- Permanent tests: done when they pass in the project's runner, or you name
+  the run that did not happen and why.
 
 ## Bundled Playwright scripts
 
@@ -58,11 +57,9 @@ node <skill-dir>/scripts/run.js --json /tmp/playwright-check.js
 
 - Manifests record URL, title, screenshot path, viewport, console errors,
   network failures, and HTTP responses with status >=400.
-- `run.js` keeps the caller's working directory and writes its status logs to
-  stderr. Pass `--json` or `--quiet` whenever stdout must carry only the
+- Pass `run.js` `--json` or `--quiet` whenever stdout must carry only the
   script's JSON: without them, a first-run Playwright install also writes to
-  stdout. Playwright globals such as `chromium` and `helpers` stay available when the script also
-  uses `require("fs")` or `require("path")`.
+  stdout. The runner contract is in `references/playwright.md`.
 
 ## Platform additions
 
@@ -75,11 +72,8 @@ Read the action from `$ARGUMENTS`:
 - `test [target]`: run or generate browser tests.
 - Empty: infer the action from the request; if it stays unclear, stop and return the question in the report.
 
-Use browser tools for rendered state and Bash for dev servers, project
-runners, and the bundled scripts.
-
 ## Output
 
-Report the target, runtime (built-in browser, project runner, bundled Playwright, or blocked), actions, result (pass, fail, or blocked), evidence (screenshot, manifest, or trace paths, or the key observation), and the next fix when failing or blocked.
-
-Report blocked, not pass, when the check did not run.
+Report the result as pass, fail, or blocked, with the runtime used and the
+evidence (screenshot, manifest, or trace paths, or the key observation). Report
+blocked, not pass, when the check did not run.

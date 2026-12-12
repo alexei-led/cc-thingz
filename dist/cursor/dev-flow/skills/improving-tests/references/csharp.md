@@ -1,7 +1,6 @@
 # C# /.NET Tests
 
-Use writing-csharp for toolchain commands. Follow the project's xUnit, NUnit, or
-MSTest style.
+Use writing-csharp for toolchain commands.
 
 - Async tests return `async Task`; never `async void`.
 - ASP.NET Core: use the project's existing host or `WebApplicationFactory` harness before adding one.

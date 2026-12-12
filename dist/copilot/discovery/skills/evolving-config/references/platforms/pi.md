@@ -1,7 +1,5 @@
 # Pi Configuration
 
-Use this reference when auditing Pi coding-agent setup.
-
 ## Surfaces
 
 Check relevant user, project, and package config:

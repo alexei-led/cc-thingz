@@ -1,8 +1,7 @@
 # Doc Set
 
-Use this reference to decide which doc owns which fact, and what each doc
-contains. The result is a doc set where each file has one reader, one job, and
-no copy of another file's facts.
+Which doc owns which fact, and what each doc contains. Each file has one
+reader, one job, and no copy of another file's facts.
 
 ## Roles
 
@@ -79,9 +78,7 @@ configuration, troubleshooting, and history.
 
 ## Faults to remove
 
-- Stories and decision dates in design docs.
 - The same table or list in more than one doc.
 - Update, develop, or full configuration content on the front page.
 - Troubleshooting entries for versions that nobody runs.
-- Promotional adjectives in place of measured facts.
 - Headings that do not match their content.

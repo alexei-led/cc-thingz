@@ -32,16 +32,13 @@ Suggested:
 
 - Identify user, project, package, and generated config separately.
 - Prefer source files over generated exports.
-- Keep platform-specific rules scoped to that platform.
 
 ### Context efficiency
 
-- Keep startup context short and durable.
 - Move specialized workflows into skills, commands, or prompts loaded on demand.
 - Check whether a model-invoked description earns its always-loaded cost.
 - Prefer user-invoked or manual reference surfaces for niche or thin-router behavior.
 - Weak pointers from an entrypoint to must-read support files are a config bug, not just a docs gap.
-- Remove duplicate rules unless they deliberately enforce a critical behavior.
 - Treat long instruction files as a risk only when content is low-signal or always loaded.
 - Package or plugin grouping should not load unrelated instruction surfaces together when on-demand loading would work.
 
