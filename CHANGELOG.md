@@ -47,7 +47,6 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   current model follows unprompted, and the "without write access" fallback
   are gone. Approval rules, safety limits, and tool facts are unchanged. The
   per-target agent envelope details moved from `AGENTS.md` to `CONTRIBUTING.md`.
-
 - `releasing-code` gives the commands for its tag and existing-release checks
   (`git rev-parse "$TAG^{commit}"`, `gh release view`), and the Claude
   `reviewing-code` skill picks uncommitted changes when `git status --porcelain`
