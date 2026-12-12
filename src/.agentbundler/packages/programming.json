@@ -23,14 +23,6 @@
     },
     {
       "path": "skills/writing-web"
-    },
-    {
-      "path": "agents/engineer.md",
-      "targets": [
-        "claude",
-        "pi",
-        "grok"
-      ]
     }
   ],
   "id": "programming",

@@ -2,13 +2,6 @@
   "assets": [
     {
       "path": "skills/browser-automation"
-    },
-    {
-      "path": "agents/engineer.md",
-      "targets": [
-        "claude",
-        "grok"
-      ]
     }
   ],
   "id": "browser",

@@ -22,24 +22,6 @@
       "path": "skills/reviewing-code"
     },
     {
-      "path": "agents/engineer.md",
-      "targets": [
-        "claude",
-        "grok"
-      ]
-    },
-    {
-      "path": "agents/reviewer.md",
-      "targets": [
-        "claude",
-        "codex",
-        "pi",
-        "copilot",
-        "cursor",
-        "grok"
-      ]
-    },
-    {
       "path": "plugins/pi/extensions",
       "targets": [
         "pi"
@@ -81,6 +63,42 @@
       "targets": [
         "claude",
         "copilot"
+      ]
+    },
+    {
+      "path": "agents/engineer.md",
+      "targets": [
+        "claude",
+        "pi",
+        "grok"
+      ]
+    },
+    {
+      "path": "agents/reviewer.md",
+      "targets": [
+        "claude",
+        "codex",
+        "pi",
+        "copilot",
+        "cursor",
+        "grok"
+      ]
+    },
+    {
+      "path": "agents/runner.md",
+      "targets": [
+        "claude",
+        "codex",
+        "pi",
+        "copilot",
+        "cursor",
+        "grok"
+      ]
+    },
+    {
+      "path": "agents/advisor.md",
+      "targets": [
+        "pi"
       ]
     }
   ],

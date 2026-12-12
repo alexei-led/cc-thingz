@@ -77,6 +77,12 @@ metadata.
 | Grok Build     | `dist/grok/<package>/`    | Marketplace packages, agents, and hooks               |
 | Gemini CLI     | none                      | Retired                                               |
 
+## Agents
+
+The `engineer`, `reviewer`, and `runner` agents, plus the Pi-only `advisor`,
+ship once, in the `dev-flow` package. Install `dev-flow` alongside any other
+package whose skills hand work to an agent.
+
 ## Model selection
 
 Shipped agents and skills do not select a model or effort. Your session,

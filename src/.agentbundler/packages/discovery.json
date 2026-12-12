@@ -17,39 +17,6 @@
     },
     {
       "path": "skills/writing-skills"
-    },
-    {
-      "path": "agents/engineer.md",
-      "targets": [
-        "claude",
-        "grok"
-      ]
-    },
-    {
-      "path": "agents/reviewer.md",
-      "targets": [
-        "claude",
-        "copilot",
-        "cursor",
-        "grok"
-      ]
-    },
-    {
-      "path": "agents/runner.md",
-      "targets": [
-        "claude",
-        "codex",
-        "pi",
-        "copilot",
-        "cursor",
-        "grok"
-      ]
-    },
-    {
-      "path": "agents/advisor.md",
-      "targets": [
-        "pi"
-      ]
     }
   ],
   "id": "discovery",
