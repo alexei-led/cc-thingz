@@ -8,6 +8,17 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.7.1] - 2026-12-12
+
+### Fixed
+
+- `installation-doctor` no longer reports a skill or plugin as duplicated when
+  one location is a symlink to the other, such as a skill that
+  `~/.codex/skills` links to `~/.agents/skills`. It now counts copies by
+  resolved path, so separate copies on disk are still reported.
+
+[Changes since v8.7.0](https://github.com/alexei-led/cc-thingz/compare/v8.7.0...v8.7.1)
+
 ## [8.7.0] - 2026-12-12
 
 ### Changed
