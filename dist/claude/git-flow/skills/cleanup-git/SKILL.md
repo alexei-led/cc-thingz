@@ -34,7 +34,7 @@ It skips the current worktree, current branch, base, and `main`/`master`/`trunk`
 2. An explicit cleanup request authorizes `--apply` for verified safe candidates without another confirmation; kept objects do not block them. A preview-only request does not apply.
 3. Report what was removed and what remains. For a risky exception, show the exact branch/path, full tip OID, unique commits, and uncommitted files (including ignored files), then ask once for permission to discard them. A reply such as “I allow it” authorizes only that described scope; execute it yourself.
 
-If no base is found, ask for `--base <ref>`. A fetch failure makes the preview use stale refs (say so) and makes `--apply` refuse.
+If no base is found, ask for `--base <ref>`. A fetch failure makes the preview use stale refs (say so) and makes `--apply` refuse; fix the fetch and rerun the preview before applying.
 
 ## Approved exceptions
 
