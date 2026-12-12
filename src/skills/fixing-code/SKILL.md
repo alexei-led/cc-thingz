@@ -9,10 +9,9 @@ name: fixing-code
 # Fix and Diagnose Code
 
 Fix the requested defect or failing gate, one verified root cause at a time.
-Use the matching `writing-<lang>` skill for toolchain commands. The optional
-coding-posture plugin owns general debugging and fix procedure; this skill owns
-the defect evidence and regression contract. Do not load both just to repeat
-process steps.
+Use the matching `writing-<lang>` skill for toolchain commands. This skill owns the
+defect evidence and regression contract; coding-posture owns general debugging
+procedure.
 
 Without write access, return proposed changes (file, change, reason) instead of
 applying them.
@@ -31,7 +30,6 @@ applying them.
 - **Regression test** at the seam where the user saw the bug. If only a shallow seam exists, say so rather than adding a fake-confidence helper test.
 - Remove temporary probes or promote them to regression tests.
 - Browser-only symptoms go to browser-automation unless a cheaper CLI or unit signal exists.
-- If a code-graph tool (GitNexus, codegraph) is installed and fresh, use it to find callers or impact before changing widely used code.
 
 Done when the original repro passes, or its absence is reported with the
 contract evidence and a passing regression test. Report a missing test seam;

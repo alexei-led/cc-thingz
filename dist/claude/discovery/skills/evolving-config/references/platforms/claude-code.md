@@ -18,11 +18,11 @@ Check relevant user, project, local, and managed config:
 
 ## Official docs to prefer
 
-- Settings: `https://docs.anthropic.com/en/docs/claude-code/settings`
-- Hooks: `https://docs.anthropic.com/en/docs/claude-code/hooks`
-- Skills: `https://docs.anthropic.com/en/docs/claude-code/skills`
-- Subagents: `https://docs.anthropic.com/en/docs/claude-code/sub-agents`
-- MCP: `https://docs.anthropic.com/en/docs/claude-code/mcp`
+- Settings: `https://code.claude.com/docs/en/settings`
+- Hooks: `https://code.claude.com/docs/en/hooks`
+- Skills: `https://code.claude.com/docs/en/skills`
+- Subagents: `https://code.claude.com/docs/en/sub-agents`
+- MCP: `https://code.claude.com/docs/en/mcp`
 
 ## Checks
 

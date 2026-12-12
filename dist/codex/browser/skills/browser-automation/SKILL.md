@@ -73,15 +73,6 @@ No target-specific additions.
 
 ## Output
 
-```markdown
-## Browser Automation Result
-
-Target: <page, feature, or flow>
-Runtime: <built-in browser | project runner | bundled Playwright | blocked>
-Actions: <commands or browser actions>
-Result: <pass | fail | blocked>
-Evidence: <screenshot, manifest, or trace paths, or the key observation>
-Next fix: <only when failing or blocked>
-```
+Report the target, runtime (built-in browser, project runner, bundled Playwright, or blocked), actions, result (pass, fail, or blocked), evidence (screenshot, manifest, or trace paths, or the key observation), and the next fix when failing or blocked.
 
 Report blocked, not pass, when the check did not run.

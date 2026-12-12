@@ -14,19 +14,9 @@ recommendation. Research questions get web evidence, not answers from memory.
 Never put private code, secrets, credentials, or proprietary data into a web
 query; answer those from local context and say what that limits.
 
-## Tools
+## Sources
 
-Match the tool to the question with whatever web tools the runtime provides:
-
-- Simple fact: one focused search or answer query.
-- Source selection: search, then fetch the best primary sources.
-- Broad investigation: a deep or asynchronous research tool when available;
-  otherwise chain searches with targeted fetches and note the fallback.
-- Detail on a source already found: fetch that URL instead of searching again.
-
-Fetch enough sources to support each claim; fetch every citation only when
-the risk or ambiguity justifies it. For source ranking, stale-source signals,
-and Pi web tools, read [references/sources.md](references/sources.md).
+Fetch enough primary sources to support each claim. For source ranking, stale-source signals, and Pi web tools, read [references/sources.md](references/sources.md).
 
 ## Judgment
 
@@ -46,30 +36,4 @@ No target-specific additions.
 
 ## Output
 
-```markdown
-## Research Result
-
-### Research Question
-
-<question and the decision it informs>
-
-### Answer
-
-<concise answer>
-
-### Evidence
-
-- <source title/url> — <what it supports>
-
-### Recommendation
-
-<recommendation separated from sourced facts, or none>
-
-### Fit For This Repo
-
-<what changes because of local constraints>
-
-### Unknowns and Gaps
-
-<conflicts, stale-source risk, missing evidence, or blocked retrieval>
-```
+Report the question and the decision it informs, the answer, the cited evidence, the recommendation kept apart from sourced facts, what changes for this repo, and unknowns (source conflicts, stale-source risk, missing evidence, blocked retrieval).

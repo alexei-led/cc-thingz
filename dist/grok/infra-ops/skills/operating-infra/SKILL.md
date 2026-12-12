@@ -47,13 +47,4 @@ Done when the relevant build/test/lint checks pass on what you changed, or you n
 
 ## Output
 
-```text
-INFRA RESULT
-Scope: <files/resources/environment>
-Identity: <account/project/profile/region or not applicable>
-Status: DONE | NEEDS CONFIRMATION | BLOCKED | FAILED
-Evidence: <file:line, plan/log/status summary, command result>
-Changes or proposal: <minimal change or next step>
-Validation: <gate — pass/fail/skipped>
-Next: <safe next action, confirmation request, or none>
-```
+Report the scope, identity (account, project, profile, region), status (done, needs confirmation, blocked, or failed), evidence, the change or proposal, validation results, and the next safe action.

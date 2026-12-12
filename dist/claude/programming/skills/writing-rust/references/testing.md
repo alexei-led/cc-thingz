@@ -16,11 +16,4 @@ cargo nextest run -p crate_name        # only when the project uses nextest
 cargo test --doc                        # --all-targets and nextest skip doctests
 ```
 
-- Keep full-workspace runs, coverage (`cargo llvm-cov`, tarpaulin), Miri, and benchmarks off the hot path unless they are the task.
 - Use `-- --nocapture` only while debugging output.
-
-## Async and Concurrency
-
-- Use the runtime's test macro (`#[tokio::test]`) only when the code under test is async.
-- Replace sleeps with channels, barriers, paused or fake clocks, or timeout-bounded awaits.
-- Use `loom`, Miri, or sanitizers when configured, or when `unsafe` or lock-free code warrants them.

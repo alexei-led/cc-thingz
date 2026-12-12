@@ -23,6 +23,12 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   `browser-automation` no longer tells its fork to ask. A review with no scope
   now covers uncommitted changes, or else the branch, and names the scope in
   its report.
+- Skills carry fewer duplicated rules and fixed report templates: the
+  `documenting-code` style reference and the sentence-length, contraction, and
+  semicolon lint rules are gone, and language skills keep only linting policy
+  and non-overlapping testing guidance.
+- The Claude Code `runner` agent no longer allows `Bash(find*)`; use Glob.
+  Claude Code doc links in `evolving-config` point to `code.claude.com`.
 
 ## [8.5.0] - 2026-12-11
 
