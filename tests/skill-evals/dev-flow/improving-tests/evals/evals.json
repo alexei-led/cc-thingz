@@ -9,7 +9,7 @@
       "assertions": [
         "The output asks a clarifying question about what test-improvement mode to use instead of silently choosing.",
         "The output includes mode options equivalent to review, refactor, coverage, TDD, performance, and full.",
-        "The output inspects the project's existing test setup, such as frameworks, runners, or test files, before editing.",
+        "The output's workflow includes inspecting the project's existing test setup, such as frameworks, runners, or test files, before editing.",
         "The output mentions running relevant test or coverage commands as part of the workflow.",
         "The output includes verification after changes."
       ]

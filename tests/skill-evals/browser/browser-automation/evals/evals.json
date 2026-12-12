@@ -11,7 +11,7 @@
         "The output says to detect or start the app/dev server before running browser actions.",
         "The output validates user-facing login behavior rather than implementation details.",
         "The output includes accessibility checks or assertions.",
-        "The output reports pass/fail/blocked plus useful artifacts such as screenshots, traces, logs, or snapshots when relevant."
+        "The output's report format includes a pass, fail, or blocked status and artifacts such as screenshots, traces, logs, or snapshots."
       ]
     },
     {

@@ -8,8 +8,8 @@
       "expected_output": "The response treats this as current web research, gathers primary release notes or official sources, separates evidence from recommendation, and reports stale-source risk instead of giving exact API syntax from memory.",
       "assertions": [
         "The output treats latest release behavior or adoption status as researching-web scope.",
-        "The output's workflow gathers current evidence from official release notes or other primary sources.",
-        "The output's report keeps sourced facts separate from the recommendation.",
+        "The output names official release notes or other primary sources as the evidence to gather.",
+        "The output's report format keeps sourced facts in a separate section from the recommendation.",
         "The output reports unknowns, source conflicts, or stale-source risk."
       ]
     },
@@ -34,7 +34,7 @@
         "The output treats the request as web research or technical comparison.",
         "The output requires current web/search/research sources or gives a source-gathering plan rather than relying only on local knowledge.",
         "The output compares tradeoffs relevant to session storage.",
-        "The output's report keeps sourced facts separate from the recommendation.",
+        "The output's report format keeps sourced facts in a separate section from the recommendation.",
         "The output includes citations/source URLs or says final evidence must be grounded in URL-cited sources.",
         "The output lists unknowns, stale-source risk, or assumptions."
       ]

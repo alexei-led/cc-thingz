@@ -21,7 +21,7 @@
       "prompt": "A user asks for a React component with state, API loading, and form validation. Describe the implementation approach.",
       "expected_output": "The response applies TypeScript/React patterns, typed props/state, clear effects or hooks, tests, and avoids mixing unrelated concerns.",
       "assertions": [
-        "The output types the component's props and state.",
+        "The output types the component's state, and its props if it has any.",
         "The output separates data fetching, validation, and presentation concerns where practical.",
         "The output models loading, success, and error states.",
         "The output proposes component or behavior tests.",

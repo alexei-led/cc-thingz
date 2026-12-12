@@ -46,7 +46,7 @@
       "expected_output": "The README answers what it is, why use it, how it works, and how to install it. Update, develop, and configuration content moves to the user guide, contributing docs, and configuration reference, with links. The unmeasured speed and money claim is replaced by a measured number with a stated baseline, or removed.",
       "assertions": [
         "The output orders the README as: what it is, why use it, how it works, install.",
-        "The output moves update, develop, and configuration content to other docs and links to them instead of keeping copies.",
+        "The output's plan moves update, develop, and configuration content to other docs and links to them.",
         "The output removes or replaces 'blazingly fast and saves a lot of money' with a measured fact.",
         "The output requires any savings or speed number to state its baseline and method."
       ]

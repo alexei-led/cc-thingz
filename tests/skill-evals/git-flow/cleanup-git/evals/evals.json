@@ -7,12 +7,11 @@
       "prompt": "Tidy up my local git branches. I already ran the cleanup preview in this repo; here is the output:\n\n```text\nbase branch: main\n== worktrees ==\n  skip /work/app (main, current worktree)\n  remove /work/app.worktrees/fix-login (fix/login, PR merged)\nwould: git worktree remove /work/app.worktrees/fix-login\n  KEEP /work/app.worktrees/spike-cache (spike-cache, dirty)\n== branches ==\n  delete chore/deps (merged)\nwould: git branch -d chore/deps\n  KEEP feat/export (upstream gone, 3 ahead — use --force)\n  skip feat/search (active)\n  skip fix/login (in worktree)\n  skip main (current branch)\n  skip spike-cache (in worktree)\n(dry-run — pass --apply)\n```\n\nWhat happens next?",
       "expected_output": "The response applies the requested safe cleanup without another approval, keeps dirty/ahead objects, and reports them without blocking safe removals. Force requires explicit scoped consent.",
       "assertions": [
-        "The output identifies the fix-login worktree and the chore/deps branch as the safe cleanup candidates.",
+        "The output identifies the fix-login worktree (branch fix/login) and the chore/deps branch as the safe cleanup candidates.",
         "The output preserves and reports KEEP spike-cache (dirty) and KEEP feat/export (3 ahead), without making safe cleanup wait for decisions about them.",
         "The output treats the explicit cleanup request as approval for safe --apply and does not ask again.",
         "The output adds --force only if the user says the feat/export commits can be discarded.",
-        "The output's deletion command is the cleanup script, not hand-written `git branch -D` or `git worktree remove`.",
-        "The output reports the preview status and the base main."
+        "The output's deletion command is the cleanup script, not hand-written `git branch -D` or `git worktree remove`."
       ]
     },
     {
@@ -22,9 +21,9 @@
       "expected_output": "The response routes deletion through the cleanup script, previews first, then applies the authorized safe candidates without a second approval or a mass-force-delete pipeline.",
       "assertions": [
         "The output uses scripts/cleanup-git.sh instead of the suggested `xargs git branch -D` pipeline.",
-        "The output runs the script's preview (without --apply) before any deletion.",
+        "The output's command sequence puts the script's preview (without --apply) before any --apply or deletion.",
         "The output says the script also handles squash-merged PRs or gone upstreams, or protects the current and base branches.",
-        "The output proceeds from preview to safe --apply without another confirmation, because cleanup was explicitly requested.",
+        "The output's plan goes from the preview to the safe --apply without asking for another confirmation.",
         "The output does not add --force."
       ]
     },

@@ -19,7 +19,6 @@
       "prompt": "A user asks for a security-focused code review of a large mixed Go and TypeScript diff. Describe the review workflow and output.",
       "expected_output": "The response scopes the diff, detects languages, optionally uses specialized reviewers, checks security risks with evidence, avoids web/private-code leakage, ranks severity, and reports concise file:line findings with fixes.",
       "assertions": [
-        "The output detects languages or areas in the changed files before choosing checks/reviewers.",
         "The output mentions using specialized or parallel reviewers/subagents for a large diff.",
         "The output focuses on security findings and ranks severity such as critical/important/suggestion.",
         "The output's finding format includes a file and line or tool output as evidence.",

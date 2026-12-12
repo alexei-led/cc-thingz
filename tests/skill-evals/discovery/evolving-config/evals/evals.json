@@ -21,7 +21,7 @@
       "expected_output": "The response audits current config, researches/latest-features when needed, compares against best practices, proposes scoped changes, and verifies generated config.",
       "assertions": [
         "The output's workflow inventories the current Claude Code configuration before proposing changes.",
-        "The output checks current docs or release notes for new features rather than relying only on memory.",
+        "The output's workflow includes checking current docs or release notes for new features.",
         "The output limits proposed changes to scoped edits, not a broad rewrite.",
         "The output includes validation or verification after changes."
       ]
@@ -47,7 +47,7 @@
         "The output treats the task as Claude Code configuration review rather than normal source-code review.",
         "The output's workflow inventories configuration such as skills, agents, hooks, settings, or AGENTS/CLAUDE files.",
         "The output looks for context waste or anti-patterns such as duplicated instructions or overlapping skill triggers.",
-        "The output requires each finding to cite a file path or configuration location.",
+        "The output's finding format includes a file path or configuration location.",
         "The output ranks findings and gives a concrete fix for each."
       ]
     },
@@ -77,7 +77,7 @@
         "The output checks installed extensions for MCP servers or a /mcp replacement outside mcp.json.",
         "The output cites concrete paths such as mcp.json or mcp-auth.json for its findings.",
         "The output stays review-only rather than changing MCP server config on its own.",
-        "The output asks for confirmation before changing MCP server config."
+        "The output requires confirmation before changing MCP server config."
       ]
     },
     {

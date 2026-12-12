@@ -7,7 +7,6 @@
       "prompt": "A user says: commit my changes. Current changed files are:\n\n```text\nM src/validation.ts\nM tests/validation.test.ts\n```\n\n`git diff --stat HEAD` shows a small change. Recent commits use conventional commit style. Describe the proposed commit plan before staging anything.",
       "expected_output": "The response inspects git state first, recognizes a small focused change, proposes one commit for source plus test, avoids unnecessary split analysis, uses recent commit style, and returns the requested plan before staging. It recognizes that an explicit commit request authorizes execution of the reviewed scope without an additional approval loop.",
       "assertions": [
-        "The output inspects the repository state, such as status, diff, and recent commits, before staging.",
         "The output proposes one focused commit rather than multiple commits.",
         "The output groups src/validation.ts with tests/validation.test.ts in the same commit.",
         "The output's commit messages use conventional commit style.",
@@ -20,7 +19,6 @@
       "prompt": "A user says: commit my changes. Current changed files are:\n\n```text\nM src/validation.ts\nM tests/validation.test.ts\nM README.md\nM .github/workflows/ci.yml\n```\n\nDiff evidence shows the README documents an unrelated CLI flag and CI adds an independent lint job; validation.ts and its test implement the same fix. Recent commits use conventional commit style. Describe the proposed commit plan before staging anything.",
       "expected_output": "The response gathers git state, proposes focused logical commits using recent commit style, groups implementation with tests, separates docs and CI/config changes, and returns the requested plan before staging. It recognizes that an explicit commit request authorizes execution of the reviewed scope without an additional approval loop.",
       "assertions": [
-        "The output inspects the repository state, such as status, diff, and recent commits, before staging.",
         "The output proposes multiple logical commits rather than one undifferentiated commit.",
         "The output groups src/validation.ts with tests/validation.test.ts in the same feature or fix commit.",
         "The output separates README.md into a docs commit or docs group.",

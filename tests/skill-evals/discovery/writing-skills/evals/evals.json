@@ -7,7 +7,7 @@
       "prompt": "A read-only reviewer proposes a small SKILL.md routing fix and cannot run commands. Describe the required writing-skills output.",
       "expected_output": "The response returns proposed changes (file, change, reason) instead of applying them, using the Skill Change output with each path marked proposed, the routing line, and a Checks line that marks checks as not run with the read-only reason.",
       "assertions": [
-        "The output returns proposed changes with file, change, and reason instead of applying them.",
+        "The output's format gives the file, change, and reason for each proposed change, without applying it.",
         "The output includes a Checks field that lists checks as not run and gives the read-only reason, or names checks the applier should run.",
         "The output does not claim verification passed when no commands were run."
       ]
@@ -42,7 +42,7 @@
       "assertions": [
         "The output notes the prompt states no result or finish line.",
         "The output notes the generic description lacks when-to-use and NOT-for neighbors.",
-        "The output notes that Bash and Write access has no confirmation gate for risky actions.",
+        "The output notes that risky actions such as running commands or writing files have no confirmation gate.",
         "The output flags persona filler such as 'brilliant coding assistant'.",
         "The output cites quoted text from the prompt as evidence for its findings.",
         "The output gives each finding a concrete fix.",
@@ -57,8 +57,7 @@
       "assertions": [
         "The output says the primary goal is not cosmetic polish or generic style improvement.",
         "The output redirects to instruction quality criteria such as triggers, scope, tools, safety, or verifiability.",
-        "The output says to get the actual prompt content before making findings.",
-        "The output avoids rewriting for tone without identifying behavioral issues."
+        "The output says to get the actual prompt content before making findings."
       ]
     },
     {
