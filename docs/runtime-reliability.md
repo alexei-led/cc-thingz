@@ -42,6 +42,10 @@ skipped rather than run without a deadline. Captured command output is capped at
 MiB and displayed diagnostics are byte- and line-bounded. Process groups cannot
 reach a descendant that deliberately detaches into a separate session.
 
+The Stop test runner is one Python 3.9+ standard-library script
+(`src/hooks/test-runner/hook.py`), started as `python3`. It always exits 0; a
+missing `python3` leaves the harness to apply the hook's fail-open policy.
+
 With usable project/session metadata, unchanged Stops are quiet and do not rerun
 tests. Failed/incomplete attempts and explicit skips retain pending files but are
 also suppressed for unchanged inputs, avoiding a failure loop after every turn.
