@@ -1,20 +1,6 @@
 # Python Linting
 
-Use the project's configured commands first. Edit loop, scoped to changed files:
-
-```bash
-uv run ruff check --fix path/to/file.py
-uv run ruff format path/to/file.py
-uv run pyright path/to/file.py
-```
-
-Full gate before finishing:
-
-```bash
-uv run ruff check .
-uv run ruff format --check .
-uv run pyright        # or: uv run ty check, when the project adopted ty
-```
+Run the project's configured linters; the smart-lint hook runs them per edit where installed.
 
 - Fall back to the project's mypy command when that is what it configures.
 - Fix the code instead of loosening Ruff rules or type strictness. Ask before changing rule config in `pyproject.toml` or `pyrightconfig.json`.

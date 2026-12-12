@@ -92,6 +92,21 @@ Use Agent Bundler's JSON sidecar fields: `frontmatterPatch`, `bodyPatch`,
 `files`, and `deletedFiles`. Use a composition entry in `agentbundle.json` for
 target-wide `skillPreamble`.
 
+Skills and hooks render to all six targets unless a `targets:` key or a package
+JSON `targets` list restricts them. A skill with no sidecar, such as
+`releasing-code`, renders the same body everywhere.
+
+`bodyPatch.mode` is `replace` (whole body) or `sections` (replace one existing,
+unique heading path; a missing path fails the build). To add target-only text,
+give the base body a short neutral heading and patch it with `sections`. Use
+`replace` only for a deliberate full fork, and after `make build` confirm the
+rendered `dist/<target>/<package>/skills/<name>/SKILL.md` still has the base
+workflow and reference links.
+
+Base `SKILL.md` and `src/agents/*.md` stay vendor-neutral; `make validate`
+rejects Claude-only tokens there. Put `$ARGUMENTS`, `AskUserQuestion`,
+`TaskCreate`, and `mcp__*` names in `.agentbundler/targets/claude.json`.
+
 Canonical skill frontmatter remains YAML. Agent Bundler accepts it and emits
 normalized JSON. Keep values JSON-compatible.
 
@@ -163,7 +178,5 @@ assets, stores the prior title/body and publication-state flags in a 90-day
 workflow artifact linked in the run summary, and permits correction of a wrong
 title before verifying the exact tag title, notes, and published state. It
 uploads no package files during repair. Do not use
-`gh release create` or `gh release edit` for cc-thingz. The optional `HOOK_RELEASE_GUARD=1` check covers only direct supported
-`gh release` forms; it is not authorization and does not parse general shell or
-release-policy configuration. External publication still requires explicit
-user authorization.
+`gh release create` or `gh release edit` for cc-thingz. External publication
+still requires explicit user authorization.

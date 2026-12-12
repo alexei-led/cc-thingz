@@ -1,5 +1,5 @@
 ---
-{"allowed-tools":["Read","Edit","Write","Grep","Glob","AskUserQuestion","Bash(git rev-parse *)","Bash(git status *)","Bash(git config *)","Bash(git ls-files *)","Bash(git check-ignore *)","Bash(git diff *)","Bash(git rm --cached *)","Bash(chmod *)","Bash(mkdir *)","Bash(ls *)","Bash(rg *)","Bash(gitleaks *)","Bash(pre-commit *)","Bash(make *)"],"context":"fork","description":"Configure safe git workflow hygiene: pre-commit/pre-push hooks, Gitleaks secret scanning, .gitignore rules, local git config, and guardrails. Use when setting up git hooks, gitleaks/git leaks, staged pre-commit checks, pre-push validation, core.hooksPath, .gitignore, or git config best practices. NOT for creating commits (use committing-code), cleaning branches/worktrees (use cleanup-git), or creating worktrees (use using-git-worktrees).","name":"configuring-git-hygiene","user-invocable":true}
+{"allowed-tools":["Read","Edit","Write","Grep","Glob","AskUserQuestion","Bash(git rev-parse *)","Bash(git status *)","Bash(git config *)","Bash(git ls-files *)","Bash(git check-ignore *)","Bash(git diff *)","Bash(git rm --cached *)","Bash(chmod *)","Bash(mkdir *)","Bash(ls *)","Bash(rg *)","Bash(gitleaks *)","Bash(pre-commit *)","Bash(make *)"],"description":"Configure safe git workflow hygiene: pre-commit/pre-push hooks, Gitleaks secret scanning, .gitignore rules, local git config, and guardrails. Use when setting up git hooks, gitleaks/git leaks, staged pre-commit checks, pre-push validation, core.hooksPath, .gitignore, or git config best practices. NOT for creating commits (use committing-code), cleaning branches/worktrees (use cleanup-git), or creating worktrees (use using-git-worktrees).","name":"configuring-git-hygiene","user-invocable":true}
 ---
 
 # Configure Git Hygiene
@@ -56,13 +56,4 @@ Done when the relevant build/test/lint checks pass on what you changed, or you n
 
 ## Output
 
-```text
-GIT HYGIENE CONFIG
-Scope: hooks | gitleaks | gitignore | config | guardrails
-Status: PROPOSED | APPLIED | BLOCKED
-Current state: <facts from git config/files>
-Plan: <change and why>
-Changes: <file/config edited>
-Verification: <command> — pass/fail/not run
-Next: <install tool, run hook, or push validation>
-```
+Report the scope, status (proposed, applied, or blocked), current state, plan, files or config changed, verification results (pass, fail, or not run), and the next step.

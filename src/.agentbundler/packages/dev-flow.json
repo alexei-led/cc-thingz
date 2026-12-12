@@ -46,28 +46,6 @@
       ]
     },
     {
-      "path": "hooks/session-start",
-      "targets": [
-        "claude",
-        "codex",
-        "pi",
-        "copilot",
-        "cursor",
-        "grok"
-      ]
-    },
-    {
-      "path": "hooks/release-guard",
-      "targets": [
-        "claude",
-        "codex",
-        "pi",
-        "copilot",
-        "cursor",
-        "grok"
-      ]
-    },
-    {
       "path": "hooks/file-protector",
       "targets": [
         "claude",

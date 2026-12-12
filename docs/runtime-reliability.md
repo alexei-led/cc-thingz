@@ -2,8 +2,8 @@
 
 ## Automatic checks
 
-SessionStart reports project context and never deletes or compresses global plans,
-todos, or logs. Retention belongs to user-managed maintenance.
+No hook deletes or compresses global plans, todos, or logs. Retention belongs
+to user-managed maintenance.
 
 Post-edit lint and Stop tests use focused checks by default. Missing support is
 reported as skipped or unsupported rather than passing or silently running a
@@ -70,8 +70,7 @@ documented in [portable hook boundaries](../src/hooks/UNSUPPORTED.md).
 
 Malformed hook input and unavailable edit targets are skipped rather than falling
 back to unrelated dirty files. File contents are not parsed as extra patch targets
-when explicit edit paths are present. Session context tolerates malformed helper
-results and reports unavailable queries without a traceback or blocking startup.
+when explicit edit paths are present.
 Notifications remain best-effort and asynchronous; failed desktop delivery reports
 its exit status and uses text fallback.
 JavaScript and TypeScript tooling is selected without per-tool environment flags.

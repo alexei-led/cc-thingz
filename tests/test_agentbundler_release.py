@@ -146,7 +146,6 @@ def test_release_archives_have_native_install_roots(release_artifacts: Path) -> 
             name.endswith("skills/releasing-code/scripts/release_notes.py")
             for name in members
         )
-        assert any(name.endswith("release-guard/hook.py") for name in members)
         if target != "pi":
             archive_packages = {
                 name.split("/", 1)[0] for name in members if "/" in name
@@ -396,7 +395,7 @@ def test_generated_target_inventory_matches_supported_contract() -> None:
     source_skills = {
         path.parent.name for path in (REPO_ROOT / "src/skills").glob("*/SKILL.md")
     }
-    assert len(source_skills) == 27
+    assert len(source_skills) == 26
     assert f"skills-{len(source_skills)}-green" in (REPO_ROOT / "README.md").read_text()
 
     for target in TARGETS:
@@ -443,7 +442,6 @@ def test_generated_agent_frontmatter_preserves_target_envelopes() -> None:
         "Bash(wc*)",
         "Bash(head*)",
         "Bash(tail*)",
-        "Bash(find*)",
         "Bash(du*)",
         "Bash(df*)",
         "Bash(ps*)",

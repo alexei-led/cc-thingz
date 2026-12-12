@@ -509,3 +509,58 @@ def test_keeps_dirty_detached_worktree(tmp_path: Path) -> None:
 
     assert result.returncode == 0, result.stdout
     assert f"KEEP {worktree} (DETACHED, dirty)" in result.stdout
+
+
+def make_ignored_only_worktree(repo: Path, tmp_path: Path, branch: str) -> Path:
+    (repo / ".gitignore").write_text(".venv/\nnode_modules/\n")
+    git(repo, "add", ".gitignore")
+    git(repo, "commit", "-m", "ignore")
+    add_merged_branch(repo, "main", branch)
+    worktree = create_worktree(repo, tmp_path, branch)
+    for name in (".venv", "node_modules"):
+        (worktree / name).mkdir()
+        (worktree / name / "file").write_text("x\n")
+    return worktree
+
+
+def test_reports_ignored_only_worktree_as_ignored_not_dirty(tmp_path: Path) -> None:
+    """Regression: a worktree holding only gitignored files (.venv,
+    node_modules) was reported as 'dirty' like real uncommitted changes."""
+    repo = init_repo(tmp_path, "main")
+    worktree = make_ignored_only_worktree(repo, tmp_path, "ignored-only")
+
+    result = run([str(SCRIPT), "--apply"], repo)
+
+    assert result.returncode == 0, result.stdout
+    assert f"KEEP {worktree} (ignored-only, only ignored files:" in result.stdout
+    assert ".venv/" in result.stdout
+    assert "node_modules/" in result.stdout
+    assert "(ignored-only, dirty)" not in result.stdout
+    assert worktree.exists()
+
+
+def test_reports_untracked_file_as_dirty_even_with_ignored_files(
+    tmp_path: Path,
+) -> None:
+    repo = init_repo(tmp_path, "main")
+    worktree = make_ignored_only_worktree(repo, tmp_path, "real-change")
+    (worktree / "notes.txt").write_text("untracked\n")
+
+    result = run([str(SCRIPT), "--apply"], repo)
+
+    assert f"KEEP {worktree} (real-change, dirty)" in result.stdout
+    assert "only ignored files" not in result.stdout
+    assert worktree.exists()
+
+
+def test_force_branch_discards_ignored_only_worktree(tmp_path: Path) -> None:
+    repo = init_repo(tmp_path, "main")
+    worktree = make_ignored_only_worktree(repo, tmp_path, "ignored-only")
+
+    result = run([str(SCRIPT), "--apply", "--force", "--branch", "ignored-only"], repo)
+
+    assert result.returncode == 0, result.stdout
+    assert "discarding ignored files: .venv/, node_modules/" in result.stdout
+    assert not worktree.exists()
+    branches = git(repo, "branch", "--format=%(refname:short)").splitlines()
+    assert "ignored-only" not in branches

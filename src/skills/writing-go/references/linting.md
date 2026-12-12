@@ -1,12 +1,6 @@
 # Go Linting
 
-Use the project lint command first. Edit loop, scoped to the changed package:
-
-```bash
-gofmt -w file.go
-go vet ./pkg/name
-golangci-lint run ./pkg/name
-```
+Run the project's configured linters; the smart-lint hook runs them per edit where installed.
 
 - Run the full configured golangci-lint set before finishing. `--fast-only` belongs only in an explicit hot-path command.
 - Keep the golangci-lint cache; `golangci-lint cache clean` is not a routine fix.

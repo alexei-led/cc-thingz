@@ -3,7 +3,7 @@
 [![CI](https://github.com/alexei-led/cc-thingz/actions/workflows/ci.yml/badge.svg)](https://github.com/alexei-led/cc-thingz/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Targets](https://img.shields.io/badge/targets-6-00897B)](agentbundle.json)
-[![Skills](https://img.shields.io/badge/skills-27-green)](src/skills/)
+[![Skills](https://img.shields.io/badge/skills-26-green)](src/skills/)
 [![Agent Bundler](https://img.shields.io/badge/Agent_Bundler-required-00897B)](https://github.com/alexei-led/agentbundler)
 
 Portable skills, agents, hooks, and Pi-native extensions for Claude Code, Codex
@@ -136,9 +136,7 @@ cc-thingz. Its `workflow_dispatch` repair requires the existing tag and a full
 release. It requires an already-published non-draft, non-prerelease release,
 verifies tag/version and six attached artifacts, and preserves the prior
 title/body in a linked 90-day workflow artifact. It allows title correction,
-then verifies the exact tag title and corrected notes without uploading packages. An optional direct-command guard can be
-enabled with `HOOK_RELEASE_GUARD=1`; it checks a narrow set of `gh release`
-commands and is not publication authorization.
+then verifies the exact tag title and corrected notes without uploading packages.
 
 ## Repository-root installation
 
@@ -213,7 +211,7 @@ tooling. Do not load two skills just to repeat the same checklist.
 - Releases: `releasing-code`, following the project's publication workflow.
 - Ordinary review: `reviewing-code`. Use Revmux for explicitly requested
   multi-agent review and Revdiff for interactive annotations when installed.
-- Authoring: `writing-skills`; instruction scoring: `reviewing-instructions`;
+- Authoring and instruction review: `writing-skills`;
   behavioral evaluation: the [eval commands](docs/skill-evals.md).
 - Configuration audits: `evolving-config`; installation inventory: `installation-doctor`.
 

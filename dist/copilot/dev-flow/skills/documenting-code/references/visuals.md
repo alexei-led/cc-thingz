@@ -37,8 +37,7 @@ otherwise name that verification gap.
 
 ## Mermaid faults
 
-Check the rendered image for each fault. After the first render, add any new
-fault that you see to this list for the rest of the task.
+Check the rendered image for each fault.
 
 - An edge that crosses a box, or labels that overlap. Fix: merge a request and
   its response into one two-way edge (`A <-->|label| B`), or change the

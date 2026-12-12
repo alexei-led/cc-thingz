@@ -5,8 +5,7 @@ destructive operations such as a hard reset or a forced clean. An explicit
 clean preview and an index-only unstage are allowed. The file protector blocks
 writes to sensitive locations and key or secret files; a source filename such
 as `password-validator.ts` is not itself a secret. Environment files such as
-`.env.local` and common lockfiles warn instead of blocking. The release guard
-remains opt-in; read-only release queries can be piped or chained.
+`.env.local` and common lockfiles warn instead of blocking.
 
 These hooks prevent common mistakes. They do not sandbox scripts or intercept
 every possible way to run a command or edit a file.

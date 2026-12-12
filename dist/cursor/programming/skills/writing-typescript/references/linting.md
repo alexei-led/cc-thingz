@@ -10,14 +10,7 @@ Use the project's lint and format scripts first. Pick one formatter and one lint
 
 ## Edit Loop
 
-Safe fixes in file-modifying hooks, scoped to changed files:
-
-```bash
-oxfmt --write path/to/changed.ts
-biome format --write path/to/changed.ts
-biome lint --write path/to/changed.ts
-oxlint --fix path/to/changed.ts
-```
+Run the project's configured linters; the smart-lint hook runs them per edit where installed.
 
 - Commit and CI checks stay non-mutating (`biome lint`, `oxlint`, `eslint`).
 - Use package scripts for whole-project checks instead of widening a file-scoped command.

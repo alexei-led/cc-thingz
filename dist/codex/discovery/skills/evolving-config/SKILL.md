@@ -1,5 +1,5 @@
 ---
-{"description":"Audit and improve AI coding-agent configuration. Use when reviewing or changing Claude Code, Pi, Codex, Copilot, Cursor, Grok, skill, agent, hook, MCP, permission, package, generated-export, Git guardrail, or file-protector setup. Default is review-only; fixes require explicit user approval or --fix. NOT for score-only instruction review or prompt lint; use reviewing-instructions. NOT for application config, git hygiene, code bugs, ordinary docs, or generated files without their source.","name":"evolving-config"}
+{"description":"Audit and improve AI coding-agent configuration. Use when reviewing or changing Claude Code, Pi, Codex, Copilot, Cursor, Grok, skill, agent, hook, MCP, permission, package, generated-export, Git guardrail, or file-protector setup. Default is review-only; fixes require explicit user approval or --fix. NOT for score-only instruction review or prompt lint; use writing-skills. NOT for application config, git hygiene, code bugs, ordinary docs, or generated files without their source.","name":"evolving-config"}
 ---
 <!-- Codex platform guidance -->
 <!-- Use this platform's installed tool names exactly for shell, file reads, and search. If a referenced helper or optional tool is unavailable, say so and continue with built-in tools. -->
@@ -59,40 +59,7 @@ deployment is part of the request.
 Use finding tags such as `routing/thin-router`, `context/weak-pointer`, or
 `invocation/over-model-invoked` when they sharpen the issue.
 
-```markdown
-## Config Audit
-
-Scope: <platforms/files>
-Mode: review-only | fix-approved
-Sources: <local files and docs checked>
-Confidence: high | medium | low
-
-### Summary
-
-- Files reviewed: N
-- Generated files skipped: N
-- Main risk: <one sentence>
-
-### Critical
-
-- `path:line` — <category[/subtype]>: <issue>. Evidence: <fact>. Fix: <action>.
-
-### Important
-
-- `path:line` — <category[/subtype]>: <issue>. Evidence: <fact>. Fix: <action>.
-
-### Suggested
-
-- `path:line` — <category[/subtype]>: <issue>. Evidence: <fact>. Fix: <action>.
-
-### Working Well
-
-- <config that should stay as-is>
-
-### Verification
-
-- <command run or recommended>
-```
+Report scope, mode (review-only or fix-approved), sources checked, confidence, and files reviewed. Group findings by severity (Critical, Important, Suggested), each as `path:line` with category, issue, evidence, and fix. Add what works well and the verification run or recommended.
 
 Omit empty severity sections. If no findings are confirmed, say `No confirmed
 findings.` When official docs are unavailable, rely on local evidence, lower

@@ -27,11 +27,9 @@ language guidance limits the review.
 
 ## Workflow ownership
 
-This skill owns the finding rubric and domain references. Coding-posture owns the
-general review checklist. Use Revmux for explicitly requested multi-agent review
-when installed, and Revdiff for explicitly requested interactive annotations;
-neither is required for an ordinary review. Do not run several review workflows
-for one request unless the user asks.
+This skill owns the finding rubric and domain references; coding-posture owns
+the general review checklist. Use Revmux or Revdiff only when the user asks for
+multi-agent review or interactive annotations.
 
 ## Scope
 
@@ -58,7 +56,6 @@ Default is standard.
 ## Evidence
 
 - Prove each claim from source or observed checks. A read-only reviewer reports checks to run; the caller or engineer executes them. Do not present a proposed check as a passing result.
-- If a code-graph tool (GitNexus, codegraph) is installed, use it for caller, impact, and test-coverage questions on broad or public-API changes; a stale index is a coverage gap, not evidence.
 - Web research is for public facts only (CVEs, official docs). Never send private code or diffs to web tools.
 - Skip style that project tooling already enforces. List suspicious code outside scope as out of scope instead of widening the review.
 - Review generated or vendored files only when source generation is in scope.
@@ -72,7 +69,6 @@ Scope: <description>
 Depth: quick | standard | deep | team | external
 Languages: <list>
 Coverage: complete | partial — <reason>
-Graph evidence: none | <tool> — <freshness/gaps>
 External review: not requested | completed | unavailable | skipped — <reason>
 Score: <N/10 if requested> — confidence <high|medium|low>
 

@@ -1,5 +1,5 @@
 ---
-{"agent":"engineer","allowed-tools":["Read","Bash","Grep","Glob","Bash(terraform *)","Bash(tofu *)","Bash(kubectl *)","Bash(kustomize *)","Bash(helm *)","Bash(docker *)","Bash(actionlint *)","Bash(zizmor *)","Bash(tflint *)","Bash(checkov *)","Bash(trivy *)","Bash(kubeconform *)","Bash(kube-linter *)","Bash(kubescape *)","Bash(conftest *)","Bash(hadolint *)","Bash(syft *)","Bash(grype *)","Bash(cosign *)","Bash(gcloud *)","Bash(gsutil *)","Bash(bq *)","Bash(aws *)","Bash(jq *)","Bash(yq *)","Bash(systemctl *)","Bash(journalctl *)","AskUserQuestion"],"argument-hint":"[task | --dry-run | --apply \u003cenvironment\u003e]","context":"fork","description":"Author, inspect, troubleshoot, review, and apply (after explicit confirmation) infrastructure across IaC, Kubernetes, cloud resources, containers, CI/CD, and Linux hosts. Use when changing Terraform/OpenTofu, Kubernetes, Helm, Kustomize, Dockerfiles, GitHub Actions workflow/job/permissions semantics, AWS, GCP, Cloud Run, BigQuery, IAM, logs, instances, or service health, or when the user says \"deploy\", \"deploy to staging\", \"terraform apply\", \"helm upgrade\", \"kubectl apply\", \"rollout\", \"deploy check\", \"validate deployment\", or \"validate infrastructure\". NOT for shell scripts, generic command pipelines, or only the shell body inside `run:` steps (see writing-shell).","name":"operating-infra","user-invocable":true}
+{"allowed-tools":["Read","Grep","Glob","Bash(terraform *)","Bash(tofu *)","Bash(kubectl *)","Bash(kustomize *)","Bash(helm *)","Bash(docker *)","Bash(actionlint *)","Bash(zizmor *)","Bash(tflint *)","Bash(checkov *)","Bash(trivy *)","Bash(kubeconform *)","Bash(kube-linter *)","Bash(kubescape *)","Bash(conftest *)","Bash(hadolint *)","Bash(syft *)","Bash(grype *)","Bash(cosign *)","Bash(gcloud *)","Bash(gsutil *)","Bash(bq *)","Bash(aws *)","Bash(jq *)","Bash(yq *)","Bash(systemctl *)","Bash(journalctl *)","AskUserQuestion"],"argument-hint":"[task | --dry-run | --apply \u003cenvironment\u003e]","description":"Author, inspect, troubleshoot, review, and apply (after explicit confirmation) infrastructure across IaC, Kubernetes, cloud resources, containers, CI/CD, and Linux hosts. Use when changing Terraform/OpenTofu, Kubernetes, Helm, Kustomize, Dockerfiles, GitHub Actions workflow/job/permissions semantics, AWS, GCP, Cloud Run, BigQuery, IAM, logs, instances, or service health, or when the user says \"deploy\", \"deploy to staging\", \"terraform apply\", \"helm upgrade\", \"kubectl apply\", \"rollout\", \"deploy check\", \"validate deployment\", or \"validate infrastructure\". NOT for shell scripts, generic command pipelines, or only the shell body inside `run:` steps (see writing-shell).","name":"operating-infra","user-invocable":true}
 ---
 
 # Operate Infrastructure
@@ -47,13 +47,4 @@ Done when the relevant build/test/lint checks pass on what you changed, or you n
 
 ## Output
 
-```text
-INFRA RESULT
-Scope: <files/resources/environment>
-Identity: <account/project/profile/region or not applicable>
-Status: DONE | NEEDS CONFIRMATION | BLOCKED | FAILED
-Evidence: <file:line, plan/log/status summary, command result>
-Changes or proposal: <minimal change or next step>
-Validation: <gate — pass/fail/skipped>
-Next: <safe next action, confirmation request, or none>
-```
+Report the scope, identity (account, project, profile, region), status (done, needs confirmation, blocked, or failed), evidence, the change or proposal, validation results, and the next safe action.

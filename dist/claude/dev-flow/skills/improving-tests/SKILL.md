@@ -1,5 +1,5 @@
 ---
-{"allowed-tools":["Task","TaskOutput","TaskCreate","TaskUpdate","TaskList","Read","Grep","Glob","LS","Edit","Write","AskUserQuestion","Bash(go test *)","Bash(go tool *)","Bash(golangci-lint *)","Bash(pytest *)","Bash(uv run pytest *)","Bash(bun test *)","Bash(bun run *)","Bash(npm test *)","Bash(pnpm test *)","Bash(yarn test *)","Bash(vitest *)","Bash(jest *)","Bash(npx vitest *)","Bash(npx jest *)","Bash(node --test *)","Bash(npx playwright *)","Bash(bunx playwright *)","Bash(cargo test *)","Bash(cargo nextest *)","Bash(dotnet test *)","Bash(./gradlew *)","Bash(./mvnw *)"],"argument-hint":"[review|refactor|coverage|tdd|performance|full]","context":"fork","description":"Improve test design, speed, and coverage with behavior-focused tests, useful seams, characterization tests, TDD, and test refactoring. Use when improving tests, optimizing slow suites, adding coverage, refactoring brittle tests, or removing test waste. NOT for fixing production bugs (use fixing-code), or reviewing non-test code quality (use reviewing-code).","name":"improving-tests","user-invocable":true}
+{"allowed-tools":["Task","TaskOutput","TaskCreate","TaskUpdate","TaskList","Read","Grep","Glob","LS","Edit","Write","AskUserQuestion","Bash(go test *)","Bash(go tool *)","Bash(golangci-lint *)","Bash(pytest *)","Bash(uv run pytest *)","Bash(bun test *)","Bash(bun run *)","Bash(npm test *)","Bash(pnpm test *)","Bash(yarn test *)","Bash(vitest *)","Bash(jest *)","Bash(npx vitest *)","Bash(npx jest *)","Bash(node --test *)","Bash(npx playwright *)","Bash(bunx playwright *)","Bash(cargo test *)","Bash(cargo nextest *)","Bash(dotnet test *)","Bash(./gradlew *)","Bash(./mvnw *)"],"argument-hint":"[review|refactor|coverage|tdd|performance|full]","description":"Improve test design, speed, and coverage with behavior-focused tests, useful seams, characterization tests, TDD, and test refactoring. Use when improving tests, optimizing slow suites, adding coverage, refactoring brittle tests, or removing test waste. NOT for fixing production bugs (use fixing-code), or reviewing non-test code quality (use reviewing-code).","name":"improving-tests","user-invocable":true}
 ---
 
 # Test Improvement
@@ -7,9 +7,8 @@
 Make tests catch real behavior regressions without blocking safe changes. Suite
 latency is a quality attribute; coverage is a signal, not the goal.
 
-The optional coding-posture plugin owns general test-first and refactoring
-procedure. This skill adds test-design and language-specific guidance; do not
-load both merely to repeat a checklist.
+This skill owns test design and language guidance; coding-posture owns general
+test-first and refactoring procedure.
 
 Without write access, return proposed changes (file, change, reason) instead of
 applying them.
@@ -46,7 +45,6 @@ Choose the mode from the request. Ask only when the choice changes the scope:
 - Parameterize cases that share setup and assertions; keep separate tests when that reads clearer.
 - Delete shallow or duplicate tests once stronger boundary tests cover the behavior.
 - Characterization tests before risky changes to legacy code capture current visible behavior, quirks included, at the public boundary.
-- If a code-graph tool (GitNexus, codegraph) is installed and fresh, use it to find affected flows and high fan-in code that needs regression coverage.
 
 ## Speed
 

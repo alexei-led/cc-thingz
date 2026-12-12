@@ -1,5 +1,5 @@
 ---
-{"allowed-tools":["Read","AskUserQuestion","Bash(git status *)","Bash(git branch *)","Bash(git worktree *)","Bash(git rev-parse *)","Bash(git symbolic-ref *)","Bash(git fetch *)","Bash(mkdir *)","Bash(rmdir *)","Bash(scripts/setup-worktree.sh *)","Bash(scripts/cleanup-worktree.sh *)","Bash(git switch *)","Bash(git log *)","Bash(git -C * status *)"],"context":"fork","description":"Creates and removes isolated git worktrees for parallel development. Use when starting feature work needing isolation, working on multiple branches simultaneously, or removing one specific worktree and its branch after its PR merges. NOT for simple branch switching, sweeping multiple stale worktrees or merged branches at once (use cleanup-git), or git hook/config setup (use configuring-git-hygiene).","name":"using-git-worktrees","user-invocable":true}
+{"allowed-tools":["Read","Bash(git status *)","Bash(git branch *)","Bash(git worktree *)","Bash(git rev-parse *)","Bash(git symbolic-ref *)","Bash(git fetch *)","Bash(mkdir *)","Bash(rmdir *)","Bash(scripts/setup-worktree.sh *)","Bash(scripts/cleanup-worktree.sh *)","Bash(git switch *)","Bash(git log *)","Bash(git -C * status *)"],"context":"fork","description":"Creates and removes isolated git worktrees for parallel development. Use when starting feature work needing isolation, working on multiple branches simultaneously, or removing one specific worktree and its branch after its PR merges. NOT for simple branch switching, sweeping multiple stale worktrees or merged branches at once (use cleanup-git), or git hook/config setup (use configuring-git-hygiene).","name":"using-git-worktrees","user-invocable":true}
 ---
 
 # Git Worktrees
@@ -28,7 +28,7 @@ The script runs `git worktree add` from the main worktree root. It checks out an
 scripts/cleanup-worktree.sh [branch]
 ```
 
-A cleanup request authorizes removal of a clean, verified merged worktree and its branch without another confirmation. The script fetches first and verifies Git ancestry, a merged PR bound to the repository/base/head, or an equivalent squash patch without `gh`. It preserves new commits and uncommitted files, including ignored files. For an exception, show the exact target, full tip OID, commits and files at risk, then ask once. After consent, recheck the tip and files and run `--force <branch>` yourself; never require the user to copy and run the command. Main, protected, and locked worktrees remain guarded even with force. For bulk or stale cleanup and command-local hook consent, use cleanup-git. Leave `git pull` out of cleanup; update the integration worktree separately only when clean and requested.
+The script delegates to the cleanup-git script, so the merge proof, safety checks, and `--force` consent rules are cleanup-git's: read its SKILL.md before any `--force`. A cleanup request authorizes removal of a clean, verified merged worktree and its branch. For bulk or stale cleanup, use cleanup-git. Leave `git pull` out of cleanup; update the integration worktree separately only when clean and requested.
 
 For cases the scripts refuse or don't cover, read [workflow.md](references/workflow.md).
 
