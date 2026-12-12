@@ -10,7 +10,6 @@
       "Bash(git commit *)",
       "Bash(scripts/commit-state.sh *)"
     ],
-    "context": "fork",
     "user-invocable": true
   }
 }
