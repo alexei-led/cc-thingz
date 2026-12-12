@@ -8,11 +8,43 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+### Changed
+
+- `lint-instructions.py` moved to `src/skills/writing-skills/scripts/`. It now
+  also checks skill `name` length (at most 64) and match with its directory,
+  `description` length (at most 1024), and verification or thinking rituals
+  ("double-check", "think step by step", "think carefully", "take your time",
+  "re-read your answer").
+- Claude Code: 15 skills now load into the main conversation instead of a
+  forked subagent: the eight `writing-*` language skills, `brainstorming-ideas`,
+  `fixing-code`, `improving-tests`, `evolving-config`, `operating-infra`,
+  `configuring-git-hygiene`, and `committing-code`. A forked skill gets no
+  conversation history and cannot ask questions, so these skills now see the
+  task's context and can ask through `AskUserQuestion`. The language skills no
+  longer hand work to the `engineer` agent or pre-approve `Bash`, `Edit`, and
+  `Write`, and `operating-infra` no longer pre-approves every `Bash` command.
+- Claude Code: `reviewing-code` and `using-git-worktrees` still fork and no
+  longer list `AskUserQuestion`, which a forked subagent cannot use;
+  `browser-automation` no longer tells its fork to ask. A review with no scope
+  now covers uncommitted changes, or else the branch, and names the scope in
+  its report.
+- Skills carry fewer duplicated rules and fixed report templates: the
+  `documenting-code` style reference and the sentence-length, contraction, and
+  semicolon lint rules are gone, and language skills keep only linting policy
+  and non-overlapping testing guidance.
+- The Claude Code `runner` agent no longer allows `Bash(find*)`; use Glob.
+  Claude Code doc links in `evolving-config` point to `code.claude.com`.
+
 ### Removed
 
 - The `session-start` hook, which only printed the detected project type, and the
   opt-in `release-guard` hook with its `HOOK_RELEASE_GUARD=1` switch, plus the
   "Optional release guard" section of the `releasing-code` skill.
+- The `reviewing-instructions` skill, folded into `writing-skills`. Its review
+  procedure is now `references/review.md` in `writing-skills`, and the
+  weighted 0-10 scoring, caps, and calibration are gone: reviews report
+  pass/fail findings. `installation-doctor` flags an installed
+  `reviewing-instructions` skill and points to `writing-skills`.
 
 ### Fixed
 
@@ -31,6 +63,11 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 - If you set `HOOK_RELEASE_GUARD=1`, remove it: no hook reads it now, and direct
   `gh release create` or `gh release edit` calls are no longer checked. Publish
   releases by pushing the tag, as `CONTRIBUTING.md` describes.
+- If you installed `reviewing-instructions`, remove it and use `writing-skills`
+  for linting, auditing, and reviewing instruction files. Update any script or
+  permission rule that calls
+  `src/skills/reviewing-instructions/scripts/lint-instructions.py` to the
+  `writing-skills` path.
 
 ## [8.5.0] - 2026-12-11
 

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Advisory plain-language lint for Markdown prose.
 
-Usage: prose-lint.py [--max-words N] [--strict] [FILE_OR_DIR ...]
+Usage: prose-lint.py [--strict] [FILE_OR_DIR ...]
 
-Flags weak modals, contractions, semicolons, filler words, Latin abbreviations,
-and sentences longer than --max-words (default 25). Skips front matter, fenced
-code, inline code, tables, headings, and HTML. Exit status is 0 unless
+Flags weak modals, filler words, and Latin abbreviations. Skips front matter,
+fenced code, inline code, tables, headings, and HTML. Exit status is 0 unless
 --strict is given and there are findings.
 """
 
@@ -21,14 +20,6 @@ FENCE_RE = re.compile(r"^\s*(```|~~~)")
 LIST_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
 RULES = [
     ("modal", re.compile(r"\b(should|would|might|could|may)\b", re.I)),
-    (
-        "contraction",
-        re.compile(
-            r"\b\w+(?:n't|'ll|'re|'ve|'d|'m)\b|\b(?:it|that|there|here|what|let)'s\b",
-            re.I,
-        ),
-    ),
-    ("semicolon", re.compile(r";")),
     (
         "filler",
         re.compile(
@@ -101,7 +92,7 @@ def clean(text: str) -> str:
     return re.sub(r"\*\*|__", "", text)
 
 
-def lint(path: Path, max_words: int) -> list[str]:
+def lint(path: Path) -> list[str]:
     findings = []
     for number, unit in prose_units(path.read_text(encoding="utf-8", errors="replace")):
         text = clean(unit)
@@ -111,12 +102,6 @@ def lint(path: Path, max_words: int) -> list[str]:
                 findings.append(
                     f"{path}:{number}: {name}: {match.group(0)!r} in: {unit[:90]}"
                 )
-        for sentence in re.split(r"(?<=[.!?])\s+", text):
-            words = len(sentence.split())
-            if words > max_words:
-                findings.append(
-                    f"{path}:{number}: long-sentence: {words} words: {sentence[:90]}"
-                )
     return findings
 
 
@@ -125,10 +110,9 @@ def main() -> int:
         description="Advisory plain-language lint for Markdown prose."
     )
     parser.add_argument("paths", nargs="*")
-    parser.add_argument("--max-words", type=int, default=25)
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
-    findings = [f for p in markdown_files(args.paths) for f in lint(p, args.max_words)]
+    findings = [f for p in markdown_files(args.paths) for f in lint(p)]
     for finding in findings:
         print(finding)
     print(f"{len(findings)} findings")

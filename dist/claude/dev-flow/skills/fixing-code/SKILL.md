@@ -1,14 +1,13 @@
 ---
-{"allowed-tools":["Task","TaskOutput","TaskCreate","TaskUpdate","TaskList","Read","Grep","Glob","Edit","Write","AskUserQuestion","Bash(make *)","Bash(go *)","Bash(golangci-lint *)","Bash(pytest *)","Bash(ruff *)","Bash(npm *)","Bash(bun *)","Bash(bunx *)","Bash(uv run pytest *)","Bash(cargo *)","Bash(dotnet *)","Bash(./gradlew *)","Bash(./mvnw *)"],"argument-hint":"[diagnose|investigate] [team]","context":"fork","description":"Fix code defects with a reproducible feedback loop, root-cause diagnosis, minimal patch, regression test, and clean verification. Use when debugging, diagnosing, or resolving lint/test/build failures. NOT for test-suite cleanup without a production bug (use improving-tests), or code review findings without fixes (use reviewing-code).","name":"fixing-code","user-invocable":true}
+{"allowed-tools":["Task","TaskOutput","TaskCreate","TaskUpdate","TaskList","Read","Grep","Glob","Edit","Write","AskUserQuestion","Bash(make *)","Bash(go *)","Bash(golangci-lint *)","Bash(pytest *)","Bash(ruff *)","Bash(npm *)","Bash(bun *)","Bash(bunx *)","Bash(uv run pytest *)","Bash(cargo *)","Bash(dotnet *)","Bash(./gradlew *)","Bash(./mvnw *)"],"argument-hint":"[diagnose|investigate] [team]","description":"Fix code defects with a reproducible feedback loop, root-cause diagnosis, minimal patch, regression test, and clean verification. Use when debugging, diagnosing, or resolving lint/test/build failures. NOT for test-suite cleanup without a production bug (use improving-tests), or code review findings without fixes (use reviewing-code).","name":"fixing-code","user-invocable":true}
 ---
 
 # Fix and Diagnose Code
 
 Fix the requested defect or failing gate, one verified root cause at a time.
-Use the matching `writing-<lang>` skill for toolchain commands. The optional
-coding-posture plugin owns general debugging and fix procedure; this skill owns
-the defect evidence and regression contract. Do not load both just to repeat
-process steps.
+Use the matching `writing-<lang>` skill for toolchain commands. This skill owns the
+defect evidence and regression contract; coding-posture owns general debugging
+procedure.
 
 Without write access, return proposed changes (file, change, reason) instead of
 applying them.
@@ -27,7 +26,6 @@ applying them.
 - **Regression test** at the seam where the user saw the bug. If only a shallow seam exists, say so rather than adding a fake-confidence helper test.
 - Remove temporary probes or promote them to regression tests.
 - Browser-only symptoms go to browser-automation unless a cheaper CLI or unit signal exists.
-- If a code-graph tool (GitNexus, codegraph) is installed and fresh, use it to find callers or impact before changing widely used code.
 
 Done when the original repro passes, or its absence is reported with the
 contract evidence and a passing regression test. Report a missing test seam;

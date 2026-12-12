@@ -1,4 +1,4 @@
-"""Tests for src/skills/reviewing-instructions/scripts/lint-instructions.py."""
+"""Tests for src/skills/writing-skills/scripts/lint-instructions.py."""
 
 from __future__ import annotations
 
@@ -11,12 +11,7 @@ import pytest
 from conftest import REPO_ROOT
 
 SCRIPT = (
-    REPO_ROOT
-    / "src"
-    / "skills"
-    / "reviewing-instructions"
-    / "scripts"
-    / "lint-instructions.py"
+    REPO_ROOT / "src" / "skills" / "writing-skills" / "scripts" / "lint-instructions.py"
 )
 GOOD_DESCRIPTION = "Do X. Use when Y. NOT for Z."
 
@@ -70,8 +65,16 @@ def _rule_ids(
         ("caps ALWAYS", "ALWAYS confirm deletes.\n", {"F-NO-EMPHASIS"}),
         ("think harder", "Think harder about it.\n", {"F-NO-EMPHASIS"}),
         ("plain never", "Never push to main.\n", set()),
-        ("think step by step", "Think step by step.\n", {"F-NO-EMPHASIS"}),
-        ("think carefully", "Please think carefully here.\n", {"F-NO-EMPHASIS"}),
+        ("think step by step", "Think step by step.\n", {"F-NO-RITUAL"}),
+        ("think carefully", "Please think carefully here.\n", {"F-NO-RITUAL"}),
+        ("double-check", "Double-check the result.\n", {"F-NO-RITUAL"}),
+        ("double check", "Then double check it.\n", {"F-NO-RITUAL"}),
+        ("take your time", "Take your time.\n", {"F-NO-RITUAL"}),
+        ("reread answer", "Reread your answer first.\n", {"F-NO-RITUAL"}),
+        ("re-read answer", "Re-read your answer first.\n", {"F-NO-RITUAL"}),
+        ("ritual in fence", "```\ndouble-check this\n```\n", set()),
+        ("ritual in inline code", "Ban `take your time`.\n", set()),
+        ("plain check", "Run the check once.\n", set()),
         ("caps in inline code", "Match the `CRITICAL` label.\n", set()),
         ("quoted mention", 'Drop "MANDATORY" and "think step by step".\n', set()),
         ("caps in backtick fence", "```\nIMPORTANT: x\n```\n", set()),
@@ -92,6 +95,10 @@ def test_body_rules(lint: ModuleType, case: str, body: str, expected: set[str]) 
         ("skill", "Helps with things.", "writing-things", {"K-DESC"}),
         ("skill", GOOD_DESCRIPTION, "Writing_Things", {"K-NAME"}),
         ("skill", GOOD_DESCRIPTION, "a-b", {"K-NAME"}),
+        ("skill", GOOD_DESCRIPTION, "a" * 64, set()),
+        ("skill", GOOD_DESCRIPTION, "a" * 65, {"K-NAME-LEN"}),
+        ("skill", "Use when Y. " + "x" * 1012, "writing-things", set()),
+        ("skill", "Use when Y. " + "x" * 1013, "writing-things", {"K-DESC-LEN"}),
         ("instruction", "Helps with things.", "Writing_Things", set()),
     ],
 )
@@ -104,6 +111,20 @@ def test_frontmatter_rules(
     )
 
 
+def test_skill_name_must_match_directory(lint: ModuleType) -> None:
+    item = lint.InstructionFile(
+        path=Path("other-dir") / "SKILL.md",
+        rel="other-dir/SKILL.md",
+        kind="skill",
+        body="Do the thing.\n",
+        description=GOOD_DESCRIPTION,
+        metadata={"name": "writing-things"},
+    )
+    assert {f.rule_id for check in lint.ALL_CHECKS if (f := check(item))} == {
+        "K-NAME-DIR"
+    }
+
+
 def test_long_non_skill_file_is_not_budgeted(lint: ModuleType) -> None:
     assert _rule_ids(lint, "line\n" * 900, kind="instruction") == set()
 
@@ -111,7 +132,8 @@ def test_long_non_skill_file_is_not_budgeted(lint: ModuleType) -> None:
 def test_frontmatter_model_and_tools_do_not_change_findings(
     lint: ModuleType, tmp_path: Path
 ) -> None:
-    skill = tmp_path / "SKILL.md"
+    skill = tmp_path / "writing-things" / "SKILL.md"
+    skill.parent.mkdir()
     skill.write_text(
         "---\nname: writing-things\ndescription: Use when X.\n"
         "model: sonnet\nallowed-tools: [Bash, Edit]\n---\n\nShip it.\n"

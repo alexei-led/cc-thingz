@@ -28,7 +28,6 @@
       "Bash(git show *)"
     ],
     "argument-hint": "[idea|plan|grill|debate] <topic-or-plan>",
-    "context": "fork",
     "user-invocable": true
   }
 }

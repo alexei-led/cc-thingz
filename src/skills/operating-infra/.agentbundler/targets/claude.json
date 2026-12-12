@@ -1,9 +1,7 @@
 {
   "frontmatterPatch": {
-    "agent": "engineer",
     "allowed-tools": [
       "Read",
-      "Bash",
       "Grep",
       "Glob",
       "Bash(terraform *)",
@@ -36,7 +34,6 @@
       "AskUserQuestion"
     ],
     "argument-hint": "[task | --dry-run | --apply <environment>]",
-    "context": "fork",
     "user-invocable": true
   }
 }

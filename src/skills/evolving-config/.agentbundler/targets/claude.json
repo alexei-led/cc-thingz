@@ -20,7 +20,6 @@
       "AskUserQuestion"
     ],
     "argument-hint": "[--fix] [scope]",
-    "context": "fork",
     "user-invocable": true
   }
 }
