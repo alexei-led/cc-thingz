@@ -19,7 +19,7 @@ fixtures.
 - Key shared real resources (ports, databases, tmux sessions, fixed filenames, queues) by `PYTEST_XDIST_WORKER`.
 - Replace `time.sleep`/`asyncio.sleep` with poll-until-condition helpers (small interval, hard timeout), or freeze time with the project's clock tool. Lower test-only timeouts so failure paths are fast too.
 - Session or module fixtures only for immutable setup; for costly mutable artifacts (git repos, populated databases), build once and copy per test.
-- Move heavy import-time work into fixtures. New pytest config: explicit `testpaths` and `--import-mode=importlib`.
+- Move heavy import-time work into fixtures.
 - Stub expensive autouse behavior in unit tests; opt in to the real thing where it is under test.
-- Mark slow tiers (`integration`, `e2e`, `live`, `llm`) and keep the default command on the fast tier. Use `--last-failed` in the edit loop.
+- Keep the default command on the fast tier (`llm` is a slow tier too). Use `--last-failed` in the edit loop.
 - Mature suites can add a hook that fails non-slow tests above an env-tunable wall-time ceiling.

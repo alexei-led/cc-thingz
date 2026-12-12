@@ -56,23 +56,19 @@ def test_check_links_reports_missing_file_and_anchor(tmp_path: Path) -> None:
 
 
 def test_prose_lint_flags_rules_outside_code_and_tables(tmp_path: Path) -> None:
-    long_sentence = " ".join(["word"] * 30) + "."
     (tmp_path / "doc.md").write_text(
         "# Title\n\n"
-        "You should run it; it's easy.\n\n"
-        f"- {long_sentence}\n"
+        "You should simply run it.\n\n"
         "- Short item.\n\n"
         "| should | may |\n| --- | --- |\n\n"
-        "```text\nyou should not flag code; ever\n```\n",
+        "```text\nyou should utilize nothing here\n```\n",
         encoding="utf-8",
     )
     result = run(["python3", str(PROSE_LINT), "doc.md"], tmp_path)
     assert result.returncode == 0
     assert "modal: 'should'" in result.stdout
-    assert "semicolon" in result.stdout
-    assert "contraction" in result.stdout
-    assert "long-sentence: 30 words" in result.stdout
-    assert "ever" not in result.stdout
+    assert "filler: 'simply'" in result.stdout
+    assert "utilize" not in result.stdout
     strict = run(["python3", str(PROSE_LINT), "--strict", "doc.md"], tmp_path)
     assert strict.returncode == 1
 

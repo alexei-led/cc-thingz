@@ -1,12 +1,6 @@
 # Rust Linting
 
-Use the project's commands first. Edit loop, scoped to one package:
-
-```bash
-cargo check -p crate_name --all-targets
-cargo clippy -p crate_name --all-targets -- -D warnings
-cargo fmt --check
-```
+Run the project's configured linters; the smart-lint hook runs them per edit where installed.
 
 - In a single-file edit hook, `rustfmt --edition <edition> path.rs` is fine; the final check is `cargo fmt --check` so Cargo applies crate settings.
 - Fix Clippy warnings instead of adding `#[allow(...)]`. A needed allow stays narrow and states the invariant or false positive.
