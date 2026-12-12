@@ -1,5 +1,5 @@
 ---
-{"allowed-tools":["Task","TaskOutput","TaskCreate","TaskUpdate","TaskList","AskUserQuestion","Read","Grep","Glob","LS","Bash(git *)","Bash(gh pr *)","Bash(gh api *)"],"argument-hint":"[quick|deep] [team] [external]","context":"fork","description":"Use when reviewing changed code, PRs, diffs, or specific files. Finds evidence-backed defects in security, correctness, tests, reliability, performance, maintainability, and docs. Supports quick, standard, deep, team, and external-review modes, plus a simplify mode for over-engineering and \"what can we delete\" reviews. NOT for repo-wide architecture review, general codebase exploration, fixing issues (use fixing-code), or improving tests without a code review (use improving-tests).","name":"reviewing-code","user-invocable":true}
+{"allowed-tools":["Task","Read","Grep","Glob","LS","Bash(git *)","Bash(gh pr *)","Bash(gh api *)"],"argument-hint":"[quick|deep] [team] [external]","context":"fork","description":"Use when reviewing changed code, PRs, diffs, or specific files. Finds evidence-backed defects in security, correctness, tests, reliability, performance, maintainability, and docs. Supports quick, standard, deep, team, and external-review modes, plus a simplify mode for over-engineering and \"what can we delete\" reviews. NOT for repo-wide architecture review, general codebase exploration, fixing issues (use fixing-code), or improving tests without a code review (use improving-tests).","name":"reviewing-code","user-invocable":true}
 ---
 
 # Code Review
@@ -104,8 +104,7 @@ Omit empty sections, except Needs review when it explains partial coverage.
 
 ### Claude tools
 
-- Missing scope: ask with `AskUserQuestion`, header `Review scope`, offering the three scope options above.
-- Track phases with `TaskCreate` and `TaskUpdate` on reviews longer than a few steps.
+- Missing scope: this review runs as a forked subagent and cannot ask. Review uncommitted changes if there are any, otherwise the branch compared to the default branch, and name the scope in the report.
 - Team mode: run each sub-task as the read-only `reviewer` agent with the rubric and its dimension or file group.
 - External mode: run configured external reviewer bridges in parallel; depend on no specific bridge or model.
 - If memory search is available, check past observations for files in scope only to avoid re-raising settled findings; memory is never evidence for a new finding.

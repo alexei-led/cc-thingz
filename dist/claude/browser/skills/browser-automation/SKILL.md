@@ -73,7 +73,7 @@ Read the action from `$ARGUMENTS`:
 - `screenshot <url|feature>`: capture visual evidence.
 - `record <flow>`: script a manual browser session.
 - `test [target]`: run or generate browser tests.
-- Empty: ask which action with AskUserQuestion.
+- Empty: infer the action from the request; if it stays unclear, stop and return the question in the report.
 
 Use browser tools for rendered state and Bash for dev servers, project
 runners, and the bundled scripts.
