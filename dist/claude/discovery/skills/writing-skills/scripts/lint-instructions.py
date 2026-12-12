@@ -11,6 +11,7 @@ that the review in src/skills/writing-skills/references/review.md should verify.
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from dataclasses import dataclass, field
@@ -533,22 +534,6 @@ ALL_CHECKS = [
 # -------------------------------------------------------------------
 
 
-def _scope_tokens(argv: list[str]) -> list[str]:
-    tokens: list[str] = []
-    skip_next = False
-    for arg in argv:
-        if skip_next:
-            skip_next = False
-            continue
-        if arg == "--model":
-            skip_next = True
-            continue
-        if arg.startswith("--"):
-            continue
-        tokens.append(arg)
-    return tokens
-
-
 def _candidate_scope_paths(token: str) -> list[Path]:
     raw = Path(token)
     paths: list[Path] = []
@@ -588,9 +573,8 @@ def _matches_scope(item: InstructionFile, scope: Path) -> bool:
 
 
 def filter_by_scope(
-    files: list[InstructionFile], argv: list[str]
+    files: list[InstructionFile], tokens: list[str]
 ) -> list[InstructionFile]:
-    tokens = _scope_tokens(argv)
     if not tokens:
         return files
 
@@ -615,7 +599,15 @@ def filter_by_scope(
 
 
 def main() -> int:
-    files = filter_by_scope(discover_files(), sys.argv[1:])
+    parser = argparse.ArgumentParser(
+        description="Advisory lint for AI instruction files; always exits 0."
+    )
+    parser.add_argument(
+        "scope",
+        nargs="*",
+        help="files, directories, or skill names to lint (default: whole repo)",
+    )
+    files = filter_by_scope(discover_files(), parser.parse_args().scope)
     if not files:
         print("No instruction files found for scope.")
         return 0

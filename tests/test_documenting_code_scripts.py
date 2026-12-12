@@ -55,6 +55,16 @@ def test_check_links_reports_missing_file_and_anchor(tmp_path: Path) -> None:
     assert "nowhere.md" not in result.stdout
 
 
+def test_check_links_rejects_missing_path_and_prints_help(tmp_path: Path) -> None:
+    missing = run(["python3", str(CHECK_LINKS), "typo.md"], tmp_path)
+    assert missing.returncode == 2
+    assert "not found: typo.md" in missing.stdout
+
+    usage = run(["python3", str(CHECK_LINKS), "--help"], tmp_path)
+    assert usage.returncode == 0
+    assert usage.stdout.startswith("usage: check-links.py")
+
+
 def test_prose_lint_flags_rules_outside_code_and_tables(tmp_path: Path) -> None:
     (tmp_path / "doc.md").write_text(
         "# Title\n\n"

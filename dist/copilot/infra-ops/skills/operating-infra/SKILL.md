@@ -35,7 +35,7 @@ Run the gates for changed types when the tools exist.
 
 - Terraform/OpenTofu (or `tofu` equivalents): `fmt`, `init -backend=false` when possible, `validate`, `plan`, `tflint`, `checkov` or `trivy config`.
 - Kubernetes/Kustomize: render first, then `kubeconform` against the target version, then `kube-linter`, `kubescape`, `conftest`, or `kyverno`.
-- Helm: `helm lint`, `helm template` for every relevant values file, the Kubernetes gates on the output, and `helm diff` before an upgrade counts as safe.
+- Helm: `helm lint`, `helm template` for every relevant values file, the Kubernetes gates on the output, and `helm diff` (helm-diff plugin) before an upgrade counts as safe.
 - Dockerfile/images: `hadolint`, `trivy`.
 - GitHub Actions: `actionlint`, `zizmor`.
 - Cloud CLI: inventory, cost estimate or dry-run when available, and IAM/quota checks before mutation.
