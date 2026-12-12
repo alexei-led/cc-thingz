@@ -37,14 +37,32 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ### Removed
 
+- The `session-start` hook, which only printed the detected project type, and the
+  opt-in `release-guard` hook with its `HOOK_RELEASE_GUARD=1` switch, plus the
+  "Optional release guard" section of the `releasing-code` skill.
 - The `reviewing-instructions` skill, folded into `writing-skills`. Its review
   procedure is now `references/review.md` in `writing-skills`, and the
   weighted 0-10 scoring, caps, and calibration are gone: reviews report
   pass/fail findings. `installation-doctor` flags an installed
   `reviewing-instructions` skill and points to `writing-skills`.
 
+### Fixed
+
+- `cleanup-git` and `cleanup-worktree.sh` reported a worktree that held only
+  gitignored files (`.venv`, `node_modules`, caches) as having uncommitted
+  changes. They now report `dirty` for tracked changes or untracked files and
+  `only ignored files: <entries>` otherwise. Removing a worktree with ignored
+  files still needs explicit consent (`--force --branch <name>`).
+- `cleanup-worktree.sh` now delegates to the `cleanup-git` script for one branch,
+  so merge proof and safety checks live in one place. `cleanup-git.sh --force
+  --branch <name>` now also removes that target's worktree when it holds
+  uncommitted or ignored files or its merge is unproven.
+
 ### Upgrade
 
+- If you set `HOOK_RELEASE_GUARD=1`, remove it: no hook reads it now, and direct
+  `gh release create` or `gh release edit` calls are no longer checked. Publish
+  releases by pushing the tag, as `CONTRIBUTING.md` describes.
 - If you installed `reviewing-instructions`, remove it and use `writing-skills`
   for linting, auditing, and reviewing instruction files. Update any script or
   permission rule that calls

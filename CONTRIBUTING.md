@@ -178,7 +178,5 @@ assets, stores the prior title/body and publication-state flags in a 90-day
 workflow artifact linked in the run summary, and permits correction of a wrong
 title before verifying the exact tag title, notes, and published state. It
 uploads no package files during repair. Do not use
-`gh release create` or `gh release edit` for cc-thingz. The optional `HOOK_RELEASE_GUARD=1` check covers only direct supported
-`gh release` forms; it is not authorization and does not parse general shell or
-release-policy configuration. External publication still requires explicit
-user authorization.
+`gh release create` or `gh release edit` for cc-thingz. External publication
+still requires explicit user authorization.

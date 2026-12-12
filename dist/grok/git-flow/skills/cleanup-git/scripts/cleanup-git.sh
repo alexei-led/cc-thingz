@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Remove merged or gone local branches and their clean worktrees.
-# Dry-run by default. Pass --apply to execute, --force to drop ahead branches.
+# Dry-run by default. Pass --apply to execute, --force --branch <name> to discard one approved target.
 
 set -euo pipefail
 
@@ -17,7 +17,8 @@ usage() {
 	cat <<'EOF'
 Usage: cleanup-git.sh [--apply] [--branch <name>] [--force] [--base <ref>]
 
---force requires --branch and explicit consent for that branch's ahead commits.
+--force requires --branch and explicit user consent for that branch: it discards
+the branch's unmerged commits, uncommitted changes, and ignored files.
 
 Dry-run by default. Removes clean worktrees and local branches whose branch is
 confirmed MERGED by GitHub, merged into the detected base branch, or whose
@@ -281,6 +282,12 @@ cleanup_reason_for() {
 	return 1
 }
 
+# --force --branch is explicit consent, so an unproven target is still removable.
+force_reason_for() {
+	CLEANUP_REASON="merge not proven, forced"
+	CLEANUP_AHEAD=$(ahead_count "$1")
+}
+
 list_worktrees() {
 	git worktree list --porcelain | awk '
 		function flush() {
@@ -294,6 +301,24 @@ list_worktrees() {
 		/^prunable/ { prunable=1; next }
 		END { flush() }
 	'
+}
+
+# Sets WT_STATE (clean | changes | ignored) and WT_IGNORED (top-level ignored
+# entries). "changes" means tracked modifications or untracked non-ignored
+# files; "ignored" means only gitignored files (.venv, node_modules, ...).
+# Returns 1 when status is unreadable.
+inspect_worktree() {
+	local dir=$1 changes ignored
+	WT_STATE=clean
+	WT_IGNORED=""
+	changes=$(git -C "$dir" status --porcelain --untracked-files=all 2>/dev/null) || return 1
+	ignored=$(git -C "$dir" status --porcelain --ignored 2>/dev/null) || return 1
+	WT_IGNORED=$(awk '/^!! /{sub(/^!! /, ""); printf "%s%s", sep, $0; sep=", "}' <<<"$ignored")
+	if [ -n "$changes" ]; then
+		WT_STATE=changes
+	elif [ -n "$WT_IGNORED" ]; then
+		WT_STATE=ignored
+	fi
 }
 
 branch_in_worktree() {
@@ -352,12 +377,16 @@ list_worktrees | while IFS=$'\t' read -r path branch; do
 			echo "  KEEP $path ($branch, locked)"
 			continue
 		fi
-		if ! status=$(git -C "$path" status --porcelain --untracked-files=all --ignored 2>/dev/null); then
+		if ! inspect_worktree "$path"; then
 			echo "  KEEP $path ($branch, status unknown)"
 			continue
 		fi
-		if [ -n "$status" ]; then
+		if [ "$WT_STATE" = changes ]; then
 			echo "  KEEP $path ($branch, dirty)"
+			continue
+		fi
+		if [ "$WT_STATE" = ignored ]; then
+			echo "  KEEP $path ($branch, only ignored files: $WT_IGNORED — discarding needs user consent)"
 			continue
 		fi
 		if ! git -C "$path" merge-base --is-ancestor HEAD "$BASE_REF" 2>/dev/null && ! squash_merged "$path" HEAD; then
@@ -383,15 +412,22 @@ list_worktrees | while IFS=$'\t' read -r path branch; do
 		echo "  KEEP $path ($branch, locked)"
 		continue
 	fi
-	if ! status=$(git -C "$path" status --porcelain --untracked-files=all --ignored 2>/dev/null); then
+	if ! inspect_worktree "$path"; then
 		echo "  KEEP $path ($branch, status unknown)"
 		continue
 	fi
-	if [ -n "$status" ]; then
+	# --force --branch is the user's consent for this one target: it discards
+	# its uncommitted and ignored files and unproven commits.
+	if [ "$WT_STATE" = changes ] && ! $FORCE; then
 		echo "  KEEP $path ($branch, dirty)"
 		continue
 	fi
+	if [ "$WT_STATE" = ignored ] && ! $FORCE; then
+		echo "  KEEP $path ($branch, only ignored files: $WT_IGNORED — discarding needs user consent, then --force --branch)"
+		continue
+	fi
 	cleanup_reason_for "$branch" || true
+	$FORCE && [ -z "$CLEANUP_REASON" ] && force_reason_for "$branch"
 	if [ -z "$CLEANUP_REASON" ]; then
 		echo "  skip $path ($branch, active)"
 		continue
@@ -410,11 +446,23 @@ list_worktrees | while IFS=$'\t' read -r path branch; do
 	elif [ "$CLEANUP_AHEAD" -gt 0 ]; then
 		ahead_suffix=", $CLEANUP_AHEAD ahead"
 	fi
+	case "$WT_STATE" in
+	changes) ahead_suffix="$ahead_suffix, discarding uncommitted changes" ;;
+	ignored) ahead_suffix="$ahead_suffix, discarding ignored files: $WT_IGNORED" ;;
+	esac
 	echo "  remove $path ($branch, $CLEANUP_REASON$ahead_suffix)"
-	run git worktree remove "$path" || {
-		echo "  warning: failed to remove worktree $path ($branch); leaving in place" >&2
-		continue
-	}
+	if $FORCE; then
+		tip=$(git rev-parse --verify "refs/heads/$branch") || continue
+		run git -c "cc-thingz.cleanupApproved=$tip" worktree remove --force "$path" || {
+			echo "  warning: failed to remove worktree $path ($branch); leaving in place" >&2
+			continue
+		}
+	else
+		run git worktree remove "$path" || {
+			echo "  warning: failed to remove worktree $path ($branch); leaving in place" >&2
+			continue
+		}
+	fi
 done
 
 echo "== branches =="
@@ -434,6 +482,7 @@ git for-each-ref --format='%(refname:short)' refs/heads/ | while read -r branch;
 		continue
 	fi
 	cleanup_reason_for "$branch" || true
+	$FORCE && [ -z "$CLEANUP_REASON" ] && force_reason_for "$branch"
 	if [ -z "$CLEANUP_REASON" ]; then
 		echo "  skip $branch (active)"
 		continue

@@ -146,7 +146,6 @@ def test_release_archives_have_native_install_roots(release_artifacts: Path) -> 
             name.endswith("skills/releasing-code/scripts/release_notes.py")
             for name in members
         )
-        assert any(name.endswith("release-guard/hook.py") for name in members)
         if target != "pi":
             archive_packages = {
                 name.split("/", 1)[0] for name in members if "/" in name

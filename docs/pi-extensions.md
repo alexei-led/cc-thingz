@@ -141,9 +141,9 @@ choose and report relevant verification. The hook still starts when disabled.
 
 ## Portable hooks
 
-`hooks/hooks.v1.json` and `agentbundler-hooks.ts` handle portable session-start,
-pre-tool, post-tool, stop, file-protection, git-guardrail,
-smart-lint, and test-runner descriptors. Hook subprocesses receive Agent
+`hooks/hooks.v1.json` and `agentbundler-hooks.ts` handle portable pre-tool,
+post-tool, stop, file-protection, git-guardrail, smart-lint, and test-runner
+descriptors. Hook subprocesses receive Agent
 Bundler's safe baseline plus the hook's declared environment allowlist.
 
 ## Pi compatibility runner
