@@ -16,6 +16,19 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   and non-overlapping testing guidance.
 - The Claude Code `runner` agent no longer allows `Bash(find*)`; use Glob.
   Claude Code doc links in `evolving-config` point to `code.claude.com`.
+- Claude Code: 15 skills now load into the main conversation instead of a
+  forked subagent: the eight `writing-*` language skills, `brainstorming-ideas`,
+  `fixing-code`, `improving-tests`, `evolving-config`, `operating-infra`,
+  `configuring-git-hygiene`, and `committing-code`. A forked skill gets no
+  conversation history and cannot ask questions, so these skills now see the
+  task's context and can ask through `AskUserQuestion`. The language skills no
+  longer hand work to the `engineer` agent or pre-approve `Bash`, `Edit`, and
+  `Write`, and `operating-infra` no longer pre-approves every `Bash` command.
+- Claude Code: `reviewing-code` and `using-git-worktrees` still fork and no
+  longer list `AskUserQuestion`, which a forked subagent cannot use;
+  `browser-automation` no longer tells its fork to ask. A review with no scope
+  now covers uncommitted changes, or else the branch, and names the scope in
+  its report.
 
 ## [8.5.0] - 2026-12-11
 

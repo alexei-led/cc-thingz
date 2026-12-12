@@ -22,7 +22,6 @@
       "Bash(pre-commit *)",
       "Bash(make *)"
     ],
-    "context": "fork",
     "user-invocable": true
   }
 }

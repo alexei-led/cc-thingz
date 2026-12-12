@@ -46,7 +46,6 @@
       "Bash(./mvnw *)"
     ],
     "argument-hint": "[review|refactor|coverage|tdd|performance|full]",
-    "context": "fork",
     "user-invocable": true
   }
 }
