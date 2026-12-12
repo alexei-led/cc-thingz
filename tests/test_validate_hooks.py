@@ -453,7 +453,9 @@ def test_stale_plugin_root_is_detected(vh, git_work: Path, tmp_path: Path) -> No
         for _, _, event, matcher, handler in registrations
     }
 
-    assert results[("Stop", None)].returncode == 127
+    stop = results[("Stop", None)]
+    assert stop.returncode != 0
+    assert any(marker in stop.stderr for marker in MISSING_FILE_MARKERS)
     assert all(
         result.returncode != 0 or '"deny"' in result.stdout
         for result in results.values()

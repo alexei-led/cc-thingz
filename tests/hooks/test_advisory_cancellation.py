@@ -16,6 +16,13 @@ import pytest
 from conftest import REPO_ROOT
 
 
+def hook_command(hook_name: str) -> list[str]:
+    hook_dir = REPO_ROOT / "src/hooks" / hook_name
+    if hook_name == "test-runner":
+        return ["python3", str(hook_dir / "hook.py")]
+    return ["bash", str(hook_dir / "hook.sh")]
+
+
 @pytest.mark.parametrize("hook_name", ["test-runner", "smart-lint"])
 def test_cancelled_advisory_hook_stops_its_tool_group(
     tmp_path: Path, hook_name: str
@@ -38,10 +45,9 @@ def test_cancelled_advisory_hook_stops_its_tool_group(
     payload = {"cwd": str(tmp_path), "session_id": "cancel"}
     if hook_name == "smart-lint":
         payload["tool_input"] = {"file_path": source}
-    hook = REPO_ROOT / "src/hooks" / hook_name / "hook.sh"
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "SKIP_TESTS": "0"}
     proc = subprocess.Popen(
-        ["bash", str(hook)],
+        hook_command(hook_name),
         cwd=tmp_path,
         env=env,
         stdin=subprocess.PIPE,
@@ -121,7 +127,7 @@ def test_advisory_hook_caps_tool_output_and_terminates_the_tool(
         payload["tool_input"] = {"file_path": source}
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "SKIP_TESTS": "0"}
     proc = subprocess.Popen(
-        ["bash", str(REPO_ROOT / "src/hooks" / hook_name / "hook.sh")],
+        hook_command(hook_name),
         cwd=tmp_path,
         env=env,
         stdin=subprocess.PIPE,

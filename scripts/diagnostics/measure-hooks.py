@@ -56,7 +56,7 @@ def measure(runs: int) -> dict:
                 },
             ),
             "test-runner-empty-state": (
-                ["bash", str(ROOT / "src/hooks/test-runner/hook.sh")],
+                ["python3", str(ROOT / "src/hooks/test-runner/hook.py")],
                 {"cwd": directory, "session_id": "empty"},
             ),
         }

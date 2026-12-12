@@ -10,6 +10,13 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ### Changed
 
+- The `test-runner` Stop hook now runs as a Python 3 standard-library script
+  (`hook.py`) instead of a 2,200-line Bash script. Supported languages and
+  runners, environment variables (`SKIP_TESTS`, `TEST_RUNNER_FULL`,
+  `TEST_RUNNER_TIMEOUT_SECS`, `TEST_RUNNER_DIFF_FALLBACK_LIMIT`,
+  `TEST_RUNNER_DEBUG`, `HOOK_PROJECT_FALLBACK`), output text, and the
+  always-exit-0 contract are unchanged. Package-script detection no longer
+  falls back to `node` or `bun` to read `package.json`.
 - `lint-instructions.py` moved to `src/skills/writing-skills/scripts/`. It now
   also checks skill `name` length (at most 64) and match with its directory,
   `description` length (at most 1024), and verification or thinking rituals
@@ -60,6 +67,12 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ### Upgrade
 
+- The Stop test runner needs `python3` 3.9 or newer on `PATH`. The Bash version
+  already required `python3` but accepted older releases. Bash is no longer
+  required for it.
+- The first Stop after upgrading in a session that already has saved test state
+  can rerun the focused tests once, because the change fingerprint format
+  changed.
 - If you set `HOOK_RELEASE_GUARD=1`, remove it: no hook reads it now, and direct
   `gh release create` or `gh release edit` calls are no longer checked. Publish
   releases by pushing the tag, as `CONTRIBUTING.md` describes.
