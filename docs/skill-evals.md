@@ -7,7 +7,7 @@ Skill evals are paid LLM regression tests for `SKILL.md` behavior. Keep them out
 Store fixtures under `tests/skill-evals/<plugin>/<skill>/`:
 
 ```text
-tests/skill-evals/discovery/reviewing-instructions/
+tests/skill-evals/discovery/writing-skills/
 └── evals/
     ├── evals.json
     └── files/
@@ -26,16 +26,16 @@ CI runs deterministic preparation separately from paid scores. Unknown fixture i
 
 ```json
 {
-  "skill_name": "reviewing-instructions",
+  "skill_name": "writing-skills",
   "evals": [
     {
-      "id": "clean-result-keeps-scores",
-      "name": "clean result keeps scores",
-      "prompt": "Review a clean AGENT.md and describe the required output contract.",
-      "expected_output": "The response keeps Summary and per-file Scores with evidence, and uses No confirmed findings only for Findings.",
+      "id": "clean-review-reports-no-findings",
+      "name": "clean review reports no findings",
+      "prompt": "Review a clean AGENT.md and describe the required output.",
+      "expected_output": "The response ends with 'No findings.' and invents no findings.",
       "assertions": [
-        "The output keeps the Summary section.",
-        "The output keeps per-file Scores with evidence."
+        "The output ends the review with 'No findings.'.",
+        "The output does not invent findings to fill the report."
       ]
     }
   ]
@@ -156,7 +156,7 @@ make skill-evals
 Run one skill:
 
 ```bash
-make skill-evals SKILL_EVAL_INCLUDE='discovery/skills/reviewing-instructions'
+make skill-evals SKILL_EVAL_INCLUDE='discovery/skills/writing-skills'
 ```
 
 Validate Pi exports without paid model calls:

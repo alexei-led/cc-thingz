@@ -71,7 +71,6 @@
       "installation-doctor",
       "looking-up-docs",
       "researching-web",
-      "reviewing-instructions",
       "writing-skills"
     ],
     "skill_targets": {},
@@ -93,12 +92,9 @@
       "researching-web": [
         "SKILL.md"
       ],
-      "reviewing-instructions": [
+      "writing-skills": [
         "SKILL.md",
         "scripts/lint-instructions.py"
-      ],
-      "writing-skills": [
-        "SKILL.md"
       ]
     }
   },

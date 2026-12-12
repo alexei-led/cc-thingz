@@ -163,7 +163,7 @@ validate-hooks: ## Check every generated hook config: events, matchers, and refe
 	uv run --locked python scripts/validate/validate_hooks.py
 
 lint-instructions: ## Lint agent/skill instructions (advisory)
-	@uv run --locked python src/skills/reviewing-instructions/scripts/lint-instructions.py
+	@uv run --locked python src/skills/writing-skills/scripts/lint-instructions.py
 
 validate-executables: ## Check shell + Python entry scripts have executable bit
 	@fail=0; \
