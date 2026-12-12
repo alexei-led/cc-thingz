@@ -1,9 +1,5 @@
 # Platform Browser Tools
 
-Choose the runtime from the tools visible in the current session. Prefer an
-exposed browser tool over installing a new runtime. When none fits, fall back to
-the project runner, then the bundled Playwright scripts.
-
 ## Claude Code
 
 Use Claude in Chrome browser tools when they are visible, for interactive

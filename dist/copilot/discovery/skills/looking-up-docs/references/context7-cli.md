@@ -17,8 +17,7 @@ ctx7 docs /org/project "<specific query>"
 - Pick the ID whose name and description match the topic; prefer a
   version-specific ID when the requested version appears. Ask when the library
   name is ambiguous.
-- Quote only the relevant excerpts, and report the library ID and the matched
-  version when visible.
+- Report the library ID and the matched version when visible.
 
 ## Missing CLI or authentication
 

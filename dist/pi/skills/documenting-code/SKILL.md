@@ -20,7 +20,6 @@ the result matches the code, and every visual renders cleanly.
   example a README front page, guides, or an architecture doc. Done when:
   - each doc has one reader and one job, and each fact has one owner
   - every claim matches the code, and every visual passes its render check
-  - the gate passes
 - A named doc or a named change is enough scope; start work. Ask only when the
   request names neither, with one question and these options: auto-detect from
   recent changes, README, API docs, or the full doc set.
@@ -29,15 +28,14 @@ the result matches the code, and every visual renders cleanly.
 
 Decide the reader before writing.
 
-- **Human**: short, scannable text. Use a diagram, table, or chart when it
+- **Human**: short text. Use a diagram, table, or chart when it
   answers a question faster than prose. Load `references/doc-set.md` only for
   doc-set structure or Overhaul mode, and `references/visuals.md` only when
   changing diagrams or charts. For strict Simplified Technical English, use the
   `simple-english` skill when installed.
 - **Agent** (AGENTS.md, CLAUDE.md, skills, prompts): terse operational text with
-  headers, bullets, numbered steps, exact contracts, and a table where it is the
-  clearest form. No diagrams or rationale that a model already knows. To score
-  or lint instruction files, use `writing-skills`.
+  exact contracts. No diagrams. To score or lint instruction files, use
+  `writing-skills`.
 - **Code**: comments and docstrings state contracts, invariants, side effects,
   errors, and non-obvious decisions. Delete comments that restate the code.
   Load `references/code.md` for shared comment rules and per-language doc
@@ -45,23 +43,20 @@ Decide the reader before writing.
 
 ## Workflow
 
-1. Scope the work from the request and the changed files (`git diff --name-only`),
-   and find the existing docs that cover them.
-2. List the doc files, the reader and the job of each, and the facts that more
-   than one doc states. In Overhaul mode, write the ownership map from
-   `references/doc-set.md` before editing.
-3. Read the code, tests, and configuration that each doc describes. When docs and
-   code conflict, report it and update the docs to the code, unless the user says
-   that the doc is the intended contract.
-4. Write. Keep one owner per fact and link to it from the other docs. Replace
+1. Scope from the request and the changed files (`git diff --name-only`), and
+   list the docs that cover them with the reader and job of each. In Overhaul
+   mode, write the ownership map from `references/doc-set.md` before editing.
+2. Read the code, tests, and configuration each doc describes. When docs and
+   code conflict, update the docs to the code and report the conflict, unless
+   the user says the doc is the intended contract.
+3. Write. Keep one owner per fact and link to it from the other docs. Replace
    adjectives with measured facts.
-5. Check changed claims against their source; use `references/claims.md` for
+4. Check changed claims against their source; use `references/claims.md` for
    configuration, API, or measured-performance claims. Generate sample output
    when changing examples. Mark unconfirmed claims and say where you looked.
-6. If visuals changed, load `references/visuals.md`, render them, inspect the
-   images, and fix the faults.
-7. Run the gate once. Run it again only after further edits.
-8. Report with the output contract.
+5. If visuals changed, load `references/visuals.md`, render them, and inspect
+   the images.
+6. Run the gate once, and again only after further edits.
 
 ## Gate
 
@@ -80,7 +75,7 @@ python3 <skill-dir>/scripts/prose-lint.py <files or dirs>    # advisory plain-la
   `make` docs target, when they exist.
 - Run documented commands and examples when practical.
 
-Done when the relevant build/test/lint checks pass on what you changed, or you
+Done when the gate and the repo's docs checks pass on the changed docs, or you
 name each check that did not run and why.
 
 ## Rules
@@ -95,15 +90,8 @@ name each check that did not run and why.
 
 ## Output
 
-Report the mode, each updated file with what changed and its reader, facts moved to an owner doc (overhaul only), what you checked (claims against source with unconfirmed ones named, visuals rendered, gate results), and remaining issues.
-
-Without write access, return proposed changes (file, change, reason) instead of
-applying them.
+Report the mode, each updated file with what changed and its reader, facts moved to an owner doc (overhaul only), what you checked (claims against source with unconfirmed ones named, visuals rendered, gate results), and remaining issues. Quote a failed check in the issues.
 
 ## Failure handling
 
 - No stale docs found: say so and list what you checked.
-- Large audit: one bounded read-only helper can map docs against code. Do not
-  trust its report. Check its claims and the actual diff (`git diff --stat`)
-  before you report success.
-- A check fails: quote the failure in Issues.

@@ -3,8 +3,11 @@
     "mode": "sections",
     "sections": [
       {
-        "headingPath": ["Brainstorming Ideas", "Platform additions"],
-        "body": "\n### Claude tools\n\n- Ask each question in its own `AskUserQuestion` call: single-select for one path, multi-select for several risks, constraints, or goals, and `allowOther` for custom answers.\n- For research the user asked for, use `WebSearch` and `WebFetch` with a scoped query. If web access is unavailable, say so and continue from local context.\n- Use `Write` or `Edit` only after the user approves the exact design note, `CONTEXT.md` entry, or ADR.\n"
+        "headingPath": [
+          "Brainstorming Ideas",
+          "Platform additions"
+        ],
+        "body": "\n### Claude tools\n\n- Ask each question in its own `AskUserQuestion` call: single-select for one path, multi-select for several risks, constraints, or goals, and `allowOther` for custom answers.\n- Use `Write` or `Edit` only after the user approves the exact design note, `CONTEXT.md` entry, or ADR.\n"
       }
     ]
   },

@@ -17,9 +17,7 @@ questions recorded, and no implementation task list produced.
 - Ask one question at a time, with a recommendation. Use the runtime's
   interactive question tool when available (single-select, multi-select, or
   free text) or short labeled options otherwise; always include an Other choice.
-- Read code and docs before asking what they answer; cite the paths that shape
-  a recommendation.
-- Cut speculative features at every step.
+- Cite the code and doc paths that shape a recommendation.
 
 ## Domain context
 
@@ -37,7 +35,7 @@ create or change them only with user approval, for a resolved term or decision.
   of assumptions is already bounded; ask for a plan only when nothing concrete was
   named. For a named trade-off, lead with a side-by-side comparison and your take,
   grounded in the project's code, then continue into `references/grill-protocol.md`'s
-  resolve-or-defer loop through GRILL COMPLETE; do not invent opposing positions.
+  resolve-or-defer loop until every branch is resolved or deferred; do not invent opposing positions.
   For a plan or an assumption set, skip the comparison and go straight to
   `references/grill-protocol.md`: no rewritten plan.
 
@@ -62,18 +60,6 @@ Avoid: overloaded synonym
 
 Offer an ADR only for a decision that is hard to reverse, surprising without
 context, and the result of a real trade-off.
-
-## Output
-
-```text
-BRAINSTORM COMPLETE | BRAINSTORM PAUSED
-Topic: <topic>
-Approach chosen: <name or none>
-Key decisions: <bullets>
-Open questions: <bullets or none>
-Design note: <path or none>
-Domain docs: <updates or none>
-```
 
 ## Platform additions
 

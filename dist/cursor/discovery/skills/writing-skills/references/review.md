@@ -23,7 +23,7 @@ docs, tests, and generated output are out of scope.
    limits than an apply flow, and a reference file needs no routing
    description. Local project rules win over vendor guidance; report the
    conflict.
-4. Report findings. Without write access, stop at the report.
+4. Report findings.
 
 ## Checks
 
@@ -40,7 +40,8 @@ need judgment.
   releases, external actions) have a confirmation gate. Preferences are not
   phrased as prohibitions.
 - Concision: no line restates what the model already knows, repeats another
-  rule, or carries stale references to removed tools, paths, or models.
+  rule, or carries stale references to removed tools, paths, or models. No
+  verification rituals, emphasis boosters, or unscoped absolute rules.
 - Disclosure: conditional detail sits in references one level deep, each with a
   read-when condition; deterministic work lives in scripts.
 - Portability: the base has no target-only tokens, model or provider metadata,
@@ -50,13 +51,8 @@ need judgment.
 
 ## Output
 
-One entry per finding, ordered by consequence:
-
-```text
-<file>:<line> — <defect>. Consequence: <what goes wrong>. Fix: <change>.
-```
-
-Quote or locate the evidence for each finding; no evidence, no finding. End
-with `No findings.` when every check passes. List skipped files and the reason.
-A finding that causes wrong, unsafe, or unroutable behavior is a failure to
-fix; wording polish is not a finding.
+Order findings by consequence. Give each one the file and line, the defect, its
+consequence, and the fix, with quoted or located evidence; no evidence, no
+finding. Say `No findings.` when every check passes, and list skipped files with
+the reason. A finding that causes wrong, unsafe, or unroutable behavior is a
+failure to fix; wording polish is not a finding.

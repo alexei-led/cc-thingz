@@ -25,8 +25,8 @@ preview SDKs, and local forks.
 
 1. Confirm the repository from registry metadata or official docs.
 2. Read the tag that matches the installed version: `CHANGELOG*`,
-   `MIGRATION*`, `README*`, `/docs`, and examples before source.
-3. Use source and tests only to confirm undocumented behavior or signatures.
-4. Cite the tag, file path, and line or section.
-5. If only the default branch has docs, say they may not match the installed
+   `MIGRATION*`, `README*`, `/docs`, and examples before source. Use source
+   and tests only to confirm undocumented behavior or signatures.
+3. Cite the tag, file path, and line or section.
+4. If only the default branch has docs, say they may not match the installed
    version.

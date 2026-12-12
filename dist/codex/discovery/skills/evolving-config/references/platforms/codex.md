@@ -1,7 +1,5 @@
 # Codex Configuration
 
-Use this reference when auditing OpenAI Codex CLI setup.
-
 ## Surfaces
 
 Check relevant user and project config:

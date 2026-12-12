@@ -5,7 +5,6 @@ Use writing-go for toolchain commands.
 ## Patterns
 
 - Table-driven tests with a descriptive `name` and `t.Run(tc.name, ...)`; split large or unrelated matrices.
-- Check errors before dereferencing results.
 - Setup that needs many mocks or globals is a design smell to report, not to paper over.
 
 ## Speed

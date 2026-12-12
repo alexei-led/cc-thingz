@@ -10,11 +10,7 @@ Use the project's lint and format scripts first. Pick one formatter and one lint
 
 ## Edit Loop
 
-Run the project's configured linters; the smart-lint hook runs them per edit where installed.
-
 - Commit and CI checks stay non-mutating (`biome lint`, `oxlint`, `eslint`).
-- Use package scripts for whole-project checks instead of widening a file-scoped command.
-- Clear lint caches only when diagnosing cache corruption.
 - `--quiet` skips warn-level rules; use it only for a focused hot-path error check.
 
 ## Type-Aware Lint
@@ -27,4 +23,4 @@ Run the project's configured linters; the smart-lint hook runs them per edit whe
 
 - Profile with `TIMING=1 eslint .`. The first type-aware rule looks slow because it pays TypeScript setup, so compare slow rules one at a time.
 - Use `eslint --debug` only while diagnosing.
-- Do not lower severity, disable rules, or ignore files to go faster. Split a hot-path command from the full gate instead.
+- Split a hot-path command from the full gate instead of lowering severity, disabling rules, or ignoring files.

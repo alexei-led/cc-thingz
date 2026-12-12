@@ -9,7 +9,7 @@ list. Read `references/severity-rubric.md` before scoring or reporting: it owns
 the dimensions, severity, confidence, and score rules.
 
 Load a language reference only when a finding needs language or framework
-semantics; do not read every reference merely because that language is in scope:
+semantics:
 
 - C#: `references/csharp.md`
 - Go: `references/go.md`
@@ -19,8 +19,8 @@ semantics; do not read every reference merely because that language is in scope:
 - TypeScript: `references/typescript.md`
 - Web, HTML, CSS, JS, HTMX: `references/web.md`
 
-Other languages: use the rubric alone; report reduced coverage if missing
-language guidance limits the review.
+Other languages: use the rubric alone and report reduced coverage if that
+limits the review.
 
 ## Workflow ownership
 
@@ -36,8 +36,8 @@ Use the scope the user named. Otherwise ask one question offering:
 - branch compared to the default branch
 - specific files or a PR diff
 
-Without command access, work from the supplied diff and files, and ask for
-them if absent. No changes in scope: report `Nothing to review.`
+Without command access, work from the supplied diff and files. No changes in
+scope: report `Nothing to review.`
 
 ## Modes
 
@@ -52,9 +52,9 @@ Default is standard.
 
 ## Evidence
 
-- Prove each claim from source or observed checks. A read-only reviewer reports checks to run; the caller or engineer executes them. Do not present a proposed check as a passing result.
+- Prove each claim from source or observed checks. A read-only reviewer reports checks to run; do not present a proposed check as a passing result.
 - Web research is for public facts only (CVEs, official docs). Never send private code or diffs to web tools.
-- Skip style that project tooling already enforces. List suspicious code outside scope as out of scope instead of widening the review.
+- Skip style that project tooling already enforces. List suspicious code outside scope as out of scope.
 - Review generated or vendored files only when source generation is in scope.
 
 ## Output

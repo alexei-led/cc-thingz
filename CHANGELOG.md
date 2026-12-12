@@ -21,7 +21,7 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   also checks skill `name` length (at most 64) and match with its directory,
   `description` length (at most 1024), and verification or thinking rituals
   ("double-check", "think step by step", "think carefully", "take your time",
-  "re-read your answer").
+  "re-read your answer"), and model versions (a model family name followed by a version number).
 - Claude Code: 15 skills now load into the main conversation instead of a
   forked subagent: the eight `writing-*` language skills, `brainstorming-ideas`,
   `fixing-code`, `improving-tests`, `evolving-config`, `operating-infra`,
@@ -41,6 +41,12 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   and non-overlapping testing guidance.
 - The Claude Code `runner` agent no longer allows `Bash(find*)`; use Glob.
   Claude Code doc links in `evolving-config` point to `code.claude.com`.
+- Skills and agents carry about 10% less instruction text. Each skill ends with
+  one completion check specific to it instead of a shared generic line; fixed
+  report templates, standing delegation lines, re-verification steps, advice a
+  current model follows unprompted, and the "without write access" fallback
+  are gone. Approval rules, safety limits, and tool facts are unchanged. The
+  per-target agent envelope details moved from `AGENTS.md` to `CONTRIBUTING.md`.
 
 ### Removed
 

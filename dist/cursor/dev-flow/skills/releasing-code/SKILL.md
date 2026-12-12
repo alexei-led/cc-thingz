@@ -15,7 +15,7 @@ Prepare a release, route its publication, write its notes, or repair notes on a 
 
 ## Prepare
 
-Done when the notes pass the checker, the full staged release diff is reviewed, and the project's release validation passes. Commit, tag, or publish only after the notes are reviewed.
+Done when the notes pass the checker, the staged release diff holds only the intended changes, and the project's release validation passes, or you name each check that did not run and why. Commit, tag, or publish only after the notes are reviewed.
 
 - Identify the project, the intended version and tag, the last published release, and the publisher. Read the working tree, tags, recent commits, diffs, and release configuration; do not infer policy from a workflow filename.
 - Take changes since the verified previous release from commit bodies and diffs. Keep only user-visible changes that shipped in this release.

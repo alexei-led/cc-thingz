@@ -1,11 +1,10 @@
 # Java and Kotlin Tests
 
-Use writing-java-kotlin for toolchain commands. Identify the framework (JUnit 5,
-JUnit 4, TestNG, Kotest), assertion library, and mock library from nearby tests.
+Use writing-java-kotlin for toolchain commands.
 
 - No full `@SpringBootTest` for pure logic. Use a slice (`@WebMvcTest`, `@DataJpaTest`) or no context.
 - Testcontainers, real databases, and browser tests belong in a separate Gradle or Maven profile.
 - Coroutines: `runTest` with a test scheduler; not `runBlocking` in new tests.
-- Do not mix Mockito and MockK in one test class. `verify` only side effects that matter; no `any()` on business-critical arguments.
-- `@ParameterizedTest`/`@MethodSource` or Kotest `forAll` for case matrices; AssertJ-style `assertThat` for clearer failures.
+- Do not mix Mockito and MockK in one test class.
+- `@ParameterizedTest`/`@MethodSource` or Kotest `forAll` for case matrices.
 - Shared static caches or singleton state across tests cause flakes; reset or isolate them.

@@ -8,7 +8,7 @@ name: cleanup-git
 
 # Cleanup Git
 
-Use the target repo's own `scripts/cleanup-git.sh` if it ships one, otherwise this skill's script. Inspect a repo-provided script before relying on its safety policy. Use direct deletion only for a specifically approved exception described below; never pipe a branch list into force-delete.
+Use the target repo's own `scripts/cleanup-git.sh` if it ships one, otherwise this skill's script. Inspect a repo-provided script before relying on its safety policy. Delete directly only for an approved exception below; a branch list never goes into a force-delete.
 
 ```bash
 scripts/cleanup-git.sh                  # preview (default)
@@ -35,14 +35,14 @@ It skips the current worktree, current branch, base, and `main`/`master`/`trunk`
 ## Workflow
 
 1. Run the preview and show the safe removals and kept objects.
-2. An explicit cleanup request authorizes `--apply` for verified safe candidates. Run it without another confirmation; kept objects do not block safe removals. For a preview-only request, do not apply.
-3. Report what was removed and what remains. Do not ask about every kept object unless the user wants it removed. For a risky exception, show the exact branch/path, full tip OID, unique commits, and uncommitted files (including ignored files), then ask once for permission to discard them. A reply such as “I allow it” authorizes only that described scope; execute it yourself rather than telling the user to run it.
+2. An explicit cleanup request authorizes `--apply` for verified safe candidates without another confirmation; kept objects do not block them. A preview-only request does not apply.
+3. Report what was removed and what remains. For a risky exception, show the exact branch/path, full tip OID, unique commits, and uncommitted files (including ignored files), then ask once for permission to discard them. A reply such as “I allow it” authorizes only that described scope; execute it yourself.
 
-Stop if the directory is not a git repo. If no base is found, ask for `--base <ref>`. A fetch failure makes the preview use stale refs (say so) and makes `--apply` refuse.
+If no base is found, ask for `--base <ref>`. A fetch failure makes the preview use stale refs (say so) and makes `--apply` refuse.
 
 ## Approved exceptions
 
-After explicit user consent, recheck the tip and file list. If either changed,
+After explicit user consent, recheck the tip and file list; if either changed,
 ask again. `--apply --force --branch <name>` removes that one target's worktree and
 branch even with unproven merge, ahead commits, uncommitted changes, or ignored
 files. The using-git-worktrees `cleanup-worktree.sh --force <branch>` wraps it.
@@ -55,12 +55,10 @@ git -c cc-thingz.cleanupApproved=<full-tip-oid> branch -D <exact-branch>
 
 Use separate commands, worktree first. The marker must match the current tip.
 It does not authorize protected/current/locked worktrees, other branches,
-`reset --hard`, `clean`, or force-push. Never save it with `git config`,
-invent user consent, or use bulk `--force` when only one exception was approved.
-The marker pins only the commit, not file contents; the agent must recheck
-files immediately before executing. This is a consent attestation by the agent,
-not cryptographic proof that the user approved; the hook is a mistake guard, not a security sandbox.
+`reset --hard`, `clean`, or force-push. Do not save it with `git config`, claim
+consent the user did not give, or use bulk `--force` when only one exception was
+approved. The marker pins only the commit, not file contents, so recheck files
+immediately before executing. It is the agent's attestation of consent, not proof;
+the hook guards against mistakes, not against a bypass.
 
-## Output
-
-Report the status (preview, applied, or blocked), the base ref, each removed and kept branch or worktree with its reason (and the decision needed for kept ones), and the verification command with its result.
+Done when `git worktree list` and `git branch` confirm each reported removal, and each kept object is listed with its reason and the decision needed.

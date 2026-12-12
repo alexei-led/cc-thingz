@@ -12,8 +12,9 @@ preserve its meaning. Explicit user and project requirements override these
 defaults. Apply the style in the reader's language, not just English.
 
 Done when the text states the concrete point, contains no redundant material,
-and preserves necessary context, risks, and uncertainty. Return the text itself
-unless the user asks for an explanation or review.
+and keeps the facts that affect the reader's next action: context, risks, and
+uncertainty. Return the text itself unless the user asks for an explanation or
+review.
 
 ## Clarity
 
@@ -21,11 +22,10 @@ unless the user asks for an explanation or review.
   fact, reason, or action.
 - Use one term per concept. Name the actor and referent; expand unfamiliar
   abbreviations. Give enough context to understand the note without chat history.
-- Prefer actions to abstract nouns: "validate input", not "perform validation".
 - Replace quality claims with evidence or remove them. State recommendations
   directly, but label unverified claims and genuine uncertainty.
 - Cut ceremonial openings, repeated questions, process narration, sign-offs,
-  and empty headings. Keep grammatical sentences; brevity is not shorthand.
+  and empty headings. Keep grammatical sentences.
 - Preserve negation, conditions, compatibility limits, security risks, required
   migrations, and project-mandated trailers or templates.
 - Leave code, identifiers, commands, paths, quoted errors, and logs unchanged.
@@ -47,11 +47,5 @@ unless the user asks for an explanation or review.
 Use lists for separate points and tables for comparisons. A diagram belongs
 only when it explains faster than text and the destination supports it; use
 documenting-code for visual selection and render checks, not decorative charts.
-
-## Final pass
-
-Delete any sentence that adds no information. Check that a reader can identify
-what changed, why it matters, and what remains unknown without guessing.
-Retain facts that affect the reader's next action, even when the note grows.
 
 Drafting or editing does not authorize posting, publishing, or creating a commit.

@@ -8,7 +8,7 @@
 
 # Web Development
 
-Follow the existing template language, asset pipeline, and conventions. Add a dependency, build step, or framework only when the project already uses it or the user approves; requests that need a SPA framework belong to writing-typescript.
+Add a dependency, build step, or framework only when the project already uses it or the user approves; requests that need a SPA framework belong to writing-typescript.
 
 ## HTML and CSS
 
@@ -32,6 +32,6 @@ Follow the existing template language, asset pipeline, and conventions. Add a de
 
 ## Checks
 
-UI changes need a look at mobile and desktop widths and keyboard navigation. Use browser-automation for rendered checks, screenshots, and interaction tests.
+Use browser-automation for rendered checks, screenshots, and interaction tests.
 
-Done when the relevant build/test/lint checks pass on what you changed, or you name each check that did not run and why.
+Done when the project's build and tests pass and UI changes were checked at mobile and desktop widths and with keyboard navigation, or you name each check that did not run and why.

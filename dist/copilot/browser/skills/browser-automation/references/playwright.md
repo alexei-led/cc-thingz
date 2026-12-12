@@ -113,11 +113,3 @@ PW_EXTRA_HEADERS='{"X-Automated-By":"browser-automation","X-Debug":"true"}' \
 `helpers.createContext(browser)` applies them. For a raw
 `browser.newContext(...)`, wrap the options with
 `getContextOptionsWithHeaders(...)`.
-
-## Troubleshooting
-
-- `run.js` not found: use the absolute `<skill-dir>` path.
-- Element not found: check iframes, visibility, and locator uniqueness.
-- Timeout: inspect load state, network activity, and selector state before
-  raising timeouts.
-- Syntax error: quote the failing line and fix that section before rerunning.

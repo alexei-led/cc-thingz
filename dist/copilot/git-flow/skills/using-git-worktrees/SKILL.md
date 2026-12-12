@@ -6,7 +6,7 @@
 
 A worktree gives parallel work its own folder and branch while the main worktree stays clean on the integration branch. Each project gets one sibling root, `<project>.worktrees/`, with one directory per branch named by its slug (`/` → `-`, so `feature/auth` → `feature-auth`). Remove the worktree and branch after the PR merges.
 
-A plain branch switch with no parallel work needs no worktree: check `git status --short`, then `git switch <branch>`. Trivial solo one-liners may also stay in the main worktree.
+A plain branch switch or a trivial solo one-liner needs no worktree.
 
 ## Create
 
@@ -28,17 +28,8 @@ The script runs `git worktree add` from the main worktree root. It checks out an
 scripts/cleanup-worktree.sh [branch]
 ```
 
-The script delegates to the cleanup-git script, so the merge proof, safety checks, and `--force` consent rules are cleanup-git's: read its SKILL.md before any `--force`. A cleanup request authorizes removal of a clean, verified merged worktree and its branch. For bulk or stale cleanup, use cleanup-git. Leave `git pull` out of cleanup; update the integration worktree separately only when clean and requested.
+The script delegates to the cleanup-git script; merge proof, safety checks, and `--force` consent rules are cleanup-git's (read its SKILL.md before any `--force`). A cleanup request authorizes removal of a clean, verified merged worktree and its branch. For bulk or stale cleanup, use cleanup-git. Cleanup does not run `git pull`.
 
 For cases the scripts refuse or don't cover, read [workflow.md](references/workflow.md).
 
-## Output
-
-```text
-WORKTREE READY | WORKTREE REMOVED | BLOCKED
-Branch: <branch>
-Path: <project>.worktrees/<slug>
-Next: cd <path>, or the script's refusal reason
-```
-
-Report cleanup as done only after verifying the worktree and branch are gone. Name the merge proof or the explicitly approved exception.
+Done when the worktree exists at `<project>.worktrees/<slug>` (report the path), or after cleanup `git worktree list` and `git branch` show the worktree and branch gone, with the merge proof or approved exception named. Otherwise report the script's refusal reason.

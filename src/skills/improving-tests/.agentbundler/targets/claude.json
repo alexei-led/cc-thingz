@@ -3,8 +3,11 @@
     "mode": "sections",
     "sections": [
       {
-        "headingPath": ["Test Improvement", "Platform additions"],
-        "body": "\n### Arguments\n\n`$ARGUMENTS` may name the mode: `review`, `refactor`, `coverage`, `tdd`, `performance`, or `full`.\n\n### Claude tools\n\n- Missing mode, or approval to add a framework or tool: ask with `AskUserQuestion`.\n- Track sessions longer than two steps with `TaskCreate` and `TaskUpdate`.\n- Search small scopes directly; spawn read-only `reviewer` agents only for broad or mixed-language audits.\n"
+        "headingPath": [
+          "Test Improvement",
+          "Platform additions"
+        ],
+        "body": "\n### Arguments\n\n`$ARGUMENTS` may name the mode: `review`, `refactor`, `coverage`, `tdd`, `performance`, or `full`.\n\n### Claude tools\n\n- Missing mode, or approval to add a framework or tool: ask with `AskUserQuestion`.\n- Track sessions longer than two steps with `TaskCreate` and `TaskUpdate`.\n"
       }
     ]
   },

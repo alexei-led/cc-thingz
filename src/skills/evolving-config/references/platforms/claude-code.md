@@ -1,7 +1,5 @@
 # Claude Code Configuration
 
-Use this reference when auditing Claude Code setup.
-
 ## Surfaces
 
 Check relevant user, project, local, and managed config:

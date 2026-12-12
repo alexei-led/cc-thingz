@@ -79,6 +79,24 @@ membership or copy generated trees. Codex is the fixed-path exception: root
 `.codex/agents/*.toml` must byte-match the generated project-agent profiles.
 `tests/test_root_compatibility.py` verifies the generated routing contract.
 
+## Agents
+
+A role in `src/agents/` is a capability envelope; skills supply the domain
+procedure. Enforcement differs by target:
+
+- Claude: hard `tools:` allowlist. Agents carry no model or routing metadata;
+  the session or a configured router selects the model.
+- Codex: `sandbox_mode: read-only` on every shipped profile. Agent Bundler does
+  not render model or effort fields; package policy excludes `engineer`.
+- Pi: sidecar `tools` lists plus body directives; `advisor` and `runner` rely
+  on the directive to keep `bash` read-only. Retry and model-switch policy is in
+  [docs/pi-extensions.md](docs/pi-extensions.md#models-and-retries).
+- Copilot, Cursor, Grok: portable artifacts without a cc-thingz runtime
+  envelope.
+
+Role descriptions omit "Use proactively" because the orchestrator pairs a role
+with a skill; `runner` keeps it because it is a utility lane.
+
 ## Overlays
 
 Add target differences beside the asset:

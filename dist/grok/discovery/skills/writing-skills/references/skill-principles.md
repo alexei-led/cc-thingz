@@ -14,13 +14,8 @@ splits and merges, and pruning.
 
 ## Description
 
-The description answers what the skill does, when to use it, and when not to.
-
-- Lead with the action or noun the user will say.
-- One trigger per branch; collapse synonym piles into one strong phrase.
-- Name the neighbor skill in a NOT-for clause when misuse is likely.
-- Keep body detail, examples, and rationale out of it.
-- Match how users and nearby skills actually phrase the request.
+Lead with the action or noun the user will say, and match how users and nearby
+skills phrase the request. Keep body detail, examples, and rationale out of it.
 
 ## Information hierarchy
 

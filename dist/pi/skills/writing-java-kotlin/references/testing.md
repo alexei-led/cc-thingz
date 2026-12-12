@@ -1,7 +1,5 @@
 # Java and Kotlin Testing
 
-Use the project's test stack (JUnit 5, Kotest, TestNG, Mockito, MockK, AssertJ); do not switch in scoped work. Match nearby assertion style.
-
 ```bash
 ./gradlew :module:test --tests 'com.example.FooTest'
 ./gradlew test --tests '*FooTest'
