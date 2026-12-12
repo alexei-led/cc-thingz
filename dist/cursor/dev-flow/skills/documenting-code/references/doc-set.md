@@ -53,41 +53,6 @@ log retention                 configuration#data     architecture links to it
 ## README front page
 
 Answer the reader's two questions first: what is it, and what is in it for me.
-
-```markdown
-# <project>
-
-<badges>
-
-**<one sentence: what it does, for whom>**
-
-<two or three sentences: the problem, and how the project removes it>
-
-> **Status:** <experimental | beta | stable>. <one sentence on maturity>
-
-## Why use it
-
-- **<measured benefit>.** <fact with a number and its baseline>
-- **<second benefit>.** <fact>
-- **<what the user no longer does>.** <fact>
-
-<one chart or one diagram that proves the main claim; link to the method>
-
-## How it works
-
-<one diagram of the main flow; three to five sentences>
-
-## Install
-
-<requirements in one line; numbered steps; how to confirm that it works>
-
-## Documentation
-
-- [User guide](docs/user-guide.md): <tasks it covers>
-- [Configuration](docs/configuration.md): <what it references>
-- [Architecture](docs/architecture.md): <what it explains>
-```
-
 Leave these out of the front page: update steps, develop commands, full
 configuration, troubleshooting, and history.
 

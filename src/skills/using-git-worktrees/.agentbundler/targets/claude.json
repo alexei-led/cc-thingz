@@ -2,7 +2,6 @@
   "frontmatterPatch": {
     "allowed-tools": [
       "Read",
-      "AskUserQuestion",
       "Bash(git status *)",
       "Bash(git branch *)",
       "Bash(git worktree *)",

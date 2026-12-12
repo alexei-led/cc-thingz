@@ -4,13 +4,7 @@ Portable skills, agents, and typed hooks for Pi, Claude Code, Codex CLI, Copilot
 
 ## Writing and communication
 
-- Lead with the result, problem, or decision. Each sentence adds a fact, reason, or action. Omit routine narration, repeated questions, pleasantries, and empty sections.
-- Use the fewest words that preserve meaning. Keep conditions, risks, compatibility limits, and genuine uncertainty explicit.
-- Use one term per concept. Name the actor and the referent instead of ambiguous "this", "it", or "they".
-- Replace praise and quality adjectives with evidence. Distinguish observed facts, recommendations, and unverified claims.
-- For human readers, choose prose, lists, tables, or supported visuals by what explains fastest. For agent readers, use explicit operational rules, not decorative visuals.
-- Use `writing-style` for commits, PR/MR descriptions, issues, and review comments. Use `documenting-code` for docs and `writing-skills` for AI instructions.
-- These defaults apply to all generated text in the user's language. Explicit user or project requirements override them.
+Follow the `writing-style` skill for generated text, `documenting-code` for docs, and `writing-skills` for AI instructions. Explicit user or project requirements override them.
 
 ## Build and check
 
@@ -42,17 +36,7 @@ Compiled output paths and overlay mechanics are in [CONTRIBUTING.md](CONTRIBUTIN
 
 ## Targets and overlays
 
-Skills and hooks render to all six targets unless a `targets:` key or a package JSON `targets` list restricts them. Target differences live in JSON sidecars beside the asset:
-
-- `src/skills/<name>/.agentbundler/targets/<target>.json`
-- `src/agents/<name>.md.agentbundler/targets/<target>.json`
-- `src/hooks/<name>/.agentbundler/targets/<target>.json`
-
-A skill with no sidecar, such as `releasing-code`, renders the same body everywhere.
-
-`bodyPatch.mode` is `replace` (whole body) or `sections` (replace one existing, unique heading path; a missing path fails the build). To add target-only text, give the base body a short neutral heading and patch it with `sections`. Use `replace` only for a deliberate full fork, and after `make build` confirm the rendered `dist/<target>/<package>/skills/<name>/SKILL.md` still has the base workflow and reference links.
-
-Base `SKILL.md` and `src/agents/*.md` stay vendor-neutral; `make validate` rejects Claude-only tokens there. Put `$ARGUMENTS`, `AskUserQuestion`, `TaskCreate`, and `mcp__*` names in `.agentbundler/targets/claude.json`.
+Skills and hooks render to all six targets unless restricted; target differences live in JSON sidecars beside the asset. Base `SKILL.md` and `src/agents/*.md` stay vendor-neutral: `make validate` rejects Claude-only tokens there. Sidecar fields, `bodyPatch` modes, and the Claude-only token rule are in [CONTRIBUTING.md](CONTRIBUTING.md#overlays).
 
 ## Agents
 
@@ -85,7 +69,5 @@ Envelope enforcement differs by target:
 
 ## Releases
 
-- Prepare with `scripts/release/release-tag prepare vX.Y.Z`, write the `CHANGELOG.md` section, and commit it together with everything `prepare` changed (version manifests, `uv.lock`, regenerated `dist/`) in one commit. Then run `scripts/release/release-tag finalize vX.Y.Z` on that commit. Finalize validates notes/version identity and generated drift with `make check`, then creates a local annotated tag; it does not push. Full `make ci` and runtime smoke tests gate publication in the release workflow, not local tagging.
-- Pushing that tag is the only way to publish: `.github/workflows/release.yml` creates the GitHub release.
-- Notes-only repair uses the same workflow's manual run from the default branch (other refs no-op), with the existing tag and a full `notes_source_sha`.
-- Do not run `gh release create` or `gh release edit` here. Details: [CONTRIBUTING.md](CONTRIBUTING.md#releases).
+- Do not run `gh release create` or `gh release edit` here. Pushing the annotated tag is the only way to publish: `.github/workflows/release.yml` creates the GitHub release.
+- Prepare, finalize, and notes-only repair steps: [CONTRIBUTING.md](CONTRIBUTING.md#releases).

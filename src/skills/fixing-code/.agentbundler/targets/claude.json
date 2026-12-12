@@ -39,7 +39,6 @@
       "Bash(./mvnw *)"
     ],
     "argument-hint": "[diagnose|investigate] [team]",
-    "context": "fork",
     "user-invocable": true
   }
 }

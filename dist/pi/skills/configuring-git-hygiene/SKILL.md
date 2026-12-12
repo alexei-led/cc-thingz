@@ -60,13 +60,4 @@ Done when the relevant build/test/lint checks pass on what you changed, or you n
 
 ## Output
 
-```text
-GIT HYGIENE CONFIG
-Scope: hooks | gitleaks | gitignore | config | guardrails
-Status: PROPOSED | APPLIED | BLOCKED
-Current state: <facts from git config/files>
-Plan: <change and why>
-Changes: <file/config edited>
-Verification: <command> — pass/fail/not run
-Next: <install tool, run hook, or push validation>
-```
+Report the scope, status (proposed, applied, or blocked), current state, plan, files or config changed, verification results (pass, fail, or not run), and the next step.

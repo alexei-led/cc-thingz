@@ -73,22 +73,13 @@ Read the action from `$ARGUMENTS`:
 - `screenshot <url|feature>`: capture visual evidence.
 - `record <flow>`: script a manual browser session.
 - `test [target]`: run or generate browser tests.
-- Empty: ask which action with AskUserQuestion.
+- Empty: infer the action from the request; if it stays unclear, stop and return the question in the report.
 
 Use browser tools for rendered state and Bash for dev servers, project
 runners, and the bundled scripts.
 
 ## Output
 
-```markdown
-## Browser Automation Result
-
-Target: <page, feature, or flow>
-Runtime: <built-in browser | project runner | bundled Playwright | blocked>
-Actions: <commands or browser actions>
-Result: <pass | fail | blocked>
-Evidence: <screenshot, manifest, or trace paths, or the key observation>
-Next fix: <only when failing or blocked>
-```
+Report the target, runtime (built-in browser, project runner, bundled Playwright, or blocked), actions, result (pass, fail, or blocked), evidence (screenshot, manifest, or trace paths, or the key observation), and the next fix when failing or blocked.
 
 Report blocked, not pass, when the check did not run.

@@ -59,40 +59,7 @@ deployment is part of the request.
 Use finding tags such as `routing/thin-router`, `context/weak-pointer`, or
 `invocation/over-model-invoked` when they sharpen the issue.
 
-```markdown
-## Config Audit
-
-Scope: <platforms/files>
-Mode: review-only | fix-approved
-Sources: <local files and docs checked>
-Confidence: high | medium | low
-
-### Summary
-
-- Files reviewed: N
-- Generated files skipped: N
-- Main risk: <one sentence>
-
-### Critical
-
-- `path:line` — <category[/subtype]>: <issue>. Evidence: <fact>. Fix: <action>.
-
-### Important
-
-- `path:line` — <category[/subtype]>: <issue>. Evidence: <fact>. Fix: <action>.
-
-### Suggested
-
-- `path:line` — <category[/subtype]>: <issue>. Evidence: <fact>. Fix: <action>.
-
-### Working Well
-
-- <config that should stay as-is>
-
-### Verification
-
-- <command run or recommended>
-```
+Report scope, mode (review-only or fix-approved), sources checked, confidence, and files reviewed. Group findings by severity (Critical, Important, Suggested), each as `path:line` with category, issue, evidence, and fix. Add what works well and the verification run or recommended.
 
 Omit empty severity sections. If no findings are confirmed, say `No confirmed
 findings.` When official docs are unavailable, rely on local evidence, lower

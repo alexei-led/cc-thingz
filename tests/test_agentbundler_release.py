@@ -443,7 +443,6 @@ def test_generated_agent_frontmatter_preserves_target_envelopes() -> None:
         "Bash(wc*)",
         "Bash(head*)",
         "Bash(tail*)",
-        "Bash(find*)",
         "Bash(du*)",
         "Bash(df*)",
         "Bash(ps*)",
