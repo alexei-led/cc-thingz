@@ -372,18 +372,18 @@ def test_cancellation_signal_leaves_pending_state_and_exits_zero(
         "SKIP_TESTS": "0",
         "PATH": f"{bin_dir}:{os.environ['PATH']}",
     }
-    proc = subprocess.Popen(
-        [sys.executable, str(HOOK_PATH)],
-        cwd=tmp_path,
-        env=env,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-    )
-    assert proc.stdin
-    proc.stdin.write(json.dumps({"cwd": str(tmp_path), "session_id": "sig"}))
-    proc.stdin.close()
+    payload = tmp_path / "payload.json"
+    payload.write_text(json.dumps({"cwd": str(tmp_path), "session_id": "sig"}))
+    with payload.open() as stdin:
+        proc = subprocess.Popen(
+            [sys.executable, str(HOOK_PATH)],
+            cwd=tmp_path,
+            env=env,
+            stdin=stdin,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
     deadline = time.monotonic() + 15
     while not (tmp_path / "started").exists() and time.monotonic() < deadline:
         time.sleep(0.02)
