@@ -8,6 +8,27 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.7.0] - 2026-12-12
+
+### Changed
+
+- The `engineer`, `reviewer`, and `runner` agents, plus the Pi-only `advisor`,
+  ship once, in `dev-flow`. Before, up to five packages bundled their own
+  copies, so a full Claude Code install listed seven agent entries for three
+  agents. If you install `infra-ops`, `programming`, `browser`, or `discovery`
+  without `dev-flow`, add `dev-flow` to keep the agents.
+- `cleanup-git`: after a fetch failure is fixed, rerun the preview before
+  `--apply`, because the stale preview may list the wrong branches.
+- `improving-tests`: a TDD slice starts with a test that fails for the expected
+  reason before production code changes.
+- Skill evals (contributors): `make skill-evals` reads the target, judge, base
+  URL, and key variable from `.env`; the command line and environment still
+  override it. The summary reports "baseline not run" instead of a 100% lift.
+  Assertions grade what an answer proposes, not its wording or ritual steps.
+  On the reworded suite, skills lift pass rates from 70.9% to 93.2%.
+
+[Changes since v8.6.1](https://github.com/alexei-led/cc-thingz/compare/v8.6.1...v8.7.0)
+
 ## [8.6.1] - 2026-12-12
 
 v8.6.0 was tagged but not published: its release check failed on a test bug
