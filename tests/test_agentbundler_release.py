@@ -429,7 +429,7 @@ def test_generated_agent_frontmatter_preserves_target_envelopes() -> None:
         "name": "reviewer",
         "tools": ["Read", "Grep", "Glob", "LS"],
     }
-    assert _metadata("dist/claude/discovery/agents/runner.md")["tools"] == [
+    assert _metadata("dist/claude/dev-flow/agents/runner.md")["tools"] == [
         "Read",
         "Grep",
         "Glob",
