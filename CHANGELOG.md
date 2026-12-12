@@ -8,7 +8,11 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
-## [8.6.0] - 2026-12-12
+## [8.6.1] - 2026-12-12
+
+v8.6.0 was tagged but not published: its release check failed on a test bug
+that only shows on Python 3.12. This release publishes the 8.6.0 changes
+below with that test fixed, and PR CI now runs the Python suite on 3.12.
 
 ### Changed
 
@@ -68,6 +72,10 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   `writing-skills`. Point any script or permission rule that calls
   `src/skills/reviewing-instructions/scripts/lint-instructions.py` at
   `src/skills/writing-skills/scripts/lint-instructions.py`.
+
+## [8.6.0] - 2026-12-12
+
+Tagged but not published. Its changes ship in 8.6.1.
 
 ## [8.5.0] - 2026-12-11
 
