@@ -148,6 +148,25 @@ def test_scoped_env_restores_previous_value(monkeypatch: pytest.MonkeyPatch) -> 
     assert "TR_SCOPE_NEW" not in os.environ
 
 
+def test_chdir_keeps_pwd_logical_through_a_symlink(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real = tmp_path / "real"
+    (real / "api").mkdir(parents=True)
+    link = tmp_path / "link"
+    link.symlink_to(real)
+    monkeypatch.chdir(link)
+    monkeypatch.setenv("PWD", str(link))
+
+    hook.chdir("api")
+    child = subprocess.run(
+        ["sh", "-c", 'printf %s "$PWD"'], capture_output=True, text=True, check=True
+    )
+    assert child.stdout == f"{link}/api"
+    hook.chdir(hook.logical_cwd() + "/..")
+    assert os.environ["PWD"] == str(link)
+
+
 def test_relative_paths_stay_inside_the_hook_root(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

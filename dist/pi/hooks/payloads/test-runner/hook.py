@@ -46,6 +46,28 @@ def scoped_env(name: str, value: str):
             os.environ[name] = previous
 
 
+def logical_cwd() -> str:
+    """Return $PWD when it names the current directory, as a shell would."""
+    pwd = os.environ.get("PWD", "")
+    try:
+        if os.path.isabs(pwd) and os.path.samefile(pwd, "."):
+            return pwd
+    except OSError:
+        pass
+    return os.getcwd()
+
+
+def chdir(path: str) -> None:
+    """Change directory and keep $PWD logical for child processes, like `cd`.
+
+    Without this, children inherit the parent's $PWD, and a shell child falls
+    back to the physical path when the directory sits behind a symlink.
+    """
+    target = os.path.normpath(os.path.join(logical_cwd(), path))
+    os.chdir(path)
+    os.environ["PWD"] = target
+
+
 RED = "\033[0;31m"
 GREEN = "\033[0;32m"
 YELLOW = "\033[0;33m"
@@ -1414,7 +1436,7 @@ class Hook:
             else nearest_project_root(path, manifest)
             for path in files
         ]
-        old_pwd = os.getcwd()
+        old_pwd = logical_cwd()
         status = 0
         for root in sorted(set(owners)):
             group = [
@@ -1423,7 +1445,7 @@ class Hook:
                 if owners[index] == root
             ]
             try:
-                os.chdir(f"{old_pwd}/{root}")
+                chdir(f"{old_pwd}/{root}")
             except OSError:
                 status = 2
                 continue
@@ -1438,7 +1460,7 @@ class Hook:
                 else:
                     code = self.run_javascript_project_tests(root, group)
             finally:
-                os.chdir(old_pwd)
+                chdir(old_pwd)
             if code:
                 status = 2
         return status
@@ -1654,9 +1676,9 @@ class Hook:
     def jvm_run_gradle_tests(self, root: str, task: str, test_filter: str = "") -> int:
         extra = ["--tests", test_filter] if test_filter else []
         if os.access(f"{root}/gradlew", os.X_OK):
-            old_pwd = os.getcwd()
+            old_pwd = logical_cwd()
             try:
-                os.chdir(root)
+                chdir(root)
             except OSError:
                 return 0
             try:
@@ -1664,7 +1686,7 @@ class Hook:
                     "JVM tests (Gradle)", ["./gradlew", task, *extra]
                 )
             finally:
-                os.chdir(old_pwd)
+                chdir(old_pwd)
         if shutil.which("gradle"):
             return self.run_and_capture(
                 "JVM tests (Gradle)", ["gradle", "-p", root, task, *extra]
@@ -1676,9 +1698,9 @@ class Hook:
         directory = dirname(pom)
         extra = [f"-Dtest={test_filter}"] if test_filter else []
         if os.access(f"{directory}/mvnw", os.X_OK):
-            old_pwd = os.getcwd()
+            old_pwd = logical_cwd()
             try:
-                os.chdir(directory)
+                chdir(directory)
             except OSError:
                 return 0
             try:
@@ -1686,7 +1708,7 @@ class Hook:
                     "JVM tests (Maven)", ["./mvnw", "-q", *extra, "test"]
                 )
             finally:
-                os.chdir(old_pwd)
+                chdir(old_pwd)
         if shutil.which("mvn"):
             argv = ["mvn", "-q", "-f", pom, *extra, "test"]
             return self.run_and_capture("JVM tests (Maven)", argv)
@@ -1779,19 +1801,19 @@ class Hook:
 
     def js_effective_project_root(self, path: str) -> str:
         root = nearest_project_root(path, "package.json")
-        old_pwd = os.getcwd()
+        old_pwd = logical_cwd()
         try:
             while True:
                 try:
-                    os.chdir(f"{old_pwd}/{root}")
+                    chdir(f"{old_pwd}/{root}")
                     runner, code = self.js_runner_command()
                 finally:
-                    os.chdir(old_pwd)
+                    chdir(old_pwd)
                 if runner or code == 1 or root == ".":
                     return root
                 root = dirname(root)
         finally:
-            os.chdir(old_pwd)
+            chdir(old_pwd)
 
     def run_javascript_tests(self, files: list[str]) -> int:
         return self.run_project_test_groups(
@@ -2009,7 +2031,7 @@ class Hook:
             return
         if self.project_cwd:
             try:
-                os.chdir(self.project_cwd)
+                chdir(self.project_cwd)
             except OSError:
                 self.report_incomplete("Cannot enter hook project cwd; tests skipped")
                 return
