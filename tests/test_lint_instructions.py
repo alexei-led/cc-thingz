@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import subprocess
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -146,3 +147,22 @@ def test_frontmatter_model_and_tools_do_not_change_findings(
     item = lint._load(skill, kind="skill", entrypoint=True, origin="test")
     assert item is not None
     assert [check(item) for check in lint.ALL_CHECKS] == [None] * len(lint.ALL_CHECKS)
+
+
+def test_cli_prints_help_and_rejects_unknown_flags() -> None:
+    def run(*args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["uv", "run", "--no-project", "python", "-B", str(SCRIPT), *args],
+            cwd=REPO_ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+
+    usage = run("--help")
+    assert usage.returncode == 0
+    assert usage.stdout.startswith("usage: lint-instructions.py")
+
+    unknown = run("--bogus")
+    assert unknown.returncode == 2
+    assert "unrecognized arguments: --bogus" in unknown.stderr

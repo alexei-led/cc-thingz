@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Check relative links and #anchors in Markdown files.
 
-Usage: check-links.py [FILE_OR_DIR ...]   (default: current directory)
-
 Checks each relative link target exists and each #anchor matches a heading in
 the target file, with GitHub heading slugs. External links (http, https,
-mailto) are skipped. Exit status 1 when a link is broken.
+mailto) are skipped. Exit status 1 when a link is broken, 2 when a path
+is missing.
 """
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 import unicodedata
@@ -66,18 +66,15 @@ def anchors_of(path: Path, cache: dict[Path, set[str]]) -> set[str]:
     return cache[path]
 
 
-def markdown_files(args: list[str]) -> list[Path]:
-    roots = [Path(a) for a in args] or [Path(".")]
+def markdown_files(roots: list[Path]) -> list[Path]:
     files: list[Path] = []
     for root in roots:
         if root.is_file():
             files.append(root)
-        elif root.is_dir():
+        else:
             for path in sorted(root.rglob("*.md")):
                 if not SKIP_DIRS.intersection(path.parts):
                     files.append(path)
-        else:
-            print(f"{root}: not found", file=sys.stderr)
     return files
 
 
@@ -111,5 +108,21 @@ def check(files: list[Path]) -> int:
     return 1 if broken else 0
 
 
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[1])
+    parser.add_argument(
+        "paths",
+        nargs="*",
+        type=Path,
+        default=[Path(".")],
+        metavar="FILE_OR_DIR",
+        help="Markdown files or directories to scan (default: .)",
+    )
+    roots = parser.parse_args().paths
+    if missing := [str(root) for root in roots if not root.exists()]:
+        parser.error(f"not found: {', '.join(missing)}")
+    return check(markdown_files(roots))
+
+
 if __name__ == "__main__":
-    sys.exit(check(markdown_files(sys.argv[1:])))
+    sys.exit(main())

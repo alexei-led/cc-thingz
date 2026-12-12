@@ -47,6 +47,10 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   current model follows unprompted, and the "without write access" fallback
   are gone. Approval rules, safety limits, and tool facts are unchanged. The
   per-target agent envelope details moved from `AGENTS.md` to `CONTRIBUTING.md`.
+- `releasing-code` gives the commands for its tag and existing-release checks
+  (`git rev-parse "$TAG^{commit}"`, `gh release view`), and the Claude
+  `reviewing-code` skill picks uncommitted changes when `git status --porcelain`
+  prints anything.
 
 ### Removed
 
@@ -70,6 +74,16 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
   so merge proof and safety checks live in one place. `cleanup-git.sh --force
   --branch <name>` now also removes that target's worktree when it holds
   uncommitted or ignored files or its merge is unproven.
+
+- Skill commands that failed as written now run: the unscoped Maven `-Dtest`
+  line passes `-Dsurefire.failIfNoSpecifiedTests=false`, so modules without the
+  test no longer fail the build; the unscoped Gradle `--tests` line is marked
+  single-project; and `operating-infra` names `helm diff` as the helm-diff
+  plugin. `writing-go` now says `encoding/json/v2` is a standard package from
+  Go 1.27.
+- `check-links.py` and `lint-instructions.py` print usage for `--help` and exit 2
+  on an unknown flag. `check-links.py` exits 2 for a missing path instead of
+  reporting 0 broken links; `lint-instructions.py` no longer accepts `--model`.
 
 ### Upgrade
 

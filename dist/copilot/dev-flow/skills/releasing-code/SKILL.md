@@ -28,7 +28,7 @@ Read the workflow steps and scripts for the operation that actually creates or u
 
 ## Publish
 
-1. Verify that the exact tag points to the intended release commit. Before resuming or skipping work, check whether a hosting release already exists and confirm its tag, exact title, and attached artifact identity. Do not overwrite an existing release to force progress.
+1. Verify that the exact tag points to the intended release commit (`git rev-parse "$TAG^{commit}"`). Before resuming or skipping work, check whether a hosting release already exists (`gh release view "$TAG" --repo owner/name --json tagName,name,isDraft,isPrerelease,assets`; "release not found" means none) and confirm its tag, exact title, and attached artifact identity. Do not overwrite an existing release to force progress.
 2. If a workflow owns the release, trigger it and inspect its result.
 3. If no workflow owns the release, use the CLI with an explicit repository, the verified tag, the exact tag as title, and the same reviewed notes file:
 

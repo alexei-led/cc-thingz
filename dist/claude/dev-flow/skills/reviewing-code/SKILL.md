@@ -100,7 +100,7 @@ Omit empty sections, except Needs review when it explains partial coverage.
 
 ### Claude tools
 
-- Missing scope: this review runs as a forked subagent and cannot ask. Review uncommitted changes if there are any, otherwise the branch compared to the default branch, and name the scope in the report.
+- Missing scope: this review runs as a forked subagent and cannot ask. Review uncommitted changes when `git status --porcelain` prints anything, otherwise the branch compared to the default branch, and name the scope in the report.
 - Team mode: run each sub-task as the read-only `reviewer` agent with the rubric and its dimension or file group.
 - External mode: run configured external reviewer bridges in parallel; depend on no specific bridge or model.
 - If memory search is available, check past observations for files in scope only to avoid re-raising settled findings; memory is never evidence for a new finding.
