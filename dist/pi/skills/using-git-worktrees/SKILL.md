@@ -32,7 +32,7 @@ The script runs `git worktree add` from the main worktree root. It checks out an
 scripts/cleanup-worktree.sh [branch]
 ```
 
-A cleanup request authorizes removal of a clean, verified merged worktree and its branch without another confirmation. The script fetches first and verifies Git ancestry, a merged PR bound to the repository/base/head, or an equivalent squash patch without `gh`. It preserves new commits and uncommitted files, including ignored files. For an exception, show the exact target, full tip OID, commits and files at risk, then ask once. After consent, recheck the tip and files and run `--force <branch>` yourself; never require the user to copy and run the command. Main, protected, and locked worktrees remain guarded even with force. For bulk or stale cleanup and command-local hook consent, use cleanup-git. Leave `git pull` out of cleanup; update the integration worktree separately only when clean and requested.
+The script delegates to the cleanup-git script, so the merge proof, safety checks, and `--force` consent rules are cleanup-git's: read its SKILL.md before any `--force`. A cleanup request authorizes removal of a clean, verified merged worktree and its branch. For bulk or stale cleanup, use cleanup-git. Leave `git pull` out of cleanup; update the integration worktree separately only when clean and requested.
 
 For cases the scripts refuse or don't cover, read [workflow.md](references/workflow.md).
 

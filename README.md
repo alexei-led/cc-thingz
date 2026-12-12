@@ -136,9 +136,7 @@ cc-thingz. Its `workflow_dispatch` repair requires the existing tag and a full
 release. It requires an already-published non-draft, non-prerelease release,
 verifies tag/version and six attached artifacts, and preserves the prior
 title/body in a linked 90-day workflow artifact. It allows title correction,
-then verifies the exact tag title and corrected notes without uploading packages. An optional direct-command guard can be
-enabled with `HOOK_RELEASE_GUARD=1`; it checks a narrow set of `gh release`
-commands and is not publication authorization.
+then verifies the exact tag title and corrected notes without uploading packages.
 
 ## Repository-root installation
 
