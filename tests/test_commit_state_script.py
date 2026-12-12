@@ -17,6 +17,9 @@ def committed_seed(tmp_path_factory: pytest.TempPathFactory) -> Path:
     run(["git", "init"], repo)
     run(["git", "config", "user.name", "Test User"], repo)
     run(["git", "config", "user.email", "test@example.com"], repo)
+    # Background auto-maintenance writes lock files that race copytree below.
+    run(["git", "config", "maintenance.auto", "false"], repo)
+    run(["git", "config", "gc.auto", "0"], repo)
     for name in ("app.ts", "tracked.txt"):
         (repo / name).write_text("initial\n")
     run(["git", "add", "."], repo)
