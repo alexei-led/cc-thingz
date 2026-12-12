@@ -30,8 +30,9 @@ Decide the reader before writing.
 
 - **Human**: short, scannable text. Use a diagram, table, or chart when it
   answers a question faster than prose. Load `references/doc-set.md` only for
-  doc-set structure or Overhaul mode, `references/style.md` when rewriting prose,
-  and `references/visuals.md` only when changing diagrams or charts.
+  doc-set structure or Overhaul mode, and `references/visuals.md` only when
+  changing diagrams or charts. For strict Simplified Technical English, use the
+  `simple-english` skill when installed.
 - **Agent** (AGENTS.md, CLAUDE.md, skills, prompts): terse operational text with
   headers, bullets, numbered steps, exact contracts, and a table where it is the
   clearest form. No diagrams or rationale that a model already knows. To score
@@ -51,9 +52,8 @@ Decide the reader before writing.
 3. Read the code, tests, and configuration that each doc describes. When docs and
    code conflict, report it and update the docs to the code, unless the user says
    that the doc is the intended contract.
-4. Write. Keep each fact in one place and link to it from the others. Replace
-   adjectives with measured facts. Name actors, conditions, and referents; use
-   one term per concept. Cut words only when meaning and necessary context survive.
+4. Write. Keep one owner per fact and link to it from the other docs. Replace
+   adjectives with measured facts.
 5. Check changed claims against their source; use `references/claims.md` for
    configuration, API, or measured-performance claims. Generate sample output
    when changing examples. Mark unconfirmed claims and say where you looked.
@@ -94,27 +94,7 @@ name each check that did not run and why.
 
 ## Output
 
-```markdown
-## Documentation Update
-
-Mode: update | overhaul
-
-Updated:
-
-- `path` — <what changed> (reader: <human | agent | code>)
-
-Moved (overhaul only):
-
-- <fact> → owned by `path`; other docs now link to it
-
-Checked:
-
-- claims: <n> checked against source; unconfirmed: none | <claim — where looked>
-- visuals: <n> rendered and inspected | none changed
-- gate: links <passed | failed>, diagrams <passed | skipped (reason)>, prose <n findings>
-
-Issues: none | <remaining issue>
-```
+Report the mode, each updated file with what changed and its reader, facts moved to an owner doc (overhaul only), what you checked (claims against source with unconfirmed ones named, visuals rendered, gate results), and remaining issues.
 
 Without write access, return proposed changes (file, change, reason) instead of
 applying them.

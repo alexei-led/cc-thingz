@@ -11,9 +11,8 @@
 Make tests catch real behavior regressions without blocking safe changes. Suite
 latency is a quality attribute; coverage is a signal, not the goal.
 
-The optional coding-posture plugin owns general test-first and refactoring
-procedure. This skill adds test-design and language-specific guidance; do not
-load both merely to repeat a checklist.
+This skill owns test design and language guidance; coding-posture owns general
+test-first and refactoring procedure.
 
 Without write access, return proposed changes (file, change, reason) instead of
 applying them.
@@ -50,7 +49,6 @@ Choose the mode from the request. Ask only when the choice changes the scope:
 - Parameterize cases that share setup and assertions; keep separate tests when that reads clearer.
 - Delete shallow or duplicate tests once stronger boundary tests cover the behavior.
 - Characterization tests before risky changes to legacy code capture current visible behavior, quirks included, at the public boundary.
-- If a code-graph tool (GitNexus, codegraph) is installed and fresh, use it to find affected flows and high fan-in code that needs regression coverage.
 
 ## Speed
 

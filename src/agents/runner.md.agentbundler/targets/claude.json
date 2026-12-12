@@ -13,7 +13,6 @@
       "Bash(wc*)",
       "Bash(head*)",
       "Bash(tail*)",
-      "Bash(find*)",
       "Bash(du*)",
       "Bash(df*)",
       "Bash(ps*)"
