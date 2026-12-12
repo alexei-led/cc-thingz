@@ -60,14 +60,13 @@ make ci      # lint + validate + check + test + test-ts
 ```
 
 `make lint-instructions` is an advisory structural pass over the repo; the
-reviewing-instructions skill makes the quality call.
+review in `references/review.md` makes the quality call.
 
 ## Neighbor skills
 
 Check these before creating a new skill; a small twist on one of them usually
 belongs inside it:
 
-- `reviewing-instructions` — scores instruction files
 - `documenting-code` — updates docs, including agent-facing docs
 - `evolving-config` — audits agent config and shipping surfaces
 - `brainstorming-ideas` — debates a plan before implementation

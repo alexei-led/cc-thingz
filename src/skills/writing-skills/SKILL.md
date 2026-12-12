@@ -1,11 +1,13 @@
 ---
 description:
-  Create, split, slim, or rewrite repository skills. Use when adding a
-  new `src/skills/<name>/` skill, editing a skill description, frontmatter, references,
-  overlays, or plugin placement, or tightening routing between neighboring skills.
-  NOT for score-only instruction review; use reviewing-instructions. NOT for broad
-  agent/package config audits; use evolving-config. NOT for ordinary docs; use documenting-code.
-  NOT for engineering messages; use writing-style.
+  Create, split, slim, or rewrite repository skills, and lint, audit, review, or
+  score AI-facing instruction files (SKILL.md, AGENT.md, AGENTS.md, CLAUDE.md,
+  prompts, rules). Use when adding a new `src/skills/<name>/` skill, editing a
+  skill description, frontmatter, references, overlays, or plugin placement,
+  tightening routing between neighboring skills, or reviewing instruction quality.
+  NOT for broad agent/package config audits; use evolving-config. NOT for
+  ordinary docs; use documenting-code. NOT for engineering messages; use
+  writing-style. NOT for application code review; use reviewing-code.
 name: writing-skills
 ---
 
@@ -13,8 +15,8 @@ name: writing-skills
 
 Create or reshape a skill so it loads at the right time, gives the model the
 result and the finish line, and ships intact to every target. The same rules
-apply to agent bodies and other AI-facing instruction files; the
-reviewing-instructions skill scores against them.
+apply to agent bodies and other AI-facing instruction files, and the review
+step checks against them.
 
 Done when the skill meets the shape and writing rules below, the rendered Claude
 skill still holds the base body and its reference links, and the relevant
@@ -30,16 +32,19 @@ applying them.
   splitting or merging skills, or pruning a long skill.
 - `references/repo-conventions.md` — read before touching package JSON,
   overlays, target-only tokens, generated output, or evals in this repo.
+- `references/review.md` — read when linting, auditing, or reviewing an
+  instruction file.
 
 ## Shape
 
-These follow the agentskills.io specification:
+These follow the agentskills.io specification. `make lint-instructions` checks
+the name (kebab-case, at most 64 characters, matching the directory), the
+description length (at most 1024 characters), the 500-line body budget, caps
+emphasis, and verification or think-harder rituals.
 
-- `name`: lowercase kebab-case, at most 64 characters, matching the directory.
-- `description`: at most 1024 characters, saying what the skill does, when to
-  use it, and what it is NOT for, naming the neighbor skill to use instead. One
-  trigger per branch; no synonym piles.
-- `SKILL.md` body at most 500 lines (about 5k tokens); most skills need far less.
+- `description`: says what the skill does, when to use it, and what it is NOT
+  for, naming the neighbor skill to use instead. One trigger per branch; no
+  synonym piles.
 - Conditional detail lives in `references/`, linked directly from `SKILL.md`
   with when to read it. No reference chains.
 - Deterministic operations live in `scripts/`, not in prose.
@@ -58,8 +63,6 @@ These follow the agentskills.io specification:
 - Hard constraints are short and explicit and may be negative: secrets,
   destructive commands, prod apply, release publishing, external actions. Write
   preferences as positive statements.
-- Use plain statements. Skip ALL-CAPS emphasis, "MANDATORY", and "think step by
-  step / carefully"; reasoning effort is a runtime setting.
 - Name the actor, trigger, action, and result where ambiguity changes behavior.
   Use one term per concept and explicit referents. Shortening must preserve
   conditions, exceptions, safety limits, and uncertainty.
@@ -89,6 +92,12 @@ sentence, then patch that heading from `.agentbundler/targets/<target>.json`
 with `bodyPatch.mode: "sections"`. Use `mode: "replace"` only for a deliberate
 full fork: it discards the whole base body, including its reference links.
 `references/repo-conventions.md` has the patch mechanics.
+
+## Review
+
+To lint, audit, or review an instruction file, follow
+[references/review.md](references/review.md). The advisory linter is
+`scripts/lint-instructions.py`, run through `make lint-instructions`.
 
 ## Report
 

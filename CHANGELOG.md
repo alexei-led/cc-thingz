@@ -8,6 +8,30 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+### Removed
+
+- The `reviewing-instructions` skill, folded into `writing-skills`. Its review
+  procedure is now `references/review.md` in `writing-skills`, and the
+  weighted 0-10 scoring, caps, and calibration are gone: reviews report
+  pass/fail findings. `installation-doctor` flags an installed
+  `reviewing-instructions` skill and points to `writing-skills`.
+
+### Changed
+
+- `lint-instructions.py` moved to `src/skills/writing-skills/scripts/`. It now
+  also checks skill `name` length (at most 64) and match with its directory,
+  `description` length (at most 1024), and verification or thinking rituals
+  ("double-check", "think step by step", "think carefully", "take your time",
+  "re-read your answer").
+
+### Upgrade
+
+- If you installed `reviewing-instructions`, remove it and use `writing-skills`
+  for linting, auditing, and reviewing instruction files. Update any script or
+  permission rule that calls
+  `src/skills/reviewing-instructions/scripts/lint-instructions.py` to the
+  `writing-skills` path.
+
 ## [8.5.0] - 2026-12-11
 
 ### Removed
