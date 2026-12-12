@@ -329,11 +329,13 @@ def inspect(
             )
     for kind, inventory in (("plugin", names), ("skill", skills)):
         for name, sources in sorted(inventory.items()):
-            if len(sources) > 1:
+            # A symlink and its target are one copy.
+            copies = len({Path(source).resolve() for source in sources})
+            if copies > 1:
                 scan.add(
                     f"duplicate-{kind}",
                     "failed",
-                    f"{name}: {len(sources)} copies on disk; activation unknown",
+                    f"{name}: {copies} copies on disk; activation unknown",
                     [Path(source) for source in sources],
                 )
     if config_root is not None:

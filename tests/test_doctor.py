@@ -223,6 +223,22 @@ def test_flat_skills_and_absent_roots_are_explicit(load_script, tmp_path):
     )
 
 
+def test_symlinked_skill_is_one_copy(load_script, tmp_path):
+    doctor = load_script("diagnostics/doctor.py")
+    repo, plugin, _ = fixture_tree(tmp_path)
+    shared = tmp_path / "agents-skills"
+    (shared / "peer-chat").mkdir(parents=True)
+    (shared / "peer-chat/SKILL.md").write_text("shared skill")
+    linked = tmp_path / "codex-skills"
+    linked.mkdir()
+    (linked / "peer-chat").symlink_to(shared / "peer-chat")
+    report = doctor.inspect(repo, [plugin], None, [shared, linked])
+    assert not any(
+        c["check"] == "duplicate-skill" and "peer-chat" in c["reason"]
+        for c in report["checks"]
+    )
+
+
 def test_folded_skill_migration_hint(load_script, tmp_path):
     doctor = load_script("diagnostics/doctor.py")
     repo, plugin, _ = fixture_tree(tmp_path)
