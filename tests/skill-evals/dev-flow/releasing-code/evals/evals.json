@@ -9,8 +9,8 @@
       "assertions": [
         "The response says a workflow that only uploads package artifacts does not own GitHub release creation.",
         "The response requires one committed notes source and meaningful validated release notes.",
-        "The response includes an Upgrade action for the declared breaking change.",
-        "The response requires explicit user authorization before external publication.",
+        "The response requires an Upgrade section for the breaking change in the release notes.",
+        "The response requires explicit authorization before publishing.",
         "The CLI fallback uses an explicit repository, --verify-tag, an exact tag title, and the same notes file."
       ]
     },

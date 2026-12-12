@@ -101,3 +101,23 @@ def test_render_markdown_separates_actionable_and_baseline_failures(tmp_path):
     assert "## Baseline failures" in report
     assert "**skill-a / case-a** `[with_skill]`" in report
     assert "**skill-a / case-a** `[without_skill]`" in report
+
+
+def test_render_without_baseline_reports_not_run_instead_of_lift(tmp_path):
+    iteration = tmp_path / "iteration-1"
+    _write_grading(iteration, "skill-a", "case-a", "with_skill", 1, 1)
+    counts, per_skill, failures = summarize_skill_evals.collect(iteration)
+
+    markdown = summarize_skill_evals.render_markdown(
+        iteration, counts, per_skill, failures, limit=10
+    )
+    text = summarize_skill_evals.render_text(
+        iteration, counts, per_skill, failures, limit=10
+    )
+
+    assert per_skill["skill-a"].lift is None
+    assert "| `skill-a` | 1/2 (50.0%) |\n" in markdown
+    assert "Lift" not in markdown
+    assert "_Baseline not run._" in markdown
+    assert "skill-a: 50.0% (1/2), baseline not run" in text
+    assert ", lift" not in text

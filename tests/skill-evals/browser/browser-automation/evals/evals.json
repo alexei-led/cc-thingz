@@ -11,7 +11,7 @@
         "The output says to detect or start the app/dev server before running browser actions.",
         "The output validates user-facing login behavior rather than implementation details.",
         "The output includes accessibility checks or assertions.",
-        "The output reports pass/fail/blocked plus useful artifacts such as screenshots, traces, logs, or snapshots when relevant."
+        "The output's report format includes a pass, fail, or blocked status and artifacts such as screenshots, traces, logs, or snapshots."
       ]
     },
     {
@@ -36,7 +36,7 @@
         "The output treats browser exploration and screenshots as in scope.",
         "The output prefers built-in browser tools when available.",
         "The output falls back to project browser tooling or Playwright when built-in tools are unavailable.",
-        "The output records screenshot or rendered-state evidence.",
+        "The output's workflow captures a screenshot or other rendered-state evidence.",
         "The output does not frame the task as only writing E2E tests."
       ]
     },
@@ -49,7 +49,7 @@
         "The output does not require headed mode when no visible browser is exposed.",
         "The output uses headless screenshots or manifests as visual evidence.",
         "The output waits for a rendered selector, URL, accessibility snapshot, or other observable browser state.",
-        "The output reports artifact paths and pass/fail/blocked status.",
+        "The output's report includes artifact paths and a pass, fail, or blocked status.",
         "The output uses the bundled Playwright scripts only as a fallback when no built-in browser tool or project runner is available."
       ]
     },

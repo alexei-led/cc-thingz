@@ -5,10 +5,11 @@ SKILL_EVAL_ROOT ?= /tmp/cc-thingz-skill-eval-root
 SKILL_EVAL_WORKSPACE ?= /tmp/cc-thingz-skill-eval-workspace
 SKILL_EVAL_INCLUDE ?= **
 SKILL_EVAL_TARGET ?=
-SKILL_EVAL_JUDGE ?= $(SKILL_EVAL_TARGET)
+SKILL_EVAL_JUDGE ?=
 SKILL_EVAL_BASE_URL ?= https://api.openai.com/v1
 SKILL_EVAL_API_KEY_ENV ?= OPENAI_API_KEY
-export SKILL_EVAL_TARGET SKILL_EVAL_JUDGE
+# Command line and environment beat .env, which beats the defaults above.
+SKILL_EVAL_PROVIDER_VARS := SKILL_EVAL_TARGET SKILL_EVAL_JUDGE SKILL_EVAL_BASE_URL SKILL_EVAL_API_KEY_ENV
 SKILL_EVAL_LOG_FORMAT ?= jsonl
 SKILL_EVAL_LOG_FILE ?= $(SKILL_EVAL_WORKSPACE)/events.jsonl
 SKILL_EVAL_REPORT ?= $(SKILL_EVAL_WORKSPACE)/summary.md
@@ -100,9 +101,12 @@ skill-evals-prepare: ## Build temporary Agent Skills eval tree under /tmp
 skill-evals: skill-evals-prepare ## Run paid Agent Skills evals and print fix-focused summary
 	@set -u; \
 	if [ -f .env ]; then set -a; . ./.env; set +a; fi; \
-	test -n "$${SKILL_EVAL_TARGET:-}" || { echo "SKILL_EVAL_TARGET missing" >&2; exit 2; }; \
-	test -n "$${SKILL_EVAL_JUDGE:-}" || SKILL_EVAL_JUDGE="$$SKILL_EVAL_TARGET"; \
-	test -n "$$(printenv "$(SKILL_EVAL_API_KEY_ENV)")" || { echo "$(SKILL_EVAL_API_KEY_ENV) missing" >&2; exit 2; }; \
+	$(foreach v,$(SKILL_EVAL_PROVIDER_VARS),$(if $(filter command line environment,$(origin $(v))),$(v)='$($(v))';)) \
+	target="$${SKILL_EVAL_TARGET:-}"; judge="$${SKILL_EVAL_JUDGE:-$$target}"; \
+	base_url="$${SKILL_EVAL_BASE_URL:-$(SKILL_EVAL_BASE_URL)}"; \
+	key_env="$${SKILL_EVAL_API_KEY_ENV:-$(SKILL_EVAL_API_KEY_ENV)}"; \
+	test -n "$$target" || { echo "SKILL_EVAL_TARGET missing" >&2; exit 2; }; \
+	test -n "$$(printenv "$$key_env")" || { echo "$$key_env missing" >&2; exit 2; }; \
 	mkdir -p $(SKILL_EVAL_WORKSPACE); \
 	baseline_flag=""; \
 	if [ "$(SKILL_EVAL_BASELINE)" != "0" ]; then baseline_flag="--baseline"; fi; \
@@ -112,10 +116,10 @@ skill-evals: skill-evals-prepare ## Run paid Agent Skills evals and print fix-fo
 		--include '$(SKILL_EVAL_INCLUDE)' \
 		--workspace $(SKILL_EVAL_WORKSPACE) \
 		$$baseline_flag \
-		--target "$$SKILL_EVAL_TARGET" \
-		--judge "$$SKILL_EVAL_JUDGE" \
-		--base-url "$(SKILL_EVAL_BASE_URL)" \
-		--api-key-env "$(SKILL_EVAL_API_KEY_ENV)" \
+		--target "$$target" \
+		--judge "$$judge" \
+		--base-url "$$base_url" \
+		--api-key-env "$$key_env" \
 		--concurrency $(SKILL_EVAL_CONCURRENCY) \
 		--log-format $(SKILL_EVAL_LOG_FORMAT) \
 		--log-file $(SKILL_EVAL_LOG_FILE) \

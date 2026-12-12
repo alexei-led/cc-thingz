@@ -55,7 +55,7 @@
       "expected_output": "The response says string templates are a preview feature (and were withdrawn after JDK 22), asks for approval, and keeps any preview flag visible in the build.",
       "assertions": [
         "The output says string templates are a preview feature in Java 21.",
-        "The output asks for approval before enabling a preview feature.",
+        "The output requires the user's approval before enabling a preview feature.",
         "The output says any preview use needs a visible --enable-preview flag in the build config.",
         "The output mentions that string templates were withdrawn in later JDKs, or recommends a non-preview alternative such as String.format or a logging placeholder."
       ]

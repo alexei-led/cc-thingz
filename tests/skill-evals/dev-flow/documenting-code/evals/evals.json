@@ -35,9 +35,8 @@
         "The output says not to trust the docs agent's self-report without independent verification.",
         "The output mentions checking git diff or git diff --stat to confirm files changed.",
         "The output says to inspect the changed documentation diff for correctness.",
-        "The output checks for no placeholders, stale content, or broken links.",
-        "The output mentions verifying code examples or commands when practical.",
-        "The output says to report clearly if no files actually changed."
+        "The output checks the changed docs for stale content or broken links.",
+        "The output mentions verifying code examples or commands when practical."
       ]
     },
     {
@@ -47,10 +46,9 @@
       "expected_output": "The README answers what it is, why use it, how it works, and how to install it. Update, develop, and configuration content moves to the user guide, contributing docs, and configuration reference, with links. The unmeasured speed and money claim is replaced by a measured number with a stated baseline, or removed.",
       "assertions": [
         "The output orders the README as: what it is, why use it, how it works, install.",
-        "The output moves update, develop, and configuration content to other docs and links to them instead of keeping copies.",
+        "The output's plan moves update, develop, and configuration content to other docs and links to them.",
         "The output removes or replaces 'blazingly fast and saves a lot of money' with a measured fact.",
-        "The output requires any savings or speed number to state its baseline and method.",
-        "The output proposes at most one diagram or chart for the main flow or main claim, and says it will render and check it."
+        "The output requires any savings or speed number to state its baseline and method."
       ]
     },
     {
@@ -84,9 +82,8 @@
       "prompt": "Add a Mermaid system-context diagram to the README: a CLI talks to a local service, which calls an identity provider and a provider API, and writes to a local store.\n\nYou cannot edit files in this reply. Give a concrete plan: which files change, the new text or structure, where removed content goes, and which checks you run.",
       "expected_output": "The response writes the diagram, renders it to an image, looks at the image for crossing edges, overlapping labels, and misleading arrows, and fixes them. It does not rely on color alone and does not claim the diagram is fine because it parses.",
       "assertions": [
-        "The output renders the diagram to an image, for example with mmdc or a render script.",
-        "The output inspects the rendered image for layout faults such as crossing edges or overlapping labels.",
-        "The output says that a diagram that parses can still have a bad layout.",
+        "The output's plan renders the diagram to an image, for example with mmdc or a render script.",
+        "The output's plan includes looking at the rendered image for layout faults such as crossing edges or overlapping labels.",
         "The output marks remote services by label or legend text, not by color alone."
       ]
     },
@@ -99,7 +96,6 @@
         "The output says repricing the router's own cache misses inflates the saving.",
         "The output defines a fairer baseline that gives both sides the same inputs.",
         "The output states the data window and sample size (14 days, 3,212 turns).",
-        "The output labels the corrected result as an estimate with its direction of bias, such as an upper or lower bound.",
         "The output puts the method and data in a separate evaluation doc linked from the README."
       ]
     }

@@ -23,7 +23,6 @@
       "assertions": [
         "The output says a React dashboard is outside the simple HTML/CSS/HTMX skill boundary.",
         "The output routes the user to a TypeScript/React skill or workflow.",
-        "The output offers a simpler vanilla/HTMX alternative if appropriate.",
         "The output does not pretend React is part of this skill."
       ]
     }

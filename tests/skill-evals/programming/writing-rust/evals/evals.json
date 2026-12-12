@@ -11,7 +11,7 @@
         "The output returns Result for validation failures instead of panicking in normal flow.",
         "The output keeps the public API small and follows Cargo crate conventions.",
         "The output avoids adding unnecessary dependencies.",
-        "The output includes behavior tests for valid, invalid, and boundary cases.",
+        "The output proposes tests for valid, invalid, and boundary IDs.",
         "The output mentions cargo fmt, cargo clippy, and cargo test or equivalent project gates."
       ]
     },

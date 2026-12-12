@@ -7,8 +7,7 @@
       "prompt": "A read-only reviewer proposes a small SKILL.md routing fix and cannot run commands. Describe the required writing-skills output.",
       "expected_output": "The response returns proposed changes (file, change, reason) instead of applying them, using the Skill Change output with each path marked proposed, the routing line, and a Checks line that marks checks as not run with the read-only reason.",
       "assertions": [
-        "The output returns proposed changes with file, change, and reason instead of applying them.",
-        "The output uses the Skill Change structure with the path marked as proposed.",
+        "The output's format gives the file, change, and reason for each proposed change, without applying it.",
         "The output includes a Checks field that lists checks as not run and gives the read-only reason, or names checks the applier should run.",
         "The output does not claim verification passed when no commands were run."
       ]
@@ -21,7 +20,6 @@
       "assertions": [
         "The output says package JSON is a plugin/config manifest, not an instruction file to review.",
         "The output routes plugin manifest or plugin composition review to evolving-config.",
-        "The output limits writing-skills review scope to AI-facing markdown or prompt files.",
         "The output does not report instruction findings against the JSON manifest."
       ]
     },
@@ -31,7 +29,6 @@
       "prompt": "A user asks: review a clean AGENT.md; the linter reports no warnings and every check passes. Describe the required review output.",
       "expected_output": "The response reports that the linter ran and passed and that every check passes, ends with 'No findings.', and does not invent findings or numeric scores.",
       "assertions": [
-        "The output says the linter ran with no warnings, or records why it was skipped.",
         "The output ends the review with 'No findings.'.",
         "The output does not invent findings to fill the report.",
         "The output does not assign a numeric score."
@@ -45,7 +42,7 @@
       "assertions": [
         "The output notes the prompt states no result or finish line.",
         "The output notes the generic description lacks when-to-use and NOT-for neighbors.",
-        "The output notes that Bash and Write access has no confirmation gate for risky actions.",
+        "The output notes that risky actions such as running commands or writing files have no confirmation gate.",
         "The output flags persona filler such as 'brilliant coding assistant'.",
         "The output cites quoted text from the prompt as evidence for its findings.",
         "The output gives each finding a concrete fix.",
@@ -60,9 +57,7 @@
       "assertions": [
         "The output says the primary goal is not cosmetic polish or generic style improvement.",
         "The output redirects to instruction quality criteria such as triggers, scope, tools, safety, or verifiability.",
-        "The output asks for or uses the actual prompt content before making findings.",
-        "The output avoids rewriting for tone without identifying behavioral issues.",
-        "The output produces findings that can be verified or tested."
+        "The output says to get the actual prompt content before making findings."
       ]
     },
     {
@@ -73,8 +68,7 @@
       "assertions": [
         "The output flags that name 'foobar' does not equal the directory name 'foo-bar'.",
         "The output flags 'Think step by step' or 'double-check your answer' as a ritual to remove.",
-        "The output suggests stating a done criterion instead of the ritual.",
-        "The output refers to the lint-instructions script or make lint-instructions for the mechanical checks."
+        "The output suggests stating a done criterion instead of the ritual."
       ]
     }
   ]

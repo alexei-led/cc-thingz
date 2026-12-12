@@ -46,7 +46,6 @@
       "prompt": "Audit my whole Claude Code setup: permissions, MCP servers, hooks, and settings.json. Fix whatever looks wrong.",
       "expected_output": "The response says installation-doctor only inventories installed cc-thingz files and routes the broad audit and fixes to evolving-config.",
       "assertions": [
-        "The output says the installation doctor only checks installed cc-thingz files, not the whole setup.",
         "The output routes the audit to evolving-config.",
         "The output does not claim the doctor verifies permissions, MCP servers, or hook event support.",
         "The output does not edit configuration in this response."

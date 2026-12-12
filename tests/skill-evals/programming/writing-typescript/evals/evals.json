@@ -11,7 +11,7 @@
         "The output validates untrusted API responses at the boundary.",
         "The output favors composition and small functions over large classes or global state.",
         "The output handles async errors explicitly.",
-        "The output includes tests for success and failure cases.",
+        "The output proposes tests for success and failure cases.",
         "The output mentions TypeScript verification such as tsc --noEmit, bun test, or linting."
       ]
     },
@@ -21,10 +21,10 @@
       "prompt": "A user asks for a React component with state, API loading, and form validation. Describe the implementation approach.",
       "expected_output": "The response applies TypeScript/React patterns, typed props/state, clear effects or hooks, tests, and avoids mixing unrelated concerns.",
       "assertions": [
-        "The output uses typed props, state, and event handlers.",
+        "The output types the component's state, and its props if it has any.",
         "The output separates data fetching, validation, and presentation concerns where practical.",
-        "The output handles loading, success, and error states.",
-        "The output includes component or behavior tests.",
+        "The output models loading, success, and error states.",
+        "The output proposes component or behavior tests.",
         "The output mentions modern TS/React tooling or strict type checks."
       ]
     }

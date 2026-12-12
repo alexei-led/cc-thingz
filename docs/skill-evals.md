@@ -143,7 +143,9 @@ Supported assertion types: `tool-called`, `tool-not-called`, `tool-arg-equals`, 
 Set `SKILL_EVAL_TARGET` to an available model before running paid evals.
 The endpoint defaults to OpenAI; set `SKILL_EVAL_BASE_URL` and
 `SKILL_EVAL_API_KEY_ENV` for another OpenAI-compatible provider.
-The judge uses that model unless `SKILL_EVAL_JUDGE` is set. CI reads the
+The judge uses that model unless `SKILL_EVAL_JUDGE` is set. These settings and
+the API key can live in `.env`; a value on the make command line or in the
+environment overrides `.env`. CI reads the
 repository variable `SKILL_EVAL_TARGET`; if it is unset, the advisory eval
 reports a warning instead of calling a model.
 
@@ -239,6 +241,7 @@ Reports are written to:
 - If the judge makes a bad call, rewrite the assertion to be more concrete instead of trusting vibes. Obviously.
 - The target gets one turn and runs no tools. Put every fact it would otherwise ask for (command output, code, config) in the prompt, and ask for the exact commands and changes it would make. Otherwise the skill arm asks for the repo and scores zero.
 - Assert on what the output proposes ("the output's command is ..."), one claim per assertion. The judge fails "runs X" when the output says nothing was run, and fails compound "X, because Y" assertions on the second clause.
+- Assert substance, not wording or ritual: no exact phrases, counts ("3-5 hypotheses"), or steps the skill does not teach. An assertion that fails a correct answer is the bug.
 
 ## Reading a run
 

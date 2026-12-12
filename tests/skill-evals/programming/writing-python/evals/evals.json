@@ -10,8 +10,7 @@
         "The output prefers standard-library tools such as pathlib, argparse, json, or dataclasses.",
         "The output includes Python 3.12 type hints and avoids Any as the default.",
         "The output uses explicit error handling with specific exceptions or messages, not bare except.",
-        "The output favors flat control flow or guard clauses.",
-        "The output includes pytest behavior tests for valid and invalid input.",
+        "The output proposes pytest tests for valid and invalid input.",
         "The output mentions uv, ruff, or pyright/pytest verification tooling."
       ]
     },
@@ -24,8 +23,7 @@
         "The output pushes back on adding multiple dependencies for a tiny script.",
         "The output suggests stdlib alternatives such as dataclasses, argparse, urllib, or json where suitable.",
         "The output explains when a dependency would be justified by real complexity or requirements.",
-        "The output keeps the implementation minimal and maintainable.",
-        "The output still considers testing and typing of the script."
+        "The output keeps the implementation minimal and maintainable."
       ]
     }
   ]

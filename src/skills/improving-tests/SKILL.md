@@ -33,7 +33,7 @@ Choose the mode from the request:
 - `review`: find weak, duplicate, brittle, missing, slow, or flaky tests.
 - `refactor`: simplify tests without changing covered behavior.
 - `coverage`: add tests for uncovered business behavior and error paths.
-- `tdd`: one red-green-refactor slice at a time.
+- `tdd`: one red-green-refactor slice at a time; see the new test fail for the expected reason before changing code.
 - `performance`: cut suite latency without weakening behavior.
 - `full`: all of the above.
 

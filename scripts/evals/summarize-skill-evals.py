@@ -44,8 +44,15 @@ class SkillStats:
     without_skill: Counts = field(default_factory=Counts)
 
     @property
-    def lift(self) -> float:
+    def lift(self) -> float | None:
+        if not self.without_skill.total:
+            return None
         return self.with_skill.rate - self.without_skill.rate
+
+    def baseline_text(self) -> str:
+        if self.lift is None:
+            return "baseline not run"
+        return f"baseline {self.without_skill.rate:.1%}, lift {self.lift:+.1%}"
 
 
 def latest_iteration(workspace: Path) -> Path:
@@ -161,7 +168,7 @@ def failure_lines(failures: list[Failure], limit: int) -> list[str]:
 def sorted_skill_rows(per_skill: dict[str, SkillStats]) -> list[tuple[str, SkillStats]]:
     return sorted(
         per_skill.items(),
-        key=lambda item: (item[1].with_skill.rate, item[1].lift, item[0]),
+        key=lambda item: (item[1].with_skill.rate, item[1].lift or 0.0, item[0]),
     )
 
 
@@ -190,8 +197,9 @@ def render_text(
         lines.append(
             f"  - {skill}: {stats.with_skill.rate:.1%} "
             f"({stats.with_skill.passed}/{stats.with_skill.total}), "
-            f"baseline {stats.without_skill.rate:.1%}, lift {stats.lift:+.1%}"
+            f"{stats.baseline_text()}"
         )
+    baseline_run = counts.get("without_skill", Counts()).total > 0
     lines.extend(
         [
             "",
@@ -199,7 +207,11 @@ def render_text(
             *failure_lines(with_failures, limit),
             "",
             "WITHOUT-SKILL FAILURES (baseline lift signal)",
-            *failure_lines(baseline_failures, limit),
+            *(
+                failure_lines(baseline_failures, limit)
+                if baseline_run
+                else ["  not run"]
+            ),
         ]
     )
     return "\n".join(lines)
@@ -258,16 +270,29 @@ def render_markdown(
         "",
         "## Per-skill results",
         "",
-        "| Skill | With skill | Baseline | Lift |",
-        "| --- | ---: | ---: | ---: |",
     ]
+    baseline_run = baseline_counts.total > 0
+    if baseline_run:
+        lines += [
+            "| Skill | With skill | Baseline | Lift |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+    else:
+        lines += ["| Skill | With skill |", "| --- | ---: |"]
     for skill, stats in sorted_skill_rows(per_skill):
-        lines.append(
+        row = (
             f"| `{skill}` | {stats.with_skill.passed}/{stats.with_skill.total} "
-            f"({pct(stats.with_skill.rate)}) | "
-            f"{stats.without_skill.passed}/{stats.without_skill.total} "
-            f"({pct(stats.without_skill.rate)}) | {pct(stats.lift)} |"
+            f"({pct(stats.with_skill.rate)}) |"
         )
+        if baseline_run:
+            baseline = (
+                f" {stats.without_skill.passed}/{stats.without_skill.total} "
+                f"({pct(stats.without_skill.rate)}) |"
+            )
+            row += baseline + (
+                f" {pct(stats.lift)} |" if stats.lift is not None else " — |"
+            )
+        lines.append(row)
     lines.extend(
         [
             "",
@@ -283,7 +308,11 @@ def render_markdown(
             "These show skill lift. They are not failures to fix unless the baseline "
             "is outperforming the skill or the eval is malformed.",
             "",
-            *markdown_failure_lines(baseline_failures, limit),
+            *(
+                markdown_failure_lines(baseline_failures, limit)
+                if baseline_run
+                else ["_Baseline not run._"]
+            ),
         ]
     )
     return "\n".join(lines) + "\n"
