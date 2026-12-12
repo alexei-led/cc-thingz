@@ -37,6 +37,8 @@ OBSOLETE = {
     "test-e2e": ["browser"],
     "browser-automation": ["browser"],
 }
+# Skills folded into another skill; the installed copy no longer receives fixes.
+OBSOLETE_SKILLS = {"reviewing-instructions": "writing-skills"}
 MANIFESTS = (".codex-plugin/plugin.json", ".claude-plugin/plugin.json")
 # `${PLUGIN_ROOT}` or `${CLAUDE_PLUGIN_ROOT}` followed, across shell quotes, by a path.
 PLUGIN_FILE = re.compile(r"\$\{?(?:CLAUDE_)?PLUGIN_ROOT\}?[\"']*(/[\w./-]+)")
@@ -317,6 +319,14 @@ def inspect(
         for skill_file in sorted((path / "skills").glob("*/SKILL.md")):
             skills[skill_file.parent.name].append(str(skill_file))
         scan.hooks(path)
+    for name, replacement in OBSOLETE_SKILLS.items():
+        if name in skills:
+            scan.add(
+                "obsolete-skill",
+                "failed",
+                f"{name}: review migration to {replacement}",
+                [Path(source) for source in skills[name]],
+            )
     for kind, inventory in (("plugin", names), ("skill", skills)):
         for name, sources in sorted(inventory.items()):
             if len(sources) > 1:

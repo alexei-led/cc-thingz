@@ -223,6 +223,22 @@ def test_flat_skills_and_absent_roots_are_explicit(load_script, tmp_path):
     )
 
 
+def test_folded_skill_migration_hint(load_script, tmp_path):
+    doctor = load_script("diagnostics/doctor.py")
+    repo, plugin, _ = fixture_tree(tmp_path)
+    flat = tmp_path / "skills"
+    (flat / "reviewing-instructions").mkdir(parents=True)
+    (flat / "reviewing-instructions/SKILL.md").write_text("old")
+    report = doctor.inspect(repo, [plugin], None, [flat])
+    result = next(c for c in report["checks"] if c["check"] == "obsolete-skill")
+    assert result["status"] == "failed"
+    assert (
+        result["reason"] == "reviewing-instructions: review migration to writing-skills"
+    )
+    clean = doctor.inspect(repo, [plugin], None)
+    assert not any(c["check"] == "obsolete-skill" for c in clean["checks"])
+
+
 def test_target_restrictions_do_not_report_intentional_gaps(load_script, tmp_path):
     doctor = load_script("diagnostics/doctor.py")
     repo, plugin, _ = fixture_tree(tmp_path)

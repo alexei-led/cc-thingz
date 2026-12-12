@@ -107,9 +107,9 @@ def test_unregistered_archive_is_error(project):
 
 def test_repository_inventory_accounts_for_all_original_scenarios():
     report = prepare_skill_evals.inventory()
-    assert report["skills"] == 27
+    assert report["skills"] == 26
     assert report["evals"] == 109
-    assert {"skill": "discovery/reviewing-instructions", "evals": 5} in report["active"]
+    assert {"skill": "discovery/writing-skills", "evals": 6} in report["active"]
     assert sum(entry["evals"] for entry in report["archived"]) == 11
     assert report["uncovered_skills"] == []
     assert report == prepare_skill_evals.inventory()

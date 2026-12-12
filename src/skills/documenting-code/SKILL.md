@@ -5,7 +5,7 @@ description: Write, rewrite, or update project docs from implementation facts - 
   for clarity, concision, accuracy, or useful visuals, or when code changes make docs
   stale. NOT for release preparation or release notes (releasing-code), external
   library docs (looking-up-docs), engineering messages (writing-style), scoring
-  instruction files (reviewing-instructions), or ADRs unless explicitly requested.
+  instruction files (writing-skills), or ADRs unless explicitly requested.
 name: documenting-code
 ---
 
@@ -40,7 +40,7 @@ Decide the reader before writing.
 - **Agent** (AGENTS.md, CLAUDE.md, skills, prompts): terse operational text with
   headers, bullets, numbered steps, exact contracts, and a table where it is the
   clearest form. No diagrams or rationale that a model already knows. To score
-  or lint instruction files, use `reviewing-instructions`.
+  or lint instruction files, use `writing-skills`.
 - **Code**: comments and docstrings state contracts, invariants, side effects,
   errors, and non-obvious decisions. Delete comments that restate the code.
   Load `references/code.md` for shared comment rules and per-language doc

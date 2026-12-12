@@ -66,9 +66,9 @@
     },
     {
       "source": "dev-tools/reviewing-instructions/evals/evals.json",
-      "destination": "discovery/reviewing-instructions/evals/evals.json",
+      "destination": "discovery/writing-skills/evals/evals.json",
       "status": "migrated",
-      "reason": "Canonical package identity; existing scenarios merged without dropping cases.",
+      "reason": "Canonical package identity; reviewing-instructions was folded into writing-skills and its scenarios now exercise it.",
       "evals": 2
     },
     {

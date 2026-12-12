@@ -1,5 +1,5 @@
 ---
-{"allowed-tools":["Read","Grep","Glob","Edit","Write","AskUserQuestion","Bash(git diff *)","Bash(git status *)","Bash(git log *)","Bash(python3 *check-links.py *)","Bash(bash *render-mermaid.sh *)","Bash(python3 *prose-lint.py *)","Bash(mmdc *)","Bash(rsvg-convert *)","Bash(markdownlint-cli2 *)","Bash(make lint-markdown)","Bash(make validate)","Bash(make check)"],"description":"Write, rewrite, or update project docs from implementation facts - README front pages, user guides, configuration references, architecture docs, evaluations, agent instructions, and code comments. Use when writing or improving project docs for clarity, concision, accuracy, or useful visuals, or when code changes make docs stale. NOT for release preparation or release notes (releasing-code), external library docs (looking-up-docs), engineering messages (writing-style), scoring instruction files (reviewing-instructions), or ADRs unless explicitly requested.","name":"documenting-code","user-invocable":true}
+{"allowed-tools":["Read","Grep","Glob","Edit","Write","AskUserQuestion","Bash(git diff *)","Bash(git status *)","Bash(git log *)","Bash(python3 *check-links.py *)","Bash(bash *render-mermaid.sh *)","Bash(python3 *prose-lint.py *)","Bash(mmdc *)","Bash(rsvg-convert *)","Bash(markdownlint-cli2 *)","Bash(make lint-markdown)","Bash(make validate)","Bash(make check)"],"description":"Write, rewrite, or update project docs from implementation facts - README front pages, user guides, configuration references, architecture docs, evaluations, agent instructions, and code comments. Use when writing or improving project docs for clarity, concision, accuracy, or useful visuals, or when code changes make docs stale. NOT for release preparation or release notes (releasing-code), external library docs (looking-up-docs), engineering messages (writing-style), scoring instruction files (writing-skills), or ADRs unless explicitly requested.","name":"documenting-code","user-invocable":true}
 ---
 
 # Documenting Code
@@ -33,7 +33,7 @@ Decide the reader before writing.
 - **Agent** (AGENTS.md, CLAUDE.md, skills, prompts): terse operational text with
   headers, bullets, numbered steps, exact contracts, and a table where it is the
   clearest form. No diagrams or rationale that a model already knows. To score
-  or lint instruction files, use `reviewing-instructions`.
+  or lint instruction files, use `writing-skills`.
 - **Code**: comments and docstrings state contracts, invariants, side effects,
   errors, and non-obvious decisions. Delete comments that restate the code.
   Load `references/code.md` for shared comment rules and per-language doc
