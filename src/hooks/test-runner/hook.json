@@ -2,10 +2,10 @@
   "event": "stop",
   "handler": {
     "mode": "exec",
-    "program": "bash",
+    "program": "python3",
     "arguments": [
       {
-        "packageFile": "hook.sh"
+        "packageFile": "hook.py"
       }
     ]
   },

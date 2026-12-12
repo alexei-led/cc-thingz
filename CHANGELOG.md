@@ -8,6 +8,25 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+### Changed
+
+- The `test-runner` Stop hook now runs as a Python 3 standard-library script
+  (`hook.py`) instead of a 2,200-line Bash script. Supported languages and
+  runners, environment variables (`SKIP_TESTS`, `TEST_RUNNER_FULL`,
+  `TEST_RUNNER_TIMEOUT_SECS`, `TEST_RUNNER_DIFF_FALLBACK_LIMIT`,
+  `TEST_RUNNER_DEBUG`, `HOOK_PROJECT_FALLBACK`), output text, and the
+  always-exit-0 contract are unchanged. Package-script detection no longer
+  falls back to `node` or `bun` to read `package.json`.
+
+### Upgrade
+
+- The Stop test runner needs `python3` 3.9 or newer on `PATH`. The Bash version
+  already required `python3` but accepted older releases. Bash is no longer
+  required for it.
+- The first Stop after upgrading in a session that already has saved test state
+  can rerun the focused tests once, because the change fingerprint format
+  changed.
+
 ## [8.5.0] - 2026-12-11
 
 ### Removed

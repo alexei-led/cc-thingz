@@ -9,7 +9,7 @@ import pytest
 from conftest import REPO_ROOT
 
 spec = importlib.util.spec_from_file_location(
-    "test_report", REPO_ROOT / "src/hooks/test-runner/parse-report.py"
+    "test_report", REPO_ROOT / "src/hooks/test-runner/hook.py"
 )
 assert spec and spec.loader
 report = importlib.util.module_from_spec(spec)
