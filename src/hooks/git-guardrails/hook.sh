@@ -40,7 +40,10 @@ IFS= read -r -d '' INPUT || true
 # `Git`, and `/usr/bin/GIT` all resolve to and run the real git binary.
 # bash 3.2 has no `${x,,}`; a per-letter bracket class keeps this a single
 # pattern match, so the fast path still forks nothing extra.
-UNQUOTED_FOR_SCAN=${INPUT//[\\\"\']/}
+# Remove only the exact canonical metadata field, never occurrences in a
+# JSON string. Other metadata may still conservatively trigger parsing.
+SCAN_INPUT=${INPUT/\"hook\":\"hook\/git-guardrails\"/}
+UNQUOTED_FOR_SCAN=${SCAN_INPUT//[\\\"\']/}
 if [[ "$UNQUOTED_FOR_SCAN" != *[Gg][Ii][Tt]* && "$INPUT" != *\\u* ]]; then
 	exit 0
 fi

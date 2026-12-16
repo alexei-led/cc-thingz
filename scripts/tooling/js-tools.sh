@@ -105,12 +105,12 @@ node_tool_adopted() {
 }
 
 js_roots=()
-if find . -maxdepth 1 -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.mts' -o -name '*.cts' -o -name '*.tsx' \) -print -quit 2>/dev/null | grep -q .; then
+if [[ -n $(find . -maxdepth 1 -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.mts' -o -name '*.cts' -o -name '*.tsx' \) -print -quit 2>/dev/null) ]]; then
 	js_roots+=(.)
 fi
 while IFS= read -r candidate; do
-	if find "$candidate" -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.mts' -o -name '*.cts' -o -name '*.tsx' \) \
-		-not -path '*/.git/*' -not -path '*/node_modules/*' -not -path '*/dist/*' -print -quit 2>/dev/null | grep -q .; then
+	if [[ -n $(find "$candidate" -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.mts' -o -name '*.cts' -o -name '*.tsx' \) \
+		-not -path '*/.git/*' -not -path '*/node_modules/*' -not -path '*/dist/*' -print -quit 2>/dev/null) ]]; then
 		js_roots+=("${candidate#./}")
 	fi
 done < <(find . -mindepth 1 -maxdepth 1 -type d \

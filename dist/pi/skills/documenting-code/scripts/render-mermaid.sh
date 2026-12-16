@@ -95,7 +95,7 @@ for entry in "${diagrams[@]}"; do
 	if log=$(mmdc -q -i "$mmd" -o "$png" -b white -s 1.5 2>&1); then
 		echo "ok   $src -> $png"
 	else
-		echo "FAIL $src: $(printf '%s\n' "$log" | grep -m1 -iE 'error|expect' || printf '%s' "$log" | head -1)"
+		echo "FAIL $src: $(grep -im1 -E 'error|expect' <<<"$log" || printf '%s\n' "$log" | head -n 1)"
 		failed=1
 	fi
 done

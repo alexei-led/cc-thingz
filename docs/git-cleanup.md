@@ -21,7 +21,10 @@ agent to fetch first.
 
 The hook allows verified branch force-deletion after squash, plus ordinary
 worktree removal followed by branch deletion in the same command. Missing or
-invalid proof stays blocked. User block patterns remain authoritative.
+invalid proof stays blocked. Git and GitHub verification share a five-second
+budget; a Git verification timeout blocks the command. The host hook timeout
+can still cancel the hook before it returns a decision under heavy load, so it
+is not a security boundary. User block patterns remain authoritative.
 
 ## Files and protected objects
 

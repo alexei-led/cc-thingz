@@ -53,6 +53,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 
 SEPARATORS = {";", "&&", "||", "|", "&", "\n"}
 
@@ -394,13 +395,32 @@ def classify(subcommand: str, args: list[str]) -> tuple[str, list[str] | str | N
     return "safe", None
 
 
+# A shared budget bounds a sequence of Git/gh checks, not just each process.
+VERIFY_DEADLINE = time.monotonic() + 5
+
+
+class VerificationTimeout(Exception):
+    pass
+
+
+def verification_timeout(limit: float = 5) -> float:
+    remaining = VERIFY_DEADLINE - time.monotonic()
+    if remaining <= 0:
+        raise VerificationTimeout("git verification timed out")
+    return min(limit, remaining)
+
+
 def run_git(directory: str, *args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        ["git", "-C", directory, *args],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    try:
+        return subprocess.run(
+            ["git", "-C", directory, *args],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=verification_timeout(),
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise VerificationTimeout("git verification timed out") from exc
 
 
 def remote_default_branch(directory: str) -> str | None:
@@ -523,7 +543,7 @@ def merged_pr_proof(directory: str, branch: str, rev: str, base: str) -> bool | 
             capture_output=True,
             text=True,
             check=False,
-            timeout=3,
+            timeout=verification_timeout(3),
         )
         if result.returncode != 0:
             return None
@@ -952,6 +972,8 @@ def decide(
     cleanup_policy: str = "strict",
     projects: dict | None = None,
 ) -> tuple[str, bool] | None:
+    global VERIFY_DEADLINE
+    VERIFY_DEADLINE = time.monotonic() + 5
     tokens = tokenize(strip_heredocs(command))
     ctx = Ctx(cwd, True, projects)
     blocks: list[tuple[str, bool]] = []
@@ -980,6 +1002,8 @@ def main() -> None:
         )
     except ParseError:
         result = ("could not safely parse this command (failing closed)", False)
+    except VerificationTimeout:
+        result = ("git verification timed out (failing closed)", False)
 
     if result is None:
         print("ALLOW")
