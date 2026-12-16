@@ -13,11 +13,11 @@
     "test:ts": "bun test tests/pi-extensions --isolate"
   },
   "devDependencies": {
-    "@earendil-works/pi-ai": "^1.0.2",
-    "@earendil-works/pi-coding-agent": "^1.0.2",
-    "@earendil-works/pi-tui": "^1.0.2",
-    "@types/bun": "latest",
-    "markdownlint-cli2": "^0.23.3",
+    "@earendil-works/pi-ai": "^1.10.0",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@earendil-works/pi-tui": "^1.10.0",
+    "@types/bun": "^1.4.5",
+    "markdownlint-cli2": "^0.24.2",
     "typebox": "*"
   },
   "peerDependencies": {
@@ -44,6 +44,6 @@
     }
   },
   "dependencies": {
-    "web-tree-sitter": "0.25.10"
+    "web-tree-sitter": "^0.27.3"
   }
 }

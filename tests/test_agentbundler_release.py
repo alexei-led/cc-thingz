@@ -384,7 +384,7 @@ def test_pi_runtime_parser_dependencies_are_rendered() -> None:
         if entry["target"] == "pi"
     )
     expected = {
-        "web-tree-sitter": "0.25.10",
+        "web-tree-sitter": "^0.27.3",
     }
     assert metadata["dependencies"] == expected
     for path in ("package.json", "dist/pi/package.json"):

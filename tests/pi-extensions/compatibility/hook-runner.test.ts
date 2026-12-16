@@ -603,6 +603,14 @@ describe("input → UserPromptExpansion", () => {
 		expect(result).toBeUndefined();
 	});
 
+	it("does not invoke user prompt hooks for a custom-triggered run", async () => {
+		settingsFiles.set(bundledHooksConfigPath, JSON.stringify({ hooks: { UserPromptSubmit: [{ hooks: [{ type: "command", command: "prompt-hook" }] }] } }));
+		const beforeAgentStart = handlers.get("before_agent_start") as EventHandler;
+		const before = capturedCommands.length;
+		await beforeAgentStart({ messageType: "custom", message: { content: "test" } }, makeCtx());
+		expect(capturedCommands.length).toBe(before);
+	});
+
 	it("stores non-JSON stdout as extra context for next turn", async () => {
 		settingsFiles.set(
 			bundledHooksConfigPath,
