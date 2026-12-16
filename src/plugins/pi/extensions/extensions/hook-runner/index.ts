@@ -413,6 +413,9 @@ export default function (pi: ExtensionAPI): void {
 		}
 		lastHookCwd = ctx.cwd;
 
+		// Custom-triggered runs have no submitted user prompt to pass to this hook.
+		if (!("prompt" in event)) return;
+
 		const stdin = JSON.stringify({
 			...baseStdin("UserPromptSubmit", ctx),
 			prompt: event.prompt,
