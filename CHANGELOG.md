@@ -8,6 +8,19 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.7.2] - 2026-12-16
+
+### Fixed
+
+- Git guardrails skip JSON parsing for common non-git commands and bound Git
+  cleanup verification to five seconds. A Git timeout blocks cleanup rather
+  than allowing an unverified deletion. Host cancellation can still bypass the
+  hook under heavy load.
+- Pi hook compatibility handles custom-triggered runs without treating them as
+  user prompts. The Pi package uses a newer compatible tree-sitter runtime.
+
+[Changes since v8.7.1](https://github.com/alexei-led/cc-thingz/compare/v8.7.1...v8.7.2)
+
 ## [8.7.1] - 2026-12-12
 
 ### Fixed
