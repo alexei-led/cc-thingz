@@ -104,9 +104,11 @@ def main():
         if result in {"passed", "failed"}:
             break
         remaining = deadline - time.monotonic()
-        if remaining <= 0:
+        if remaining <= args.interval:
+            if remaining > 0:
+                time.sleep(remaining)
             break
-        time.sleep(min(args.interval, remaining))
+        time.sleep(args.interval)
     print(result)
     return {"passed": 0, "failed": 1, "pending": 2, "no-checks": 3, "api-error": 4}[
         result
