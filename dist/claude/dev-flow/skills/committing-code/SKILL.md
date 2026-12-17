@@ -40,6 +40,8 @@ history-changing action differs from what was requested.
 
 Rules:
 
+- Show changes already staged by others and preserve and exclude them unless the user included them. If intended changes overlap those paths, use an isolated index or stop; path-limited commits alone cannot preserve partial staging.
+
 - Do not stage likely secrets (`.env` files, private keys, certificates,
   credential or token files, or files whose content looks like a secret); flag
   each one to the user. This check does not replace a secret scanner.

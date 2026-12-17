@@ -42,6 +42,7 @@ Read the workflow steps and scripts for the operation that actually creates or u
    ```
 
 4. Audit the artifacts attached to the tagged release separately. An installed-package audit is not evidence that the release assets are correct.
+5. If the user also requested a local install, install the published build after release, verify the installed version, then clean up.
 
 ## Repair notes only
 

@@ -7,6 +7,9 @@
       "path": "skills/configuring-git-hygiene"
     },
     {
+      "path": "skills/shipping-pr"
+    },
+    {
       "path": "skills/using-git-worktrees"
     },
     {

@@ -23,7 +23,7 @@ owns general debugging procedure.
 
 - **Repro**: the fastest reliable failing signal, best a failing test at the behavior seam; otherwise a script, replayed payload, or small harness around the real path.
 - **Root cause**: traced from the failing boundary to the first bad state or contract mismatch, with evidence (`file:line`, symptom, tool).
-- **Regression test** at the seam where the user saw the bug. If only a shallow seam exists, say so rather than adding a fake-confidence helper test.
+- **Regression test** at the seam where the user saw the bug, covering the root cause's class of inputs and states, not only the report. If only a shallow seam exists, say so rather than adding a fake-confidence helper test.
 - Remove temporary probes or promote them to regression tests.
 - Browser-only symptoms go to browser-automation unless a cheaper CLI or unit signal exists.
 
