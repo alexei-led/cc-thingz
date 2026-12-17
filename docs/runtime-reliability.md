@@ -119,8 +119,8 @@ routing prompts are fixtures, not proof of native selection accuracy. See
 The released tooling was checked without modifying tracked files in:
 
 - `ccgram` — Ruff lint and tests passed.
-- `reflex` — Ruff and format checks passed; Pyright still needs the generated
-  local imports and optional dependencies available.
+- A Python project — Ruff and format checks passed; Pyright still needs the
+  generated local imports and optional dependencies available.
 - `pumba` — golangci-lint reported two existing `gci` fixes; Go tests were
   blocked by a Podman temporary-socket path limit.
 - `pi-model-router` — Oxlint completed with warnings.

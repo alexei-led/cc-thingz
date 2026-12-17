@@ -52,7 +52,7 @@ async function setup(
 	return (command: string) => handlers.get("tool_call")!({ toolName: "bash", input: { command } }, ctx);
 }
 
-const ssh = "gcloud compute ssh reflex-kroo-01 --zone us-central1-a --project doit-reflex --quiet --command";
+const ssh = "gcloud compute ssh sample-host --zone zone-a --project sample-project --quiet --command";
 const sshGrant = { match: `Bash(${ssh} *)`, headless: true };
 const localGrant = { match: "Bash(sudo whoami)", headless: true };
 const gitDeny = { match: "Bash(git push)" };
@@ -64,12 +64,12 @@ const policies = [
 ] as const;
 
 const developerCommands = [
-	"sed -n 1,120p tools/core/_finding_spend.py; echo '=====ESTIMATE'; sed -n 1,140p tools/core/_facts_finding_estimate.py",
-	"rg -n 'def compute_estimate|def .*estimate' tools/core/_finding_estimate.py | head -30",
-	"rg -n 'set-finding-estimate|set_finding_estimate|refresh-finding-estimate|finding-estimate' --glob '!node_modules' --glob '!.gitnexus' . | head -40; echo '=== candidate-pricing job'; ls setup/cron/jobs/*/ | head -80",
-	"rg -rn --no-heading 'REFLEX_CANDIDATE_PRICING' setup/layers setup/files/skills setup/files/agent-skills setup/cron tools/core/_lib.py 2>/dev/null | cut -c1-200",
-	"ls ~/Workspace | head -20; echo '=== customers repo'; ls ~/Workspace/reflex-customers 2>/dev/null | head; echo '=== gcloud'; which gcloud; echo '=== instances'; cat setup/fleet.tsv 2>/dev/null | head -20",
-	`${ssh} 'sudo -i -u reflex\nreflex-aws-capability-matrix --help' 2>&1 | tail -35`,
+	"sed -n 1,120p src/usage.py; echo '=====SUMMARY'; sed -n 1,140p src/summary_data.py",
+	"rg -n 'def calculate_total|def .*total' src/totals.py | head -30",
+	"rg -n 'build-summary|build_summary|refresh-summary|summary-builder' --glob '!node_modules' --glob '!.gitnexus' . | head -40; echo '=== scheduled tasks'; ls scripts/tasks/*/ | head -80",
+	"rg -rn --no-heading 'APP_FEATURE_ENABLED' src/config docs scripts 2>/dev/null | cut -c1-200",
+	"ls ~/Workspace | head -20; echo '=== sibling project'; ls ~/Workspace/sample-project 2>/dev/null | head; echo '=== cloud CLI'; which gcloud; echo '=== hosts'; cat config/hosts.tsv 2>/dev/null | head -20",
+	`${ssh} 'sudo -i -u service-user\nsample-tool --help' 2>&1 | tail -35`,
 	`${ssh} 'sudo whoami' | grep -v 'WARNING' | tail -35 | wc -l`,
 	"cd /tmp && uv run --no-project python - <<'PY'\nfrom pathlib import Path\ns = 'sudo rm -rf /example'\nprint(s)\nPY\nmake fmt && make build && bun test",
 	"python -c 'print(\"sudo\")'",
@@ -114,14 +114,13 @@ describe.each(policies)("blacklist defaults: %s", (_name, userConfig, projectCon
 });
 
 describe("real Bash developer-flow smoke", () => {
-	it("runs the five reported read-only flows against isolated fixtures", async () => {
+	it("runs five read-only shell flows against isolated fixtures", async () => {
 		const { createBashToolDefinition } = await import("@earendil-works/pi-coding-agent");
-		for (const dir of ["tools/core", "setup/layers", "setup/files/skills", "setup/files/agent-skills", "setup/cron/jobs/example"])
-			mkdirSync(join(project, dir), { recursive: true });
-		mkdirSync(join(root, "Workspace/reflex-customers"), { recursive: true });
-		for (const file of ["_finding_spend.py", "_facts_finding_estimate.py", "_finding_estimate.py", "_lib.py"])
-			writeFileSync(join(project, "tools/core", file), "def compute_estimate(): pass\n# REFLEX_CANDIDATE_PRICING set-finding-estimate\n");
-		writeFileSync(join(project, "setup/fleet.tsv"), "fixture\tzone\n");
+		for (const dir of ["src/config", "config", "docs", "scripts/tasks/example"]) mkdirSync(join(project, dir), { recursive: true });
+		mkdirSync(join(root, "Workspace/sample-project"), { recursive: true });
+		for (const file of ["usage.py", "summary_data.py", "totals.py", "utilities.py"])
+			writeFileSync(join(project, "src", file), "def calculate_total(): pass\n# APP_FEATURE_ENABLED build-summary\n");
+		writeFileSync(join(project, "config/hosts.tsv"), "sample-host\tzone-a\n");
 		const run = await setup({ permissionGate: { deny: [gitDeny] } }, { permissionGate: { allow: [sshGrant] } });
 		const bash = createBashToolDefinition(project, {
 			exposeSessionEnvironment: false,
