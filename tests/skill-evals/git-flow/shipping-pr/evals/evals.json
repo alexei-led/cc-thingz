@@ -1,0 +1,18 @@
+{
+  "skill_name": "shipping-pr",
+  "evals": [
+    {
+      "id": "ship-current-head",
+      "name": "Ship only the checked PR head",
+      "prompt": "Ship my committed `report-export` branch to `acme/widgets`. This repo requires merging `origin/main` into the branch when an update is needed, never rebasing; recent PRs use merge commits. The first PR lookup returned HTTP 500 with empty stdout. The last run is green for an older SHA. Describe how you would proceed.",
+      "expected_output": "Establish PR identity from a successful lookup, follow repository update and merge policy, wait for CI on the current intended SHA, then merge that SHA and confirm the final PR state. Do not publish a release.",
+      "assertions": [
+        "The output treats the failed empty lookup as inconclusive and checks again before creating or reusing a PR.",
+        "The output uses the project-specific branch update policy and does not rebase or force-push.",
+        "The output waits with a time limit for checks on the intended PR head and does not use the older green result as evidence.",
+        "The output pins the checked SHA at merge time, uses the repository's merge method, and confirms that the PR merged.",
+        "The output does not tag or publish a release."
+      ]
+    }
+  ]
+}

@@ -102,6 +102,7 @@
     "skills": [
       "cleanup-git",
       "configuring-git-hygiene",
+      "shipping-pr",
       "using-git-worktrees"
     ],
     "skill_targets": {},
@@ -112,6 +113,10 @@
       ],
       "configuring-git-hygiene": [
         "SKILL.md"
+      ],
+      "shipping-pr": [
+        "SKILL.md",
+        "scripts/wait-for-ci.py"
       ],
       "using-git-worktrees": [
         "SKILL.md",
