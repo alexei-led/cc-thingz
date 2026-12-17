@@ -40,12 +40,12 @@ make lint || {
 	exit 1
 }
 
-# Runs before the test subset: it rebuilds dist/, and the tests below read
-# dist/ as part of what they check. Running them first would let pytest's own
-# rebuild (tests/conftest.py) silently repair drift in the working tree, and
-# this check would then pass against a dist/ the pushed commit doesn't have.
-make check || {
-	echo "FAIL: make check"
+# Rebuild before checking so a clean checkout gets Agent Bundler's ignored
+# provenance/compatibility state. The target compares regenerated tracked dist/
+# files before running agbun check, so it still catches drift before tests can
+# rebuild dist/ themselves.
+make check-generated || {
+	echo "FAIL: make check-generated"
 	exit 1
 }
 

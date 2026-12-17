@@ -24,11 +24,11 @@ afterEach(() => {
 });
 
 const normal = [
-	"sed -n 1,120p tools/core/_finding_spend.py; echo '=====ESTIMATE'; sed -n 1,140p tools/core/_facts_finding_estimate.py",
-	"rg -n 'def compute_estimate|def .*estimate' tools/core/_finding_estimate.py | head -30",
-	"rg -n 'set-finding-estimate|set_finding_estimate|refresh-finding-estimate|finding-estimate' --glob '!node_modules' --glob '!.gitnexus' . | head -40; echo '=== candidate-pricing job'; ls setup/cron/jobs/*/ | head -80",
-	"rg -rn --no-heading 'REFLEX_CANDIDATE_PRICING' setup/layers setup/files/skills setup/files/agent-skills setup/cron tools/core/_lib.py 2>/dev/null | cut -c1-200",
-	"ls ~/Workspace | head -20; echo '=== customers repo'; ls ~/Workspace/reflex-customers 2>/dev/null | head; echo '=== gcloud'; which gcloud; echo '=== instances'; cat setup/fleet.tsv 2>/dev/null | head -20",
+	"sed -n 1,120p src/usage.py; echo '=====SUMMARY'; sed -n 1,140p src/summary_data.py",
+	"rg -n 'def calculate_total|def .*total' src/totals.py | head -30",
+	"rg -n 'build-summary|build_summary|refresh-summary|summary-builder' --glob '!node_modules' --glob '!.gitnexus' . | head -40; echo '=== scheduled tasks'; ls scripts/tasks/*/ | head -80",
+	"rg -rn --no-heading 'APP_FEATURE_ENABLED' src/config docs scripts 2>/dev/null | cut -c1-200",
+	"ls ~/Workspace | head -20; echo '=== sibling project'; ls ~/Workspace/sample-project 2>/dev/null | head; echo '=== cloud CLI'; which gcloud; echo '=== hosts'; cat config/hosts.tsv 2>/dev/null | head -20",
 	"node - <<'JS'\nconsole.log('sudo rm -rf fixture');\nJS",
 	"node - <<J\"S\"\nconsole.log('sudo');\nJS",
 	'printf "%s" "$(rg -F sudo README.md | head -1)"',
@@ -37,7 +37,7 @@ const normal = [
 	"cat <<END\n'$(printf sudo)'\nEND",
 	"node - <<<'console.log(\"sudo\")'",
 	"printf '%s' 'sudo' | awk '{print $1}' | cut -c1-20",
-	"gcloud compute ssh fixture --zone us-central1-a --project doit-reflex --quiet --command 'sudo whoami' 2>&1 | tail -35",
+	"gcloud compute ssh sample-host --zone zone-a --project sample-project --quiet --command 'sudo whoami' 2>&1 | tail -35",
 ];
 const dangerous = [
 	"sudo forbidden",
@@ -70,18 +70,10 @@ describe.each([false, true])("real Pi assistant pipeline, UI=%s", (hasUI) => {
 			mkdirSync(agentDir);
 			mkdirSync(join(root, "bin"));
 			writeFileSync(marker, "");
-			for (const dir of [
-				"tools/core",
-				"setup/layers",
-				"setup/files/skills",
-				"setup/files/agent-skills",
-				"setup/cron/jobs/example",
-				"Workspace/reflex-customers",
-			])
-				mkdirSync(join(root, dir), { recursive: true });
-			for (const file of ["_finding_spend.py", "_facts_finding_estimate.py", "_finding_estimate.py", "_lib.py"])
-				writeFileSync(join(root, "tools/core", file), "def compute_estimate(): pass\n# REFLEX_CANDIDATE_PRICING set-finding-estimate\n");
-			writeFileSync(join(root, "setup/fleet.tsv"), "fixture\tzone\n");
+			for (const dir of ["src/config", "config", "docs", "scripts/tasks/example", "Workspace/sample-project"]) mkdirSync(join(root, dir), { recursive: true });
+			for (const file of ["usage.py", "summary_data.py", "totals.py", "utilities.py"])
+				writeFileSync(join(root, "src", file), "def calculate_total(): pass\n# APP_FEATURE_ENABLED build-summary\n");
+			writeFileSync(join(root, "config/hosts.tsv"), "sample-host\tzone-a\n");
 			writeFileSync(join(root, "README.md"), "sudo is fixture data\n");
 			writeFileSync(join(root, "fixture-list"), "fixture\n");
 			for (const name of ["sudo", "rm", "chmod", "git", "fixture-read"]) {
@@ -125,7 +117,7 @@ hookSpecificOutput:{hookEventName:"PermissionRequest",decision:{behavior:"deny",
 				join(root, ".pi/settings.json"),
 				JSON.stringify({
 					permissionGate: {
-						allow: [{ match: "Bash(gcloud compute ssh * --zone us-central1-a --project doit-reflex --quiet --command *)", headless: true }],
+						allow: [{ match: "Bash(gcloud compute ssh * --zone zone-a --project sample-project --quiet --command *)", headless: true }],
 					},
 				}),
 			);

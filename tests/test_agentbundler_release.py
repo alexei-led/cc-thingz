@@ -631,6 +631,15 @@ def test_make_check_is_non_mutating_and_release_packages_artifacts() -> None:
     assert "agbun build --root ." in generated_dry_run
     assert "git diff --exit-code -- dist" in generated_dry_run
     assert "agbun check --root ." in generated_dry_run
+    assert (
+        generated_dry_run.index("agbun build --root .")
+        < generated_dry_run.index("git diff --exit-code -- dist")
+        < generated_dry_run.index("agbun check --root .")
+    )
+    pre_push = (REPO_ROOT / "scripts/git-hooks/pre-push").read_text()
+    assert "make check-generated || {" in pre_push
+    assert "make check || {" not in pre_push
+    assert pre_push.index("make check-generated") < pre_push.index("make test-fast")
     test_job = ci_workflow[
         ci_workflow.index("  test:") : ci_workflow.index("  test-typescript:")
     ]

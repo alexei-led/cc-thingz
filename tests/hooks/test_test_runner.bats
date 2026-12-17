@@ -1176,8 +1176,8 @@ setup_python_monorepo() {
 	printf '[project]\nname = "root"\nversion = "0.0.0"\n' >pyproject.toml
 	printf '[project]\nname = "api"\nversion = "0.0.0"\n' >api/pyproject.toml
 	touch tests/test_widget.py api/tests/test_widget.py api/src/widget.py
-	printf 'import reflex_api\n' >api/tests/conftest.py
-	touch api/.venv/lib/reflex_api.py
+	printf 'import example_api\n' >api/tests/conftest.py
+	touch api/.venv/lib/example_api.py
 	cat >.venv/bin/pytest <<'SH'
 #!/usr/bin/env bash
 printf '%s\n' "$PWD|$*" >>"$PWD/pytest.calls"
@@ -1499,8 +1499,8 @@ export PYTHONPATH="$PWD/.venv/lib"
 exec "$INTEGRATION_PYTHON" -m pytest "$@"
 SH
 	printf 'def test_root():\n    assert True\n' >tests/test_widget.py
-	printf 'import reflex_api\ndef test_nested():\n    assert reflex_api.VALUE == 42\n' >api/tests/test_widget.py
-	printf 'VALUE = 42\n' >api/.venv/lib/reflex_api.py
+	printf 'import example_api\ndef test_nested():\n    assert example_api.VALUE == 42\n' >api/tests/test_widget.py
+	printf 'VALUE = 42\n' >api/.venv/lib/example_api.py
 	input="{\"session_id\":\"s_real_pytest\",\"cwd\":\"$WORK_DIR\"}"
 	write_state s_real_pytest tests/test_widget.py api/tests/test_widget.py
 	run env INTEGRATION_PYTHON="$integration_python" HOOK_INPUT_JSON="$input" python3 "$HOOK"
