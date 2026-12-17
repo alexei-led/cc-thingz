@@ -8,6 +8,17 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.8.1] - 2026-12-17
+
+### Fixed
+
+- `shipping-pr` no longer reports success on the first green CI snapshot.
+  The watcher requires the same checks to be green in two consecutive polls
+  and can require named checks to appear. It retries transient GitHub errors
+  within the time limit without counting them toward a pass.
+
+[Changes since v8.8.0](https://github.com/alexei-led/cc-thingz/compare/v8.8.0...v8.8.1)
+
 ## [8.8.0] - 2026-12-17
 
 ### Added
