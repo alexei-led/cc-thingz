@@ -8,6 +8,26 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.8.0] - 2026-12-17
+
+### Added
+
+- `shipping-pr` takes committed work through PR creation or reuse, CI, and
+  merge. Its bounded watcher checks the intended PR head and distinguishes
+  passing, failing, pending, missing, and unreadable checks. Merge uses the
+  repository's policy and the checked commit SHA.
+
+### Changed
+
+- `fixing-code` asks for regression coverage of the inputs and states that
+  share the root cause, not just the reported case.
+- `committing-code` shows and preserves pre-staged changes unless the user
+  included them in the commit.
+- `releasing-code` installs the published build and verifies its version when
+  the user also requested a local install.
+
+[Changes since v8.7.2](https://github.com/alexei-led/cc-thingz/compare/v8.7.2...v8.8.0)
+
 ## [8.7.2] - 2026-12-16
 
 ### Fixed
