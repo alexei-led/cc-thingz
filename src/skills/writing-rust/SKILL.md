@@ -1,8 +1,6 @@
 ---
-description: Idiomatic Rust development. Use when writing Rust code, Cargo crates/workspaces,
-  Rust tests, or rustfmt/clippy/cargo workflows. Emphasizes ownership, Result errors,
-  small APIs, stdlib-first dependencies, fast cargo feedback, and behavior tests.
-  NOT for Go, Python, TypeScript, shell scripts, or infra-only work.
+description: Write Rust code and tests, or configure Cargo, rustfmt, and Clippy.
+  For test-suite cleanup use improving-tests.
 name: writing-rust
 ---
 
@@ -28,20 +26,14 @@ Covers crates, workspaces, and Rust CLIs. Check `Cargo.toml`, `rust-toolchain.to
 
 ## Checks
 
-Use the project's configured Cargo commands first. While editing, run focused checks (`cargo check -p <crate>`, `cargo test -p <crate> <name>`); the full gates are:
-
-```bash
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test --all-targets   # or cargo nextest run, when the project uses nextest
-cargo test --doc           # --all-targets and nextest both skip doctests
-```
-
-Test behavior through the public API, not private helpers. Do not run `cargo clean` as a routine fix; it throws away the incremental cache.
+Prefer the project's Cargo commands scoped to the affected crate, e.g.
+`cargo test -p <crate> <name>`. Run `cargo test --doc` for changed examples;
+`--all-targets` and nextest skip doctests. Avoid routine `cargo clean`:
+it discards the incremental cache.
 
 ## References
 
 - [testing.md](references/testing.md): read when adding or reshaping tests, or when the test loop is slow.
 - [linting.md](references/linting.md): read when changing rustfmt, Clippy, or workspace/feature check flags.
 
-Done when the full gates above pass for the changed crate, or you name each check that did not run and why.
+Verify the affected crate and feature set. Report gaps.

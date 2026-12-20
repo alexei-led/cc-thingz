@@ -1,9 +1,6 @@
 ---
-{"description":"Simple web development with HTML, CSS, JS, and HTMX. Use when working with .html, .css, or .htmx files, web templates, stylesheets, or vanilla JS scripts. NOT for React/Vue/Angular (use writing-typescript) or Node.js backends.","name":"writing-web"}
+{"description":"Write HTML, CSS, vanilla JS, HTMX, and server-rendered templates. For React or framework-based apps use writing-typescript.","name":"writing-web"}
 ---
-<!-- Codex platform guidance -->
-<!-- Use this platform's installed tool names exactly for shell, file reads, and search. If a referenced helper or optional tool is unavailable, say so and continue with built-in tools. -->
-
 
 # Web Development
 
@@ -31,6 +28,6 @@ Add a dependency, build step, or framework only when the project already uses it
 
 ## Checks
 
-Use browser-automation for rendered checks, screenshots, and interaction tests.
+Use browser-automation when verification needs a rendered page.
 
-Done when the project's build and tests pass and UI changes were checked at mobile and desktop widths and with keyboard navigation, or you name each check that did not run and why.
+Check the changed interaction, including responsive layout or keyboard access when affected. Report gaps.

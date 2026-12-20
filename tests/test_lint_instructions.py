@@ -97,8 +97,8 @@ def test_body_rules(lint: ModuleType, case: str, body: str, expected: set[str]) 
 @pytest.mark.parametrize(
     ("kind", "description", "name", "expected"),
     [
-        ("skill", GOOD_DESCRIPTION, "writing-things", set()),
-        ("skill", "Helps with things.", "writing-things", {"K-DESC"}),
+        ("skill", "Review Go APIs.", "writing-things", set()),
+        ("skill", "  ", "writing-things", {"K-DESC"}),
         ("skill", GOOD_DESCRIPTION, "Writing_Things", {"K-NAME"}),
         ("skill", GOOD_DESCRIPTION, "a-b", {"K-NAME"}),
         ("skill", GOOD_DESCRIPTION, "a" * 64, set()),

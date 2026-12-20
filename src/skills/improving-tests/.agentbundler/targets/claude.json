@@ -7,7 +7,7 @@
           "Test Improvement",
           "Platform additions"
         ],
-        "body": "\n### Arguments\n\n`$ARGUMENTS` may name the mode: `review`, `refactor`, `coverage`, `tdd`, `performance`, or `full`.\n\n### Claude tools\n\n- Missing mode, or approval to add a framework or tool: ask with `AskUserQuestion`.\n- Track sessions longer than two steps with `TaskCreate` and `TaskUpdate`.\n"
+        "body": "\n`$ARGUMENTS` can specify `review`, `refactor`, `coverage`, `performance`,\n`full`, or explicit `tdd`. `full` covers suite quality and speed, not TDD.\n"
       }
     ]
   },
@@ -15,9 +15,6 @@
     "allowed-tools": [
       "Task",
       "TaskOutput",
-      "TaskCreate",
-      "TaskUpdate",
-      "TaskList",
       "Read",
       "Grep",
       "Glob",

@@ -13,7 +13,7 @@ synthetic `ExitPlanMode` event. No personal review integration is bundled.
 `file-protector` and `git-guardrails` are portable where an adapter can preserve
 the matcher and deny decision:
 
-- Claude, Codex, Copilot, Grok, and Pi receive both guards.
+- Claude, Codex, Grok, and Pi receive both guards.
 - Cursor receives command-only `git-guardrails`.
 
 Some non-Pi target adapters treat crash or timeout behavior as advisory even

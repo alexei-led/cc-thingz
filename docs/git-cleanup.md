@@ -99,5 +99,5 @@ discarded without a prompt in this mode.
   `tests/hooks/test_git_cleanup_policy.py` and
   `tests/test_cleanup_git_policy.py`.
 
-Generated adapters ship from these sources to all six targets. Run
+Generated adapters ship from these sources to all enabled targets. Run
 `make build`, `make fmt`, and `make ci` before release.

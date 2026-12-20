@@ -12,7 +12,6 @@
       "Bash(git log *)",
       "Bash(python3 *check-links.py *)",
       "Bash(bash *render-mermaid.sh *)",
-      "Bash(python3 *prose-lint.py *)",
       "Bash(mmdc *)",
       "Bash(rsvg-convert *)",
       "Bash(markdownlint-cli2 *)",

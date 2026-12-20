@@ -15,18 +15,6 @@ PI_PORTABLE_HOOKS = {
     "hook/smart-lint",
     "hook/test-runner",
 }
-GUARD_TARGETS = {
-    "claude": {"file-protector", "git-guardrails"},
-    "codex": {"file-protector", "git-guardrails"},
-    "copilot": {"file-protector", "git-guardrails"},
-    "cursor": {"git-guardrails"},
-    "grok": {"file-protector", "git-guardrails"},
-    "pi": {"file-protector", "git-guardrails"},
-}
-
-
-def _generated_hook_paths(target: str, hook_name: str) -> list[Path]:
-    return list((REPO_ROOT / "dist" / target).rglob(hook_name))
 
 
 def test_agentbundler_renders_pi_portable_and_compatibility_hook_contracts() -> None:
@@ -47,11 +35,10 @@ def test_agentbundler_renders_pi_portable_and_compatibility_hook_contracts() -> 
 
 def test_agentbundler_renders_target_hook_matrix() -> None:
 
-    for target, expected in GUARD_TARGETS.items():
-        for hook_name in ("file-protector", "git-guardrails"):
-            assert bool(_generated_hook_paths(target, hook_name)) is (
-                hook_name in expected
-            )
+    for target in ("claude", "codex", "cursor", "grok", "pi"):
+        root = REPO_ROOT / "dist" / target
+        assert any(root.rglob("git-guardrails")), target
+        assert any(root.rglob("file-protector")) == (target != "cursor"), target
 
     codex_hooks = json.loads(
         (REPO_ROOT / "dist/codex/dev-flow/hooks/hooks.json").read_text()

@@ -1,10 +1,6 @@
 ---
 {"description":"Find exact, version-correct library/API/framework docs through one lookup workflow. Use when the user says \"look up docs\", \"how to use\", \"API for\", \"syntax for\", \"examples of\", \"show me the docs\", mentions \"ctx7\"/\"Context7\", passes a `/org/project` library ID, or needs API signatures, config keys, syntax, examples, or versioned docs. NOT for comparisons, current-state or release-behavior questions, best-practice surveys, or recent ecosystem news — use researching-web.","name":"looking-up-docs"}
 ---
-<!-- Pi platform guidance -->
-<!-- Use installed tool names. Discover callable tools before batching independent calls in codemode; model-only UI/orchestration tools must be called directly. -->
-<!-- Read required skill/instruction files through direct read when exposed or through Code Mode. If an optional pruning extension is installed, verify its output protection semantics; do not assume nested-path protection. Code Mode composes calls; subagents or controllers own durable workflows. Async subagents notify natively: yield rather than poll. -->
-
 
 # Documentation Lookup
 

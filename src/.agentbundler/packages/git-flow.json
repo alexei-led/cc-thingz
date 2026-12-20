@@ -13,15 +13,7 @@
       "path": "skills/using-git-worktrees"
     },
     {
-      "path": "hooks/git-guardrails",
-      "targets": [
-        "claude",
-        "codex",
-        "copilot",
-        "cursor",
-        "grok",
-        "pi"
-      ]
+      "path": "hooks/git-guardrails"
     }
   ],
   "id": "git-flow",
@@ -38,6 +30,6 @@
     ],
     "license": "MIT",
     "repository": "https://github.com/alexei-led/cc-thingz",
-    "version": "8.8.1"
+    "version": "8.9.0"
   }
 }

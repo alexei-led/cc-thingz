@@ -13,7 +13,7 @@ it fails), and the smallest concrete fix.
 
 - **Security**: auth, authorization, injection, unsafe deserialization, secrets, crypto, SSRF, XSS, CSRF, path traversal, data exposure.
 - **Correctness**: logic errors, edge cases, null or empty handling, contract mismatches, broken callers, unchecked errors, migrations, API compatibility.
-- **Tests**: missing regression tests, uncovered changed behavior, weak assertions, over-mocking, missing error or boundary cases.
+- **Tests**: plausible failures existing checks miss, brittle assertions, redundant cases, over-mocking.
 - **Reliability**: resource leaks, retries, timeouts, cancellation, races, idempotency, cleanup, failure observability.
 - **Performance**: realistic hot paths, unbounded work, N+1 queries, blocking I/O, memory growth, avoidable cost.
 - **Maintainability**: dead code, confusing indirection, shallow wrappers, mixed responsibilities, brittle coupling, unclear invariants.
@@ -33,7 +33,7 @@ Warning:
 
 - Likely correctness bug in an edge or realistic path.
 - Missing validation, authorization, timeout, error handling, or cleanup at a concrete boundary.
-- Meaningful test gap for changed business behavior, a bug fix, or a risky branch.
+- A costly, plausible regression that existing checks would miss.
 - Performance problem at realistic input size, hot path, or cost.
 - Maintainability issue likely to cause defects, not just preference.
 
@@ -58,7 +58,7 @@ Needs review:
 - Style, naming, or formatting is a finding only when it materially harms correctness, maintainability, docs, or tests.
 - Map tool warnings by impact.
 - Security findings need an attack path or sensitive asset.
-- Test findings name the missing behavior or branch, not "coverage is low".
+- Neither low coverage nor the absence of a new test is a finding by itself.
 
 ## Score
 
@@ -71,18 +71,9 @@ Caps:
 - Any confirmed Critical: max 5. Two or more: max 4.
 - Exploitable security, data loss, corruption, or privacy leak: max 3.
 - Build, typecheck, lint, or test failure in scope: max 6.
-- Missing tests for risky changed behavior: max 7.
 - Mostly low-confidence findings: max 7.
 - Partial review (scope, diff, tools, or context missing): max 8.
 
 Deductions: Warning −1 (max −3); Suggestion −0.25 (max −1); Needs review 0
 unless it blocks completeness, then use the partial-review cap.
-
-Anchors:
-
-- 10: complete review, no confirmed findings, relevant tests present.
-- 8: only minor maintainability, docs, or test-clarity suggestions.
-- 6: one real Warning, or missing tests for meaningful changed logic.
-- 4: one Critical in correctness, security, reliability, or build/test health.
-- 2: high-confidence exploitable security issue, data loss, or broken core path.
 

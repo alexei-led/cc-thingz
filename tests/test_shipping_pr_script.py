@@ -22,6 +22,8 @@ def snapshot(*checks, sha=SHA):
 
 
 def run_fake(tmp_path, *polls, interval="0.2", options=(), hang=False):
+    # With a two-second deadline, a one-second interval leaves room for two
+    # polls without racing a final subprocess against the deadline.
     gh = tmp_path / "gh"
     counter = tmp_path / "poll-count"
     cases = []
@@ -111,7 +113,9 @@ def test_hung_gh_cannot_extend_deadline(tmp_path):
 
 
 def test_new_pending_check_prevents_early_success(tmp_path):
-    status, code, polls = run_fake(tmp_path, snapshot(QUICK), snapshot(QUICK, PENDING))
+    status, code, polls = run_fake(
+        tmp_path, snapshot(QUICK), snapshot(QUICK, PENDING), interval="1"
+    )
     assert (status, code) == ("pending", 2)
     assert polls >= 2
 
@@ -126,6 +130,7 @@ def test_named_checks_must_appear(tmp_path):
     status, code, polls = run_fake(
         tmp_path,
         snapshot(QUICK),
+        interval="1",
         options=("--require-check", "quick", "--require-check", "slow"),
     )
     assert (status, code) == ("pending", 2)
@@ -150,7 +155,7 @@ def test_transient_api_error_resets_green_streak(tmp_path):
 
 
 def test_last_poll_decides_api_error(tmp_path):
-    status, code, polls = run_fake(tmp_path, snapshot(QUICK), None)
+    status, code, polls = run_fake(tmp_path, snapshot(QUICK), None, interval="1")
     assert (status, code) == ("api-error", 4)
     assert polls >= 2
 

@@ -34,12 +34,9 @@ RELATIVE_REFERENCE = re.compile(r"(?<![\w./])\./(?P<path>[\w./-]+)")
 
 @dataclass(frozen=True)
 class TargetSpec:
-    config_glob: str
     events: frozenset[str]
     root_variable: str | None
     grouped: bool
-    command_key: str
-    timeout_key: str
 
 
 CLAUDE_EVENTS = frozenset(
@@ -61,15 +58,11 @@ CLAUDE_EVENTS = frozenset(
 
 TARGETS: dict[str, TargetSpec] = {
     "claude": TargetSpec(
-        "*/hooks/hooks.json",
         CLAUDE_EVENTS,
         "CLAUDE_PLUGIN_ROOT",
         True,
-        "command",
-        "timeout",
     ),
     "codex": TargetSpec(
-        "*/hooks/hooks.json",
         frozenset(
             {
                 "PreToolUse",
@@ -87,31 +80,8 @@ TARGETS: dict[str, TargetSpec] = {
         ),
         "PLUGIN_ROOT",
         True,
-        "command",
-        "timeout",
-    ),
-    "copilot": TargetSpec(
-        "*/hooks.json",
-        frozenset(
-            {
-                "SessionStart",
-                "SessionEnd",
-                "UserPromptSubmit",
-                "PreToolUse",
-                "PostToolUse",
-                "Stop",
-                "SubagentStop",
-                "Notification",
-                "PreCompact",
-            }
-        ),
-        "PLUGIN_ROOT",
-        False,
-        "bash",
-        "timeoutSec",
     ),
     "cursor": TargetSpec(
-        "*/hooks/hooks.json",
         frozenset(
             {
                 "sessionStart",
@@ -136,16 +106,11 @@ TARGETS: dict[str, TargetSpec] = {
         ),
         None,
         False,
-        "command",
-        "timeout",
     ),
     "grok": TargetSpec(
-        "*/hooks/hooks.json",
         CLAUDE_EVENTS,
         "GROK_PLUGIN_ROOT",
         True,
-        "command",
-        "timeout",
     ),
 }
 
@@ -158,12 +123,9 @@ PI_PROGRAMS = frozenset({"bash", "python3", "node", "sh"})
 
 def iter_hook_configs(dist: Path) -> Iterator[tuple[str, Path, Path]]:
     """Yield (target, plugin root, config path) for every rendered vendor config."""
-    for target, spec in TARGETS.items():
-        for config in sorted((dist / target).glob(spec.config_glob)):
-            plugin_root = (
-                config.parent.parent if config.parent.name == "hooks" else config.parent
-            )
-            yield target, plugin_root, config
+    for target in TARGETS:
+        for config in sorted((dist / target).glob("*/hooks/hooks.json")):
+            yield target, config.parent.parent, config
 
 
 def _load(path: Path, errors: list[str]) -> dict | None:
@@ -262,17 +224,17 @@ def validate_config(target: str, plugin_root: Path, config: Path) -> list[str]:
                     errors.append(f"{where}: invalid matcher {matcher!r}")
             if handler.get("type", "command") != "command":
                 errors.append(f"{where}: unsupported handler type {handler['type']!r}")
-            command = handler.get(spec.command_key)
+            command = handler.get("command")
             if not isinstance(command, str) or not command.strip():
-                errors.append(f"{where}: missing '{spec.command_key}' string")
+                errors.append(f"{where}: missing 'command' string")
                 continue
-            timeout = handler.get(spec.timeout_key)
+            timeout = handler.get("timeout")
             if timeout is not None and (
                 isinstance(timeout, bool)
                 or not isinstance(timeout, int | float)
                 or timeout <= 0
             ):
-                errors.append(f"{where}: {spec.timeout_key} must be a positive number")
+                errors.append(f"{where}: timeout must be a positive number")
             args = handler.get("args", [])
             if not isinstance(args, list) or not all(
                 isinstance(arg, str) for arg in args
@@ -338,9 +300,7 @@ def validate_pi(pi_root: Path) -> list[str]:
     compatibility = pi_root / "extensions/hooks.json"
     data = _load(compatibility, errors)
     if data is not None:
-        spec = TargetSpec(
-            "", PI_COMPATIBILITY_EVENTS, "PI_HOOKS_DIR", True, "command", "timeout"
-        )
+        spec = TargetSpec(PI_COMPATIBILITY_EVENTS, "PI_HOOKS_DIR", True)
         for event, groups in data["hooks"].items():
             where = f"{compatibility}: {event}"
             if event not in spec.events:

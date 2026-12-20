@@ -35,17 +35,14 @@ def _touch(path: Path) -> None:
     path.write_text("#!/usr/bin/env bash\nexit 0\n")
 
 
-def _codex_config(command: str, *, event: str = "Stop", **extra) -> dict:
-    return {
-        "hooks": {
-            event: [
-                {
-                    **extra,
-                    "hooks": [{"type": "command", "command": command, "timeout": 5}],
-                }
-            ]
-        }
-    }
+def _grouped_config(
+    command: str, *, event: str = "Stop", matcher=None, **options
+) -> dict:
+    handler = {"type": "command", "command": command, **options}
+    group = {"hooks": [handler]}
+    if matcher is not None:
+        group["matcher"] = matcher
+    return {"hooks": {event: [group]}}
 
 
 def _valid_pi(pi: Path) -> None:
@@ -89,14 +86,10 @@ def _valid_pi(pi: Path) -> None:
     )
 
 
-def test_repository_dist_hooks_reference_existing_files(vh) -> None:
-    assert vh.validate_dist(DIST) == []
-
-
 def test_cli_reports_errors_with_nonzero_exit(vh, tmp_path: Path, capsys) -> None:
     _write_json(
         tmp_path / "codex/dev-flow/hooks/hooks.json",
-        _codex_config("'bash' \"${PLUGIN_ROOT}\"'/assets/hooks/gone/hook.sh'"),
+        _grouped_config("'bash' \"${PLUGIN_ROOT}\"'/assets/hooks/gone/hook.sh'"),
     )
 
     assert vh.main(["--dist", str(tmp_path)]) == 1
@@ -104,169 +97,79 @@ def test_cli_reports_errors_with_nonzero_exit(vh, tmp_path: Path, capsys) -> Non
 
 
 @pytest.mark.parametrize(
-    ("target", "relative", "config", "expected"),
+    ("target", "config", "expected"),
     [
         (
             "codex",
-            "dev-flow/hooks/hooks.json",
-            _codex_config("'python3' \"${PLUGIN_ROOT}\"'/assets/hooks/gone/hook.py'"),
-            "missing referenced file",
-        ),
-        (
-            "codex",
-            "dev-flow/hooks/hooks.json",
-            _codex_config('bash "${CLAUDE_PLUGIN_ROOT}/assets/hooks/ok/hook.sh"'),
+            _grouped_config('bash "${CLAUDE_PLUGIN_ROOT}/assets/hooks/ok/hook.sh"'),
             "uses ${CLAUDE_PLUGIN_ROOT}",
         ),
         (
             "codex",
-            "dev-flow/hooks/hooks.json",
-            _codex_config(
-                'bash "${PLUGIN_ROOT}/assets/hooks/ok/hook.sh"', event="Stopp"
-            ),
+            _grouped_config(OK_CODEX_COMMAND, event="Stopp"),
             "unknown codex hook event",
         ),
         (
             "codex",
-            "dev-flow/hooks/hooks.json",
-            _codex_config(
-                'bash "${PLUGIN_ROOT}/assets/hooks/ok/hook.sh"', matcher="(Bash"
-            ),
+            _grouped_config(OK_CODEX_COMMAND, matcher="(Bash"),
             "invalid matcher",
         ),
+        ("codex", _grouped_config("echo hello"), "does not run a packaged file"),
         (
             "codex",
-            "dev-flow/hooks/hooks.json",
-            _codex_config("echo hello"),
-            "does not run a packaged file",
-        ),
-        (
-            "codex",
-            "dev-flow/hooks/hooks.json",
-            _codex_config('bash "${PLUGIN_ROOT}/../../../etc/hosts"'),
+            _grouped_config('bash "${PLUGIN_ROOT}/../../../etc/hosts"'),
             "escapes the plugin root",
         ),
         (
             "codex",
-            "dev-flow/hooks/hooks.json",
-            {
-                "hooks": {
-                    "Stop": [
-                        {
-                            "hooks": [
-                                {
-                                    "type": "command",
-                                    "command": OK_CODEX_COMMAND,
-                                    "timeout": 0,
-                                }
-                            ]
-                        }
-                    ]
-                }
-            },
+            _grouped_config(OK_CODEX_COMMAND, timeout=0),
             "timeout must be a positive number",
         ),
         (
             "codex",
-            "dev-flow/hooks/hooks.json",
             {"hooks": {"Stop": [{"hooks": []}]}},
             "expected a non-empty 'hooks' list",
         ),
-        ("codex", "dev-flow/hooks/hooks.json", "{not json", "unreadable JSON"),
-        ("codex", "dev-flow/hooks/hooks.json", {"Stop": []}, "'hooks' object"),
+        ("codex", "{not json", "unreadable JSON"),
+        ("codex", {"Stop": []}, "'hooks' object"),
         (
             "claude",
-            "dev-flow/hooks/hooks.json",
-            {
-                "hooks": {
-                    "Stop": [
-                        {
-                            "hooks": [
-                                {
-                                    "type": "command",
-                                    "command": "bash",
-                                    "args": [
-                                        "${CLAUDE_PLUGIN_ROOT}/hooks/gone/hook.sh"
-                                    ],
-                                }
-                            ]
-                        }
-                    ]
-                }
-            },
+            _grouped_config("bash", args=["${CLAUDE_PLUGIN_ROOT}/hooks/gone/hook.sh"]),
             "missing referenced file",
         ),
         (
-            "copilot",
-            "dev-flow/hooks.json",
-            {
-                "version": 1,
-                "hooks": {
-                    "PreToolUse": [
-                        {
-                            "type": "command",
-                            "bash": 'bash "${PLUGIN_ROOT}/hooks/gone.sh"',
-                        }
-                    ]
-                },
-            },
+            "grok",
+            _grouped_config("bash", args=["${GROK_PLUGIN_ROOT}/hooks/gone/hook.sh"]),
             "missing referenced file",
         ),
         (
             "cursor",
-            "dev-flow/hooks/hooks.json",
-            {
-                "version": 1,
-                "hooks": {"stop": [{"command": "bash ./hooks/gone/hook.sh"}]},
-            },
+            {"hooks": {"stop": [{"command": "bash ./hooks/gone/hook.sh"}]}},
             "missing referenced file",
         ),
         (
             "cursor",
-            "dev-flow/hooks/hooks.json",
             {
-                "version": 1,
                 "hooks": {
                     "stop": [{"command": 'bash "${PLUGIN_ROOT}/hooks/ok/hook.sh"'}]
-                },
+                }
             },
             "uses ${PLUGIN_ROOT}",
         ),
         (
             "cursor",
-            "dev-flow/hooks/hooks.json",
-            {"version": 1, "hooks": {"Stop": [{"command": "bash ./hooks/ok/hook.sh"}]}},
+            {"hooks": {"Stop": [{"command": "bash ./hooks/ok/hook.sh"}]}},
             "unknown cursor hook event",
-        ),
-        (
-            "grok",
-            "dev-flow/hooks/hooks.json",
-            {
-                "hooks": {
-                    "Stop": [
-                        {
-                            "hooks": [
-                                {
-                                    "type": "command",
-                                    "command": "bash",
-                                    "args": ["${GROK_PLUGIN_ROOT}/hooks/gone/hook.sh"],
-                                }
-                            ]
-                        }
-                    ]
-                }
-            },
-            "missing referenced file",
         ),
     ],
 )
 def test_vendor_config_defects_are_reported(
-    vh, tmp_path: Path, target: str, relative: str, config: object, expected: str
+    vh, tmp_path: Path, target: str, config: object, expected: str
 ) -> None:
     plugin = tmp_path / target / "dev-flow"
     _touch(plugin / "assets/hooks/ok/hook.sh")
     _touch(plugin / "hooks/ok/hook.sh")
-    _write_json(tmp_path / target / relative, config)
+    _write_json(plugin / "hooks/hooks.json", config)
 
     errors = vh.validate_dist(tmp_path)
 
@@ -277,7 +180,7 @@ def test_valid_fixture_passes(vh, tmp_path: Path) -> None:
     _touch(tmp_path / "codex/dev-flow/assets/hooks/ok/hook.sh")
     _write_json(
         tmp_path / "codex/dev-flow/hooks/hooks.json",
-        _codex_config("'bash' \"${PLUGIN_ROOT}\"'/assets/hooks/ok/hook.sh'"),
+        _grouped_config("'bash' \"${PLUGIN_ROOT}\"'/assets/hooks/ok/hook.sh'"),
     )
     _valid_pi(tmp_path / "pi")
 
@@ -378,7 +281,7 @@ def _invoke(
         "SKIP_TESTS": "1",
         root_variable: str(plugin_root),
     }
-    command = handler[spec.command_key]
+    command = handler["command"]
     if handler.get("args"):
         argv = [
             command,

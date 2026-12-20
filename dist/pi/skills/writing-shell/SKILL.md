@@ -1,10 +1,6 @@
 ---
-{"description":"Idiomatic shell development for POSIX sh, Bash, Zsh, Fish, hooks, CI shell steps, and scriptable CLI glue. Use when writing or changing `.sh`, `.bash`, `.zsh`, `.fish`, `.bats`, shell functions, shell pipelines, CI `run:` shell bodies, or command-runner recipes. Emphasizes portability, quoting, safe filesystem/process handling, non-TUI CLI tools, ShellCheck, shfmt, Bats, and ShellSpec. NOT for Python, Rust, TypeScript, Go, web code, or GitHub Actions workflow/job/permissions semantics; use operating-infra.","name":"writing-shell"}
+{"description":"Write POSIX sh, Bash, Zsh, Fish, hooks, pipelines, Bats tests, and CI shell steps. For GitHub Actions workflow semantics use operating-infra.","name":"writing-shell"}
 ---
-<!-- Pi platform guidance -->
-<!-- Use installed tool names. Discover callable tools before batching independent calls in codemode; model-only UI/orchestration tools must be called directly. -->
-<!-- Read required skill/instruction files through direct read when exposed or through Code Mode. If an optional pruning extension is installed, verify its output protection semantics; do not assume nested-path protection. Code Mode composes calls; subagents or controllers own durable workflows. Async subagents notify natively: yield rather than poll. -->
-
 
 # Shell Development
 
@@ -39,4 +35,4 @@ In GitHub Actions, this skill owns the shell inside `run:` blocks; operating-inf
 
 - [testing.md](references/testing.md): gate commands (shfmt, ShellCheck, checkbashisms, Bats, ShellSpec) and test design; read when adding tests or choosing checks.
 
-Done when shfmt, ShellCheck, and the Bats/ShellSpec tests that cover the changed scripts pass, or you name each check that did not run and why.
+Use relevant shell checks and exercise the changed behavior. Report gaps.

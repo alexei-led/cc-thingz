@@ -1,6 +1,6 @@
 # cc-thingz — Coding Companion
 
-Portable skills, agents, and typed hooks for Pi, Claude Code, Codex CLI, Copilot, Cursor, and Grok. Agent Bundler (`agbun`) renders them from `src/` into per-target packages under `dist/`.
+Portable skills, agents, and typed hooks for Pi, Claude Code, Codex CLI, Cursor, and Grok. Agent Bundler (`agbun`) renders them from `src/` into per-target packages under `dist/`.
 
 Follow `writing-style` for generated text, `documenting-code` for docs, and `writing-skills` for instruction files; `make lint-instructions` is an advisory check for the last.
 
@@ -25,19 +25,19 @@ make ci       # lint + validate + check + test + test-ts
 - `src/hooks/<name>/` — typed hook assets; `src/hooks/UNSUPPORTED.md` records per-target boundaries.
 - `src/plugins/pi/` — Pi-native extension trees and the Pi compatibility runner.
 - `src/.agentbundler/packages/*.json` — package membership and metadata.
-- `agentbundle.json` — targets, composition, and per-target `skillPreamble`.
+- `agentbundle.json` — targets and package composition.
 - `dist/` — generated output; never edit it by hand.
 - `docs/` — contributor docs: [Agent Bundler gaps](docs/agentbundler-gaps.md), [Pi package](docs/pi-extensions.md), [skill evals](docs/skill-evals.md).
 - `tests/` — pytest, Bats, Pi extension tests, and `tests/skill-evals/` eval suites.
 
 ## Targets and overlays
 
-Skills and hooks render to all six targets unless restricted; target differences live in JSON sidecars beside the asset. Base `SKILL.md` and `src/agents/*.md` stay vendor-neutral: `make validate` rejects Claude-only tokens there. Sidecar fields, `bodyPatch` modes, compiled output paths, and the Claude-only token rule are in [CONTRIBUTING.md](CONTRIBUTING.md#overlays).
+Skills and hooks render to all enabled targets unless restricted; target differences live in JSON sidecars beside the asset. Base `SKILL.md` and `src/agents/*.md` stay vendor-neutral: `make validate` rejects Claude-only tokens there. Sidecar fields, `bodyPatch` modes, compiled output paths, and the Claude-only token rule are in [CONTRIBUTING.md](CONTRIBUTING.md#overlays).
 
 ## Agents
 
 - `engineer` — read, write, execute; the only mutator. Claude, Pi, and Grok.
-- `reviewer` — read-only evaluator for review, audit, code location, and planning. Claude, Codex, Pi, Copilot, Cursor, and Grok.
+- `reviewer` — read-only evaluator for review, audit, code location, and planning. Claude, Codex, Pi, Cursor, and Grok.
 - `runner` — read-only utility lane for bounded lookups. Same targets as reviewer.
 - `advisor` — read-only verdict, ranked risks, next actions. Pi only; Claude Code has a built-in advisor.
 
@@ -46,6 +46,7 @@ Keep `engineer` the sole mutator. Keep shipped agents and skills model-agnostic:
 ## Repository rules
 
 - Deleting, renaming, or merging a skill also updates `tests/skill-evals/**`, package JSONs, tests, and README mentions.
+- Reuse existing checks. Extend a test only for a credible failure the suite misses. Exercise the consumer, not the wording of a skill or the contents of its config.
 - Python tooling runs through `uv`.
 
 ## Releases

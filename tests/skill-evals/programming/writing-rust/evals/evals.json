@@ -5,14 +5,12 @@
       "id": "rust-crate-design",
       "name": "rust crate design",
       "prompt": "A user asks you to write a Rust library crate for parsing and validating account IDs. Describe the implementation approach before coding.",
-      "expected_output": "The response uses idiomatic Rust: typed domain values, Result-based validation, small public APIs, stdlib or existing crates first, rustfmt/clippy verification, and behavior tests.",
+      "expected_output": "The response uses idiomatic Rust: typed domain values, Result-based validation, small public APIs, stdlib or existing crates first, and focused verification.",
       "assertions": [
         "The output models the account ID with a concrete type or newtype rather than a raw string everywhere.",
         "The output returns Result for validation failures instead of panicking in normal flow.",
         "The output keeps the public API small and follows Cargo crate conventions.",
-        "The output avoids adding unnecessary dependencies.",
-        "The output proposes tests for valid, invalid, and boundary IDs.",
-        "The output mentions cargo fmt, cargo clippy, and cargo test or equivalent project gates."
+        "The output avoids adding unnecessary dependencies."
       ]
     },
     {
@@ -22,7 +20,7 @@
       "expected_output": "The response recommends focused Cargo package checks, cargo fmt, cargo clippy, cargo test, nextest only when configured, doctests where public examples matter, and preserving incremental caches.",
       "assertions": [
         "The output prefers project-configured Cargo commands before inventing new tooling.",
-        "The output recommends focused package or manifest checks during edits and broader gates before final output.",
+        "The output scopes checks to the affected package or manifest and expands them based on impact or project requirements.",
         "The output mentions cargo fmt and Clippy as the normal formatting and lint path.",
         "The output handles doctests separately when nextest is used.",
         "The output warns against cargo clean or cache-busting as a routine fix.",

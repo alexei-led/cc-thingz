@@ -1,64 +1,43 @@
 ---
-{"description":"Improve test design, speed, and coverage with behavior-focused tests, useful seams, characterization tests, TDD, and test refactoring. Use when improving tests, optimizing slow suites, adding coverage, refactoring brittle tests, or removing test waste. NOT for fixing production bugs (use fixing-code), or reviewing non-test code quality (use reviewing-code).","name":"improving-tests"}
+{"description":"Improve test quality or speed, remove redundant cases, assess coverage gaps, or work in TDD when requested. For production bugs use fixing-code.","name":"improving-tests"}
 ---
-<!-- Codex platform guidance -->
-<!-- Use this platform's installed tool names exactly for shell, file reads, and search. If a referenced helper or optional tool is unavailable, say so and continue with built-in tools. -->
-
 
 # Test Improvement
 
-Make tests catch real behavior regressions without blocking safe changes. Suite
-latency is a quality attribute; coverage is a signal, not the goal.
+Keep the smallest readable suite that catches meaningful failures. Treat
+tests as code: each case costs time to read, run, and maintain.
 
-This skill owns test design and language guidance; coding-posture owns general
-test-first and refactoring procedure.
+## What earns a test
 
-Read the reference for each language in scope; it covers test patterns and
-suite speed. Use the matching `writing-<lang>` skill for toolchain commands.
+- Identify a plausible failure that existing checks miss, including rare
+  failures with serious consequences. Use coverage to find gaps, not to set a quota.
+- Reuse a check or extend an existing case before adding one. A one-off
+  reproduction can be enough.
+- Check observable behavior at the cheapest reliable boundary. For example,
+  exercise the installed command rather than assert a string in `package.json`.
+  Mock only system boundaries. Prefer real wiring when wiring is the risk.
+- Fold duplicates and remove obsolete cases in scope. Keep distinct failure
+  paths, even if they have never failed. Don't hide failures to make a run fast.
 
-- C#: `references/csharp.md`
-- Go: `references/go.md`
-- Java/Kotlin: `references/java-kotlin.md`
-- Python: `references/python.md`
-- Rust: `references/rust.md`
-- TypeScript/JavaScript: `references/typescript.md`
-- Browser, Playwright, HTMX: `references/web.md`
+## Scope and speed
 
-## Modes
+Infer the goal from the request. Review without edits when asked for findings.
+Ask before adding tools or changing production code outside an approved TDD
+task. Use TDD only on request: see one case fail for the expected reason
+before implementing it.
 
-Choose the mode from the request:
+For speed work, time the same command before and after. Check discovery,
+setup, sleeps, and external I/O. Isolate parallel workers. Keep expensive
+checks out of the edit loop unless the change needs them.
 
-- `review`: find weak, duplicate, brittle, missing, slow, or flaky tests.
-- `refactor`: simplify tests without changing covered behavior.
-- `coverage`: add tests for uncovered business behavior and error paths.
-- `tdd`: one red-green-refactor slice at a time; see the new test fail for the expected reason before changing code.
-- `performance`: cut suite latency without weakening behavior.
-- `full`: all of the above.
+Consult a language note only for relevant runner or isolation details:
+[C#](references/csharp.md), [Go](references/go.md),
+[Java/Kotlin](references/java-kotlin.md), [Python](references/python.md),
+[Rust](references/rust.md), [TypeScript](references/typescript.md),
+[browser](references/web.md).
 
-## Rules
-
-- Ask before adding a test framework, runner plugin, or tool.
-- Change production code only inside an approved TDD slice. If no safe behavior seam exists, stop and report what production change would create one.
-- Test through the contract users or adjacent modules rely on: public module, API, CLI, component, or service. Use an integration seam when behavior depends on real wiring (database, filesystem, HTTP, serialization, config); a unit seam when behavior is pure and cheap.
-- Mock only system boundaries (network, clock, randomness, filesystem, subprocesses, external services). Prefer real collaborators or in-memory fakes for domain code.
-- Assert behavior, not private helpers, call counts, or layout. Business-critical arguments get exact matches.
-- Delete shallow or duplicate tests once stronger boundary tests cover the behavior.
-- Characterization tests before risky changes to legacy code capture current visible behavior, quirks included, at the public boundary.
-
-## Speed
-
-Performance work records the same command's wall time before and after, names
-the bottleneck (discovery, import or compile, setup, test body, external
-boundary, runner config, or parallel balance), and leaves a guard against
-regression (durations output, per-test ceiling, slow marker, or focused command).
-
-- Remove waste before removing checks: real sleeps, real external I/O, repeated setup, expensive imports, broad discovery, coverage-on-default.
-- Keep coverage, race, mutation, browser, live, and end-to-end modes off the default loop; run them in their own tier.
-- Parallelism needs isolated state: per-test or per-worker ports, temp dirs, databases, and filenames. Treat parallel-only failures as isolation bugs.
-- Never make a number look better by hiding failures, deleting edge cases, or skipping fast tests.
-
-Done when the changed or added tests pass and, for performance work, the
-before and after timings are recorded; name each check that did not run and why.
+Run the affected checks. Report any verification gap and, for speed work,
+the measured change.
 
 ## Platform additions
 

@@ -1,9 +1,6 @@
 ---
 {"description":"Push committed work and merge its pull request after CI passes. Use when asked to ship or merge a branch. NOT for creating commits (committing-code), removing worktrees (cleanup-git), publishing releases (releasing-code), or coordinating developers (crew-net).","name":"shipping-pr"}
 ---
-<!-- Codex platform guidance -->
-<!-- Use this platform's installed tool names exactly for shell, file reads, and search. If a referenced helper or optional tool is unavailable, say so and continue with built-in tools. -->
-
 
 # Ship a Pull Request
 

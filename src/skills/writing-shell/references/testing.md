@@ -1,6 +1,6 @@
 # Shell Testing and Quality Gates
 
-## Gates
+## Choose checks for the script
 
 ```bash
 shfmt -d script.sh
@@ -15,7 +15,6 @@ shellspec                     # POSIX or multi-shell behavior
 
 ## Test Design
 
-- Drive the script through its entrypoint; assert exit status, stdout, stderr, and changed files.
-- Cover invalid input, a missing dependency, an unsafe path, and failure propagation.
+- Use the entrypoint. Assert only the outcomes that distinguish the failure, such as an unsafe path writing outside the target directory.
 - Work in temp directories; do not touch the real home, git config, cloud, or system state.
 - Pin `PATH`, locale, env vars, and working directory; stub external commands with `PATH` fixtures.

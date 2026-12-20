@@ -1,18 +1,12 @@
 ---
-{"description":"Create, split, slim, or rewrite repository skills, and lint, audit, review, or score AI-facing instruction files (SKILL.md, AGENT.md, AGENTS.md, CLAUDE.md, prompts, rules). Use when adding a new `src/skills/\u003cname\u003e/` skill, editing a skill description, frontmatter, references, overlays, or plugin placement, tightening routing between neighboring skills, or reviewing instruction quality. NOT for broad agent/package config audits; use evolving-config. NOT for ordinary docs; use documenting-code. NOT for engineering messages; use writing-style. NOT for application code review; use reviewing-code.","name":"writing-skills"}
+{"description":"Create, simplify, or review skills, overlays, and AI instructions such as AGENTS.md. For package audits use evolving-config, for project docs documenting-code, and for code review reviewing-code.","name":"writing-skills"}
 ---
 
 # Writing Skills
 
-Create or reshape a skill so it loads at the right time, gives the model the
-result and the finish line, and ships intact to every target. The same rules
-apply to agent bodies and other AI-facing instruction files, and the review
-step checks against them.
-
-Done when the skill meets the shape and writing rules below, the rendered Claude
-skill still holds the base body and its reference links, and the repo checks
-that cover the changed skill pass, or you name each check that did not run and
-why.
+Make the skill discoverable for the right task and keep its instructions
+specific to that task. Check that the rendered skill retains its body and
+links, and report any gaps in the relevant project checks.
 
 ## References
 
@@ -25,14 +19,8 @@ why.
 
 ## Shape
 
-These follow the agentskills.io specification. `make lint-instructions` checks
-the name (kebab-case, at most 64 characters, matching the directory), the
-description length (at most 1024 characters), the 500-line body budget, caps
-emphasis, and verification or think-harder rituals.
-
-- `description`: says what the skill does, when to use it, and what it is NOT
-  for, naming the neighbor skill to use instead. One trigger per branch; no
-  synonym piles.
+- Describe the task in the user's terms. Distinguish neighboring skills only
+  where the choice is ambiguous. No fixed trigger phrase is required.
 - Conditional detail lives in `references/`, linked directly from `SKILL.md`
   with when to read it. No reference chains.
 - Deterministic operations live in `scripts/`, not in prose.
@@ -56,18 +44,15 @@ emphasis, and verification or think-harder rituals.
 - Name the actor, trigger, action, and result where ambiguity changes behavior.
   Use one term per concept and explicit referents. Shortening must preserve
   conditions, exceptions, safety limits, and uncertainty.
-- State each rule once. The body does not restate the description's NOT-for
-  list. Required checks appear once; after they pass, repeat them only after a
-  change or failure.
+- State each rule once. Repeat checks only when a change or failure warrants it.
 - Do not set model, provider, routing, or effort in shipped skill or agent
   metadata. Let the session or user-configured router select them.
 - Headers, lists, and code blocks carry structure. Use a table when it is the
   clearest form.
 - Specify an output shape only when a consumer parses it or when readers
   need consistent state, evidence, or next actions.
-- A skill that changes code ends with one done line specific to that skill: the
-  check that exercises the change, or a statement of which check did not run.
-  It adds no separate verification or final-response section.
+- For code changes, state the behavior that proves success. Avoid prescribing
+  a test count, coverage target, or a sequence of checks without a reason.
 
 ## Overlays
 

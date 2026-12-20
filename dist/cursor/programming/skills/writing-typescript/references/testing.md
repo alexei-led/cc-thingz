@@ -1,3 +1,3 @@
 # TypeScript Testing
 
-- Boundary validation code gets malformed-JSON and wrong-shape tests, plus timeout and cancellation cases when the code handles them.
+- For boundary changes, extend an existing case if a failure such as a wrong response shape could escape validation.

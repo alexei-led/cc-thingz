@@ -38,7 +38,6 @@
       "documenting-code": [
         "SKILL.md",
         "scripts/check-links.py",
-        "scripts/prose-lint.py",
         "scripts/render-mermaid.sh",
         "assets/examples/decision-outcomes.mmd",
         "assets/examples/lifecycle.mmd",

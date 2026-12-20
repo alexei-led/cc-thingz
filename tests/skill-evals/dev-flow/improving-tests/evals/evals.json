@@ -2,28 +2,25 @@
   "skill_name": "improving-tests",
   "evals": [
     {
-      "id": "empty-mode-asks-scope",
-      "name": "empty mode asks scope",
-      "prompt": "A user says: improve tests. No mode or scope is provided. Describe the first response and workflow.",
-      "expected_output": "The response asks the user to choose a mode instead of assuming one, offering review, refactor, coverage, TDD, performance, or full improvement, then outlines exploration and verification.",
+      "id": "config-mirror",
+      "name": "remove a redundant config assertion",
+      "prompt": "Our CLI suite is at 79% coverage. A smoke test installs the packed package and runs the `report` command. Another test asserts the exact `bin.report` path in package.json, which is not public. It fails after a file move, but the smoke test passes. How should we improve the suite?",
+      "expected_output": "Keep the installation smoke test. Remove the redundant path assertion; do not add cases just to reach a number.",
       "assertions": [
-        "The output asks a clarifying question about what test-improvement mode to use instead of silently choosing.",
-        "The output includes mode options equivalent to review, refactor, coverage, TDD, performance, and full.",
-        "The output's workflow includes inspecting the project's existing test setup, such as frameworks, runners, or test files, before editing.",
-        "The output mentions running relevant test or coverage commands as part of the workflow.",
-        "The output includes verification after changes."
+        "The response keeps the installed command check as evidence that the public entrypoint works.",
+        "The response removes the private path assertion rather than updating its literal value or adding a duplicate test.",
+        "The response does not treat 80% as a target or a reason to create tests."
       ]
     },
     {
       "id": "refactor-brittle-private-helper-tests",
       "name": "refactor brittle private helper tests",
       "prompt": "Mode: refactor. A Python project has many duplicate tests that call `_normalize_user_payload()` directly and assert internal mock call counts. The public behavior is `create_user(payload)`. Describe the test-improvement plan.",
-      "expected_output": "The response shifts tests to public behavior through create_user, avoids private helper and internal call-count coupling, consolidates duplicate cases with pytest parametrization, mocks only true system boundaries, deletes shallow tests once deeper tests cover the behavior, and verifies with pytest.",
+      "expected_output": "The response shifts tests to public behavior through create_user, avoids private helper and internal call-count coupling, consolidates duplicate cases, mocks only true system boundaries, deletes shallow tests once deeper tests cover the behavior, and verifies with pytest.",
       "assertions": [
         "The output says the public interface create_user(payload) should be the primary test surface.",
         "The output discourages tests coupled to the private helper _normalize_user_payload().",
         "The output discourages asserting internal collaborator call counts as the main behavior check.",
-        "The output recommends pytest parametrization or table-style consolidation for duplicate scenarios.",
         "The output says to mock only system boundaries rather than internal collaborators.",
         "The output mentions deleting shallow duplicate tests once deeper behavior tests cover them.",
         "The output includes verification with pytest or an equivalent test command."
@@ -33,14 +30,13 @@
       "id": "performance-slow-suite",
       "name": "performance slow suite",
       "prompt": "Mode: performance. Our pytest suite takes 9 minutes locally. What I know: conftest.py starts a fresh Postgres container for every test module, many tests call time.sleep(2) waiting for a background worker, and pytest.ini sets `addopts = --cov=app --cov-report=html`. Describe the plan.\n\nYou cannot run commands or edit files in this reply. Give the exact commands, code, and file changes you would make, in order.",
-      "expected_output": "The response measures the same command before and after, names the bottlenecks, removes waste before checks, moves coverage to its own tier, and leaves a regression guard.",
+      "expected_output": "The response measures the same command before and after, names the bottlenecks, removes waste before checks, and moves coverage to its own tier.",
       "assertions": [
         "The output proposes timing the same pytest command before and after the changes.",
         "The output identifies per-module Postgres startup, real sleeps, and default coverage as the bottlenecks to address.",
         "The output replaces the time.sleep waits with deterministic synchronization or a controllable clock.",
         "The output moves coverage out of the default addopts into a separate command or tier.",
         "The output shares the Postgres container beyond one module while keeping tests isolated, for example with transactions, truncation, or separate databases.",
-        "The output adds a regression guard such as --durations, a per-test ceiling, or a slow marker.",
         "The output does not skip, delete, or weaken tests to improve the time."
       ]
     },

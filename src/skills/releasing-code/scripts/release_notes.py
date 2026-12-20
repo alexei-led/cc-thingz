@@ -230,6 +230,28 @@ def validate_repository(repository: str) -> str:
     return repository
 
 
+def bundle_assets(path: Path) -> list[str]:
+    """Repairs must match the tagged distribution, not today's target list."""
+    try:
+        bundle = json.loads(path.read_text(encoding="utf-8"))
+        name = bundle["distribution"]["name"]
+        targets = bundle["targets"]
+    except (KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise ReleaseNotesError(f"invalid release bundle: {path}") from exc
+    if (
+        not isinstance(name, str)
+        or not name
+        or not isinstance(targets, list)
+        or not targets
+    ):
+        raise ReleaseNotesError(f"missing distribution name or targets: {path}")
+    if not all(isinstance(target, str) and target for target in targets):
+        raise ReleaseNotesError(f"invalid release targets: {path}")
+    return [
+        f"{name}-{target}.{'tgz' if target == 'pi' else 'tar.gz'}" for target in targets
+    ]
+
+
 def validate_release_identity(
     identity: dict[str, object],
     tag: str,
@@ -361,9 +383,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     )
     check_identity.add_argument("--identity", type=Path, required=True)
     check_identity.add_argument("--tag", required=True, help="release tag vX.Y.Z")
-    check_identity.add_argument(
-        "--expected-asset", action="append", required=True, dest="expected_assets"
-    )
+    assets = check_identity.add_mutually_exclusive_group(required=True)
+    assets.add_argument("--expected-asset", action="append", dest="expected_assets")
+    assets.add_argument("--bundle", type=Path, help="tagged agentbundle.json")
     check_identity.add_argument("--title", help="also require the exact release title")
     return parser.parse_args(argv)
 
@@ -390,9 +412,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             identity = json.loads(args.identity.read_text(encoding="utf-8"))
             if not isinstance(identity, dict):
                 raise ReleaseNotesError("release identity JSON must be an object")
-            validate_release_identity(
-                identity, args.tag, args.expected_assets, args.title
+            expected = (
+                bundle_assets(args.bundle) if args.bundle else args.expected_assets
             )
+            validate_release_identity(identity, args.tag, expected, args.title)
             print(f"release identity verified for {args.tag}")
             return 0
         else:

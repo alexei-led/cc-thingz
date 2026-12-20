@@ -32,7 +32,6 @@
       "targets": [
         "claude",
         "codex",
-        "copilot",
         "grok",
         "pi"
       ]
@@ -42,27 +41,17 @@
       "targets": [
         "claude",
         "codex",
-        "copilot",
         "grok",
         "pi"
       ]
     },
     {
-      "path": "hooks/test-runner",
-      "targets": [
-        "claude",
-        "codex",
-        "pi",
-        "copilot",
-        "cursor",
-        "grok"
-      ]
+      "path": "hooks/test-runner"
     },
     {
       "path": "hooks/notify",
       "targets": [
-        "claude",
-        "copilot"
+        "claude"
       ]
     },
     {
@@ -74,26 +63,10 @@
       ]
     },
     {
-      "path": "agents/reviewer.md",
-      "targets": [
-        "claude",
-        "codex",
-        "pi",
-        "copilot",
-        "cursor",
-        "grok"
-      ]
+      "path": "agents/reviewer.md"
     },
     {
-      "path": "agents/runner.md",
-      "targets": [
-        "claude",
-        "codex",
-        "pi",
-        "copilot",
-        "cursor",
-        "grok"
-      ]
+      "path": "agents/runner.md"
     },
     {
       "path": "agents/advisor.md",
@@ -116,6 +89,6 @@
     ],
     "license": "MIT",
     "repository": "https://github.com/alexei-led/cc-thingz",
-    "version": "8.8.1"
+    "version": "8.9.0"
   }
 }

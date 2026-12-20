@@ -2,12 +2,12 @@
 
 [![CI](https://github.com/alexei-led/cc-thingz/actions/workflows/ci.yml/badge.svg)](https://github.com/alexei-led/cc-thingz/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Targets](https://img.shields.io/badge/targets-6-00897B)](agentbundle.json)
+[![Targets](https://img.shields.io/badge/targets-5-00897B)](agentbundle.json)
 [![Skills](https://img.shields.io/badge/skills-27-green)](src/skills/)
 [![Agent Bundler](https://img.shields.io/badge/Agent_Bundler-required-00897B)](https://github.com/alexei-led/agentbundler)
 
 Portable skills, agents, hooks, and Pi-native extensions for Claude Code, Codex
-CLI, GitHub Copilot, Cursor, Grok, and Pi. Gemini is retired.
+CLI, Cursor, Grok, and Pi. Gemini is retired.
 
 See [hook policy](docs/hook-policy.md) to tune Git and file protections per project.
 
@@ -49,14 +49,12 @@ dist/<target>/<package>/             # generated Agent Bundler package roots
 .claude-plugin/marketplace.json      # repository-root compatibility wrapper
 .agents/plugins/marketplace.json     # repository-root compatibility wrapper
 .codex/agents/*.toml                 # fixed-path Codex project-agent profiles
-.github/plugin/marketplace.json      # repository-root compatibility wrapper
 .cursor-plugin/marketplace.json      # repository-root compatibility wrapper
 package.json#pi                      # merged Pi root compatibility manifest
 ```
 
 Skills use Agent Bundler overlays for target-specific frontmatter, body, and
-support-file changes. Target-wide preambles are composition entries in
-`agentbundle.json`. Canonical source remains readable Markdown with YAML
+support-file changes. Canonical source remains readable Markdown with YAML
 frontmatter; Agent Bundler emits normalized JSON frontmatter.
 
 Package membership is defined by `src/.agentbundler/packages/*.json`. Each
@@ -72,7 +70,6 @@ metadata.
 | Claude Code    | `dist/claude/<package>/`  | Marketplace packages, agents, and hooks               |
 | Codex CLI      | `dist/codex/<package>/`   | Plugin packages plus `.codex/agents/*.toml` profiles  |
 | Pi             | `dist/pi/`                | Aggregate package, typed hooks, and native extensions |
-| GitHub Copilot | `dist/copilot/<package>/` | Marketplace packages, agents, and hooks               |
 | Cursor         | `dist/cursor/<package>/`  | Marketplace packages, agents, and supported hooks     |
 | Grok Build     | `dist/grok/<package>/`    | Marketplace packages, agents, and hooks               |
 | Gemini CLI     | none                      | Retired                                               |
@@ -99,11 +96,10 @@ archives:
 - `alexei-led-cc-thingz-claude.tar.gz`
 - `alexei-led-cc-thingz-codex.tar.gz`
 - `alexei-led-cc-thingz-pi.tgz`
-- `alexei-led-cc-thingz-copilot.tar.gz`
 - `alexei-led-cc-thingz-cursor.tar.gz`
 - `alexei-led-cc-thingz-grok.tar.gz`
 
-The release workflow attaches all six files. Each archive expands directly to
+The release workflow attaches all five files. Each archive expands directly to
 the native package or marketplace root shown above. The Codex archive also
 includes separate `.codex/agents/*.toml` profiles; they are not plugin contents.
 Installation and marketplace registration use the target vendor's CLI; Agent
@@ -140,7 +136,7 @@ cc-thingz. Its `workflow_dispatch` repair requires the existing tag and a full
 `notes_source_sha` commit. The trusted default-branch workflow reads only
 `CHANGELOG.md` from that commit and uses package metadata from the tagged
 release. It requires an already-published non-draft, non-prerelease release,
-verifies tag/version and six attached artifacts, and preserves the prior
+verifies tag/version and the artifacts declared by the tagged bundle, and preserves the prior
 title/body in a linked 90-day workflow artifact. It allows title correction,
 then verifies the exact tag title and corrected notes without uploading packages.
 
@@ -152,7 +148,6 @@ installation while keeping `dist/<target>` canonical:
 ```bash
 claude plugin marketplace add alexei-led/cc-thingz
 codex plugin marketplace add alexei-led/cc-thingz
-copilot plugin marketplace add alexei-led/cc-thingz
 grok plugin marketplace add alexei-led/cc-thingz
 pi install git:github.com/alexei-led/cc-thingz
 ```
@@ -208,10 +203,10 @@ installed Agent Bundler pinned in `.agentbundler-version`.
 
 ## Workflow ownership
 
-Use [coding-posture](https://github.com/alexei-led/coding-posture) for the general
-debug, fix, review, test-first, refactor, and optimize procedure. cc-thingz keeps
-defect evidence contracts, review rubrics, test-design references, and language
-tooling. Do not load two skills just to repeat the same checklist.
+`fixing-code` verifies the reported failure without requiring a new test.
+`improving-tests` favors extending existing cases and removing duplicates.
+Add a test only for a plausible failure other checks miss. Coverage helps find
+gaps, not set a quota. Ask for TDD when you want a test-first workflow.
 
 - Design exploration: `brainstorming-ideas`; implementation requires approval.
 - Releases: `releasing-code`, following the project's publication workflow.

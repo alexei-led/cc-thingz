@@ -1,10 +1,6 @@
 ---
-{"description":"Simple web development with HTML, CSS, JS, and HTMX. Use when working with .html, .css, or .htmx files, web templates, stylesheets, or vanilla JS scripts. NOT for React/Vue/Angular (use writing-typescript) or Node.js backends.","name":"writing-web"}
+{"description":"Write HTML, CSS, vanilla JS, HTMX, and server-rendered templates. For React or framework-based apps use writing-typescript.","name":"writing-web"}
 ---
-<!-- Pi platform guidance -->
-<!-- Use installed tool names. Discover callable tools before batching independent calls in codemode; model-only UI/orchestration tools must be called directly. -->
-<!-- Read required skill/instruction files through direct read when exposed or through Code Mode. If an optional pruning extension is installed, verify its output protection semantics; do not assume nested-path protection. Code Mode composes calls; subagents or controllers own durable workflows. Async subagents notify natively: yield rather than poll. -->
-
 
 # Web Development
 
@@ -32,6 +28,6 @@ Add a dependency, build step, or framework only when the project already uses it
 
 ## Checks
 
-Use browser-automation for rendered checks, screenshots, and interaction tests.
+Use browser-automation when verification needs a rendered page.
 
-Done when the project's build and tests pass and UI changes were checked at mobile and desktop widths and with keyboard navigation, or you name each check that did not run and why.
+Check the changed interaction, including responsive layout or keyboard access when affected. Report gaps.
