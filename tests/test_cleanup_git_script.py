@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import os
 import shutil
-import stat
 import subprocess
 from pathlib import Path
 
@@ -88,40 +87,21 @@ def create_detached_worktree(repo: Path, tmp_path: Path, rev: str = "HEAD") -> P
     return worktree
 
 
-def make_gh_stub(
-    tmp_path: Path, states: dict[str, tuple[str, str | None] | None]
-) -> dict[str, str]:
+def make_gh_stub(tmp_path: Path, merged_heads: dict[str, str]) -> dict[str, str]:
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     script = bin_dir / "gh"
-    lines = [
-        "#!/usr/bin/env python3",
-        "import sys, subprocess",
-        "states = {",
-    ]
-    for branch, value in states.items():
-        if value is None:
-            lines.append(f"    {branch!r}: None,")
-        else:
-            state, head = value
-            lines.append(f"    {branch!r}: ({state!r}, {head!r}),")
-    lines += [
-        "}",
-        "args = sys.argv[1:]",
-        "if len(args) >= 4 and args[:2] == ['pr', 'view']:",
-        "    branch = args[2]",
-        "    value = states.get(branch)",
-        "    if value is None:",
-        "        sys.exit(1)",
-        "    state, head = value",
-        "    merge = subprocess.check_output("
-        "['git', 'rev-parse', 'main'], text=True).strip()",
-        "    sys.stdout.write(state + '\\t' + (head or '') + '\\tmain\\t' + merge)",
-        "    sys.exit(0)",
-        "sys.exit(1)",
-    ]
-    script.write_text("\n".join(lines) + "\n")
-    script.chmod(script.stat().st_mode | stat.S_IXUSR)
+    script.write_text(f"""#!/usr/bin/env python3
+import subprocess
+import sys
+
+heads = {merged_heads!r}
+if sys.argv[1:3] != ["pr", "view"] or sys.argv[3] not in heads:
+    sys.exit(1)
+merge = subprocess.check_output(["git", "rev-parse", "main"], text=True).strip()
+print("MERGED", heads[sys.argv[3]], "main", merge, sep="\\t")
+""")
+    script.chmod(0o755)
     return {"PATH": f"{bin_dir}:{os.environ['PATH']}"}
 
 
@@ -130,7 +110,7 @@ def test_detects_mainstream_base_branches(tmp_path: Path, base: str) -> None:
     repo = init_repo(tmp_path, base)
     add_merged_branch(repo, base)
 
-    result = run([str(SCRIPT)], repo)
+    result = run([str(SCRIPT)], repo, env={"PATH": "/usr/bin:/bin"})
 
     assert result.returncode == 0, result.stdout
     assert f"base branch: {base}" in result.stdout
@@ -194,7 +174,7 @@ def test_removes_squash_merged_pr_worktree_when_gh_confirms_merged(
     git(repo, "merge", "--squash", branch)
     git(repo, "commit", "-m", f"squash {branch}")
     worktree = create_worktree(repo, tmp_path, branch)
-    env = make_gh_stub(tmp_path, {branch: ("MERGED", pr_head)})
+    env = make_gh_stub(tmp_path, {branch: pr_head})
 
     result = run([str(SCRIPT)], repo, env=env)
 
@@ -203,17 +183,18 @@ def test_removes_squash_merged_pr_worktree_when_gh_confirms_merged(
     assert f"skip {branch} (in worktree)" in result.stdout
 
 
-def test_removes_branch_when_pr_not_found_but_git_ancestry_says_merged(
-    tmp_path: Path,
-) -> None:
+def test_missing_pr_falls_back_to_git_ancestry(tmp_path: Path) -> None:
     repo = init_repo(tmp_path, "main")
     add_merged_branch(repo, "main")
-    env = make_gh_stub(tmp_path, {"cleanup-me": None})
+    git(repo, "checkout", "-b", "feature")
+    write_commit(repo, "feature.txt", "feature\n", "feature")
+    git(repo, "checkout", "main")
 
-    result = run([str(SCRIPT)], repo, env=env)
+    result = run([str(SCRIPT)], repo, env=make_gh_stub(tmp_path, {}))
 
     assert result.returncode == 0, result.stdout
     assert "delete cleanup-me (merged)" in result.stdout
+    assert "skip feature (active)" in result.stdout
 
 
 def test_removes_upstream_gone_branch(tmp_path: Path) -> None:
@@ -260,99 +241,43 @@ def test_skips_protected_and_current_branch(tmp_path: Path) -> None:
     assert "skip feature (current branch)" in result.stdout
 
 
-def test_keeps_merged_pr_branch_with_new_commits_ahead_without_force(
-    tmp_path: Path,
-) -> None:
+def test_squash_cleanup_deletes_only_proven_pr_tips(tmp_path: Path) -> None:
     repo = init_repo(tmp_path, "main")
-    branch = "cleanup-me"
-    git(repo, "checkout", "-b", branch)
-    write_commit(repo, f"{branch}.txt", "work\n", branch)
-    pr_head = git(repo, "rev-parse", branch).strip()
+    git(repo, "checkout", "-b", "merged")
+    write_commit(repo, "work.txt", "work\n", "work")
+    tip = git(repo, "rev-parse", "HEAD").strip()
     git(repo, "checkout", "main")
-    git(repo, "merge", "--squash", branch)
-    git(repo, "commit", "-m", f"squash {branch}")
-    git(repo, "checkout", branch)
+    git(repo, "merge", "--squash", "merged")
+    git(repo, "commit", "-m", "squash work")
+
+    # Same local work, but only one branch has a reachable PR head.
+    git(repo, "checkout", "-b", "ahead", "merged")
     write_commit(repo, "after.txt", "after\n", "after merge")
+    git(repo, "branch", "unknown")
     git(repo, "checkout", "main")
-    env = make_gh_stub(tmp_path, {branch: ("MERGED", pr_head)})
-
-    result = run([str(SCRIPT)], repo, env=env)
-
-    assert result.returncode == 0, result.stdout
-    assert "KEEP cleanup-me (PR merged, 1 ahead — use --force)" in result.stdout
-
-
-def test_without_gh_falls_back_to_git_checks(tmp_path: Path) -> None:
-    repo = init_repo(tmp_path, "main")
-    add_merged_branch(repo, "main")
-    env = {"PATH": "/usr/bin:/bin"}
-
-    result = run([str(SCRIPT)], repo, env=env)
-
-    assert result.returncode == 0, result.stdout
-    assert "delete cleanup-me (merged)" in result.stdout
-
-
-def test_pr_not_found_falls_back_to_active_when_not_merged(tmp_path: Path) -> None:
-    repo = init_repo(tmp_path, "main")
-    git(repo, "checkout", "-b", "feature")
-    write_commit(repo, "feature.txt", "feature\n", "feature")
-    git(repo, "checkout", "main")
-    env = make_gh_stub(tmp_path, {"feature": None})
-
-    result = run([str(SCRIPT)], repo, env=env)
-
-    assert result.returncode == 0, result.stdout
-    assert "skip feature (active)" in result.stdout
-
-
-def test_unreachable_pr_head_survives_apply_without_force(tmp_path: Path) -> None:
-    """Pin: an unreachable/bogus PR head must resolve to 'unknown' ahead, not
-    0. Pre-fix, this branch is force-deleted; post-fix it must survive."""
-    repo = init_repo(tmp_path, "main")
-    branch = "cleanup-me"
-    git(repo, "checkout", "-b", branch)
-    write_commit(repo, f"{branch}.txt", "work\n", branch)
-    git(repo, "checkout", "main")
-    git(repo, "merge", "--squash", branch)
-    git(repo, "commit", "-m", f"squash {branch}")
-    git(repo, "checkout", branch)
-    write_commit(repo, "after.txt", "after\n", "after merge")
-    git(repo, "checkout", "main")
-    bogus_head = "f" * 40
-    env = make_gh_stub(tmp_path, {branch: ("MERGED", bogus_head)})
+    env = make_gh_stub(tmp_path, {"merged": tip, "ahead": tip, "unknown": "f" * 40})
 
     result = run([str(SCRIPT), "--apply"], repo, env=env)
 
     assert result.returncode == 0, result.stdout
-    assert "ahead unknown" in result.stdout
-    assert "git fetch" in result.stdout
-    assert "--force" in result.stdout
-    branches = git(repo, "branch", "--format=%(refname:short)").splitlines()
-    assert branch in branches
+    assert "KEEP ahead (PR merged, 1 ahead" in result.stdout
+    assert "KEEP unknown (PR merged, ahead unknown" in result.stdout
+    assert "git fetch" in result.stdout and "--force" in result.stdout
+    assert set(git(repo, "branch", "--format=%(refname:short)").splitlines()) == {
+        "main",
+        "ahead",
+        "unknown",
+    }
 
-
-def test_reachable_pr_head_at_branch_tip_autocleans_without_force(
-    tmp_path: Path,
-) -> None:
-    """Ergonomics guard: a reachable PR head equal to the branch tip (ahead=0)
-    must still auto-clean without --force — the squash-merge fast path."""
-    repo = init_repo(tmp_path, "main")
-    branch = "cleanup-me"
-    git(repo, "checkout", "-b", branch)
-    write_commit(repo, f"{branch}.txt", "work\n", branch)
-    pr_head = git(repo, "rev-parse", branch).strip()
-    git(repo, "checkout", "main")
-    git(repo, "merge", "--squash", branch)
-    git(repo, "commit", "-m", f"squash {branch}")
-    env = make_gh_stub(tmp_path, {branch: ("MERGED", pr_head)})
-
-    result = run([str(SCRIPT), "--apply"], repo, env=env)
-
-    assert result.returncode == 0, result.stdout
-    assert "Deleted branch cleanup-me" in result.stdout
-    branches = git(repo, "branch", "--format=%(refname:short)").splitlines()
-    assert branch not in branches
+    forced = run(
+        [str(SCRIPT), "--apply", "--force", "--branch", "unknown"], repo, env=env
+    )
+    assert forced.returncode == 0, forced.stdout
+    assert "-d refused" not in forced.stdout
+    assert set(git(repo, "branch", "--format=%(refname:short)").splitlines()) == {
+        "main",
+        "ahead",
+    }
 
 
 def test_ancestor_merged_branch_autoescalates_to_D_when_d_refuses(
@@ -399,31 +324,6 @@ def test_locked_worktree_removal_failure_still_processes_branches(
     branches = git(repo, "branch", "--format=%(refname:short)").splitlines()
     assert "branch-only" not in branches
     assert "wt-branch" in branches
-
-
-def test_unknown_ahead_with_force_goes_straight_to_D(tmp_path: Path) -> None:
-    """unknown + --force must skip the -d attempt entirely and go straight
-    to -D — limping through -d-then-escalate would print a misleading
-    'cleanup proof' message for a branch that was never proven safe."""
-    repo = init_repo(tmp_path, "main")
-    branch = "cleanup-me"
-    git(repo, "checkout", "-b", branch)
-    write_commit(repo, f"{branch}.txt", "work\n", branch)
-    git(repo, "checkout", "main")
-    git(repo, "merge", "--squash", branch)
-    git(repo, "commit", "-m", f"squash {branch}")
-    git(repo, "checkout", branch)
-    write_commit(repo, "after.txt", "after\n", "after merge")
-    git(repo, "checkout", "main")
-    bogus_head = "e" * 40
-    env = make_gh_stub(tmp_path, {branch: ("MERGED", bogus_head)})
-
-    result = run([str(SCRIPT), "--apply", "--force", "--branch", branch], repo, env=env)
-
-    assert result.returncode == 0, result.stdout
-    assert "-d refused" not in result.stdout
-    branches = git(repo, "branch", "--format=%(refname:short)").splitlines()
-    assert branch not in branches
 
 
 def test_prunes_stale_worktree_and_deletes_its_branch(tmp_path: Path) -> None:

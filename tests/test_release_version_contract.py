@@ -5,6 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 from conftest import REPO_ROOT
 
 CHECKER = REPO_ROOT / "src/skills/releasing-code/scripts/release_notes.py"
@@ -95,39 +96,26 @@ def test_matching_changelog_cannot_mask_synchronized_old_package_versions(
     assert "6.12.0" in result.stderr
 
 
-def test_release_contract_rejects_one_drifted_manifest(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "relative", ["src/.agentbundler/packages/dev-flow.json", "uv.lock"]
+)
+def test_release_contract_rejects_version_drift(tmp_path: Path, relative: str) -> None:
     changelog = _write_release_fixture(tmp_path, "6.13.0")
-    package = tmp_path / "src/.agentbundler/packages/dev-flow.json"
-    package.write_text(json.dumps({"metadata": {"version": "6.12.0"}}))
+    path = tmp_path / relative
+    path.write_text(path.read_text().replace("6.13.0", "6.12.0"))
 
     result = _run_check_release(tmp_path, changelog)
 
     assert result.returncode != 0
     assert "release version manifests disagree" in result.stderr
-    assert "6.12.0" in result.stderr
-
-
-def test_release_contract_rejects_uv_lock_version_drift(tmp_path: Path) -> None:
-    changelog = _write_release_fixture(tmp_path, "6.13.0")
-    lock = tmp_path / "uv.lock"
-    lock.write_text(
-        lock.read_text().replace('version = "6.13.0"', 'version = "6.12.0"')
-    )
-
-    result = _run_check_release(tmp_path, changelog)
-
-    assert result.returncode != 0
-    assert "release version manifests disagree" in result.stderr
-    assert "uv.lock=6.12.0" in result.stderr
+    assert f"{relative}=6.12.0" in result.stderr
 
 
 def test_later_notes_source_is_validated_against_tagged_release_metadata(
     tmp_path: Path,
 ) -> None:
     target_changelog = _write_release_fixture(tmp_path / "release-target", "6.13.0")
-    target_changelog.write_text(
-        "## [6.13.0] - 2026-09-24\n\n- Original release note.\n"
-    )
+    target_changelog.write_text("No matching notes in the tagged checkout.\n")
     source = tmp_path / "notes-source/CHANGELOG.md"
     source.parent.mkdir()
     source.write_text(
@@ -135,16 +123,6 @@ def test_later_notes_source_is_validated_against_tagged_release_metadata(
     )
 
     result = _run_check_release(target_changelog.parent, source)
-
-    assert result.returncode == 0, result.stderr
-
-
-def test_release_contract_accepts_matching_manifests_and_notes(
-    tmp_path: Path,
-) -> None:
-    changelog = _write_release_fixture(tmp_path, "6.13.0")
-
-    result = _run_check_release(tmp_path, changelog)
 
     assert result.returncode == 0, result.stderr
     assert "release notes:" in result.stdout
