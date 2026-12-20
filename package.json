@@ -1,6 +1,6 @@
 {
   "name": "cc-thingz",
-  "version": "8.8.1",
+  "version": "8.9.0",
   "private": true,
   "description": "Portable skills, agents, hooks, and Pi extensions for Claude Code, Codex CLI, Cursor, Grok, and Pi.",
   "license": "MIT",

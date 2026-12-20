@@ -8,6 +8,36 @@ major = breaking config/hook changes, minor = new skills/features, patch = fixes
 
 ## [Unreleased]
 
+## [8.9.0] - 2026-12-20
+
+### Summary
+
+Bug fixes no longer require a new regression test or a full suite run by
+default. This release also ends GitHub Copilot support.
+
+### Changes
+
+- `fixing-code` and `improving-tests` reuse existing checks and favor extending
+  a case over adding one. Add a test for a plausible failure the suite misses.
+  Coverage helps find gaps, not set a quota. TDD is opt-in.
+- `reviewing-code` flags concrete risks rather than the absence of new tests.
+  Language skills scope checks to the change and the project's requirements.
+- Pi and Codex skills no longer repeat platform guidance. The instruction
+  linter accepts concise descriptions without a prescribed trigger phrase.
+- `documenting-code` checks links and renders diagrams when relevant instead
+  of running every helper on every edit.
+- Notes-only repairs verify archives against the tagged release's target list,
+  so earlier releases can still be repaired.
+
+### Upgrade
+
+- If you use GitHub Copilot, stay on `v8.8.1` or switch to a supported target
+  before upgrading. New releases omit the Copilot marketplace and archive.
+- Remove direct calls to `documenting-code/scripts/prose-lint.py` before
+  upgrading. The helper is no longer shipped, so those calls will fail.
+
+[Changes since v8.8.1](https://github.com/alexei-led/cc-thingz/compare/v8.8.1...v8.9.0)
+
 ## [8.8.1] - 2026-12-17
 
 ### Fixed
