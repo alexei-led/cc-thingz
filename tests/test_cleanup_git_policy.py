@@ -79,7 +79,7 @@ def test_conflict_resolved_squash_uses_pr_proof(tmp_path: Path) -> None:
     conflict = run(["git", "merge", "--squash", "conflicted"], repo)
     assert conflict.returncode == 1
     write_commit(repo, "file.txt", "resolved both\n", "resolved squash")
-    env = make_gh_stub(tmp_path, {"conflicted": ("MERGED", tip)})
+    env = make_gh_stub(tmp_path, {"conflicted": tip})
     result = run([str(SCRIPT), "--apply"], repo, env)
     assert result.returncode == 0, result.stdout
     assert (
