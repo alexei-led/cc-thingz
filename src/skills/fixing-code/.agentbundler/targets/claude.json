@@ -7,7 +7,7 @@
           "Fix and Diagnose Code",
           "Platform additions"
         ],
-        "body": "\n### Arguments\n\n`$ARGUMENTS` may include:\n\n- `diagnose` or `investigate`: write the ranked hypotheses before any edit.\n- `team`: spawn read-only `reviewer` agents to challenge the root cause before editing. Ask each for root cause, evidence, suggested fix, and confidence.\n\n### Claude tools\n\n- Ask for missing artifacts, access, or instrumentation approval with `AskUserQuestion`.\n- Track fixes longer than two steps with `TaskCreate` and `TaskUpdate`.\n"
+        "body": "\n`$ARGUMENTS`: `diagnose` or `investigate` requests a diagnosis before edits.\nFor `team`, ask read-only `reviewer` agents to challenge the diagnosis.\n"
       }
     ]
   },
@@ -15,9 +15,6 @@
     "allowed-tools": [
       "Task",
       "TaskOutput",
-      "TaskCreate",
-      "TaskUpdate",
-      "TaskList",
       "Read",
       "Grep",
       "Glob",

@@ -1,7 +1,7 @@
 # Agent Bundler port status
 
 `agentbundle.json` is the only cc-thingz package pipeline. `agbun build` renders
-`dist/`; `agbun check` detects drift; `agbun package` creates the six target-root
+`dist/`; `agbun check` detects drift; `agbun package` creates the target-root
 release archives. Do not add a custom compiler or post-build copier.
 
 ## CC-Thingz port coverage
@@ -9,11 +9,10 @@ release archives. Do not add a custom compiler or post-build copier.
 The current source restores behavior that belongs to this package rather than to
 a portable hook schema:
 
-- `smart-lint` ships to Claude, Codex, Copilot, Grok, and Pi. Codex receives it
+- `smart-lint` ships to Claude, Codex, Grok, and Pi. Codex receives it
   through its native `PostToolUse` matcher. Cursor is excluded because its edit
   matcher would lose semantics.
-- Notifications: Claude and Copilot receive portable `notify`. Pi, Codex,
-  Cursor, and Grok receive no default notification hook.
+- Only Claude receives the portable `notify` hook.
 - Pi native assets register ask-user-question, hook-runner, permission-gate,
   and plan-mode. Use pi-tasks for task tracking; no fixed-schema output demo
   ships as a production extension.

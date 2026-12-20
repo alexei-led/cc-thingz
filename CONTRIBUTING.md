@@ -62,7 +62,6 @@ Active targets in `agentbundle.json`:
 - Claude Code
 - Codex
 - Pi
-- GitHub Copilot
 - Cursor
 - Grok
 
@@ -91,7 +90,7 @@ procedure. Enforcement differs by target:
 - Pi: sidecar `tools` lists plus body directives; `advisor` and `runner` rely
   on the directive to keep `bash` read-only. Retry and model-switch policy is in
   [docs/pi-extensions.md](docs/pi-extensions.md#models-and-retries).
-- Copilot, Cursor, Grok: portable artifacts without a cc-thingz runtime
+- Cursor, Grok: portable artifacts without a cc-thingz runtime
   envelope.
 
 Role descriptions omit "Use proactively" because the orchestrator pairs a role
@@ -107,10 +106,9 @@ src/agents/reviewer.md.agentbundler/targets/claude.json
 ```
 
 Use Agent Bundler's JSON sidecar fields: `frontmatterPatch`, `bodyPatch`,
-`files`, and `deletedFiles`. Use a composition entry in `agentbundle.json` for
-target-wide `skillPreamble`.
+`files`, and `deletedFiles`.
 
-Skills and hooks render to all six targets unless a `targets:` key or a package
+Skills and hooks render to all enabled targets unless a `targets:` key or a package
 JSON `targets` list restricts them. A skill with no sidecar, such as
 `releasing-code`, renders the same body everywhere.
 
@@ -191,7 +189,7 @@ publisher for cc-thingz. It validates tag, package-version identity, and notes
 before packaging or publication. Its manual `workflow_dispatch` path requires
 the existing tag plus an explicit full `notes_source_sha` commit. It reads only
 `CHANGELOG.md` from that commit and uses manifests from the tagged release. It
-rejects draft and prerelease targets, verifies tag/version and six expected
+rejects draft and prerelease targets, verifies tag/version and the tagged bundle’s expected
 assets, stores the prior title/body and publication-state flags in a 90-day
 workflow artifact linked in the run summary, and permits correction of a wrong
 title before verifying the exact tag title, notes, and published state. It

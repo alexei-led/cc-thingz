@@ -1,10 +1,6 @@
 ---
-{"description":"Idiomatic Python 3.12+ development. Use when writing Python code, CLI tools, scripts, or services. Emphasizes stdlib, type hints, fast pytest feedback, uv/ruff/pyright toolchain, optional project-adopted ty, and minimal dependencies. NOT for Go, Rust, TypeScript, or shell-only tasks.","name":"writing-python"}
+{"description":"Write Python scripts, CLIs, services, and tests with uv and project tools. For shell scripts use writing-shell.","name":"writing-python"}
 ---
-<!-- Pi platform guidance -->
-<!-- Use installed tool names. Discover callable tools before batching independent calls in codemode; model-only UI/orchestration tools must be called directly. -->
-<!-- Read required skill/instruction files through direct read when exposed or through Code Mode. If an optional pruning extension is installed, verify its output protection semantics; do not assume nested-path protection. Code Mode composes calls; subagents or controllers own durable workflows. Async subagents notify natively: yield rather than poll. -->
-
 
 # Python Development
 
@@ -36,4 +32,4 @@
 - [testing.md](references/testing.md): read when adding or reshaping tests, or when the suite is slow.
 - [linting.md](references/linting.md): read when changing Ruff or type-checker config, or the lint/type-check commands.
 
-Done when `uv run pytest` for the affected tests, Ruff, and the type checker pass, or you name each check that did not run and why.
+Use focused `uv run pytest` or a direct repro and relevant project checks. Report gaps.

@@ -157,12 +157,7 @@ jobs:
             check-release-identity \
             --identity "$RUNNER_TEMP/release-before.json" \
             --tag "$RELEASE_TAG" \
-            --expected-asset "alexei-led-cc-thingz-claude.tar.gz" \
-            --expected-asset "alexei-led-cc-thingz-codex.tar.gz" \
-            --expected-asset "alexei-led-cc-thingz-pi.tgz" \
-            --expected-asset "alexei-led-cc-thingz-copilot.tar.gz" \
-            --expected-asset "alexei-led-cc-thingz-cursor.tar.gz" \
-            --expected-asset "alexei-led-cc-thingz-grok.tar.gz"
+            --bundle release-target/agentbundle.json
       - name: Upload release repair backup
         id: release-backup-artifact
         if: github.event_name == 'workflow_dispatch'
@@ -245,12 +240,7 @@ jobs:
             --identity "$RUNNER_TEMP/release-after.json" \
             --tag "$RELEASE_TAG" \
             --title "$RELEASE_TAG" \
-            --expected-asset "alexei-led-cc-thingz-claude.tar.gz" \
-            --expected-asset "alexei-led-cc-thingz-codex.tar.gz" \
-            --expected-asset "alexei-led-cc-thingz-pi.tgz" \
-            --expected-asset "alexei-led-cc-thingz-copilot.tar.gz" \
-            --expected-asset "alexei-led-cc-thingz-cursor.tar.gz" \
-            --expected-asset "alexei-led-cc-thingz-grok.tar.gz"
+            --bundle release-target/agentbundle.json
           python3 - "$RUNNER_TEMP/release-notes.md" "$RUNNER_TEMP/release-after.json" <<'PY'
           import json
           import sys

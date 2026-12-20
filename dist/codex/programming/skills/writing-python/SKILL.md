@@ -1,9 +1,6 @@
 ---
-{"description":"Idiomatic Python 3.12+ development. Use when writing Python code, CLI tools, scripts, or services. Emphasizes stdlib, type hints, fast pytest feedback, uv/ruff/pyright toolchain, optional project-adopted ty, and minimal dependencies. NOT for Go, Rust, TypeScript, or shell-only tasks.","name":"writing-python"}
+{"description":"Write Python scripts, CLIs, services, and tests with uv and project tools. For shell scripts use writing-shell.","name":"writing-python"}
 ---
-<!-- Codex platform guidance -->
-<!-- Use this platform's installed tool names exactly for shell, file reads, and search. If a referenced helper or optional tool is unavailable, say so and continue with built-in tools. -->
-
 
 # Python Development
 
@@ -35,4 +32,4 @@
 - [testing.md](references/testing.md): read when adding or reshaping tests, or when the suite is slow.
 - [linting.md](references/linting.md): read when changing Ruff or type-checker config, or the lint/type-check commands.
 
-Done when `uv run pytest` for the affected tests, Ruff, and the type checker pass, or you name each check that did not run and why.
+Use focused `uv run pytest` or a direct repro and relevant project checks. Report gaps.

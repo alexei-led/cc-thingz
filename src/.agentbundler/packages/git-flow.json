@@ -13,15 +13,7 @@
       "path": "skills/using-git-worktrees"
     },
     {
-      "path": "hooks/git-guardrails",
-      "targets": [
-        "claude",
-        "codex",
-        "copilot",
-        "cursor",
-        "grok",
-        "pi"
-      ]
+      "path": "hooks/git-guardrails"
     }
   ],
   "id": "git-flow",

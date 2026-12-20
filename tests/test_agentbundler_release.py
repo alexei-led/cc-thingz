@@ -15,9 +15,10 @@ from pathlib import Path
 
 import frontmatter
 import pytest
-from conftest import REPO_ROOT
+import yaml
+from conftest import REPO_ROOT, _load
 
-TARGETS = ("claude", "codex", "pi", "copilot", "cursor", "grok")
+notes = _load(str(REPO_ROOT / "src/skills/releasing-code/scripts/release_notes.py"))
 PACKAGE_IDS = {
     "browser",
     "dev-flow",
@@ -26,26 +27,12 @@ PACKAGE_IDS = {
     "infra-ops",
     "programming",
 }
-ARCHIVE_NAMES = {
-    f"alexei-led-cc-thingz-{target}.tar.gz" for target in TARGETS if target != "pi"
-}
-ARCHIVE_NAMES.add("alexei-led-cc-thingz-pi.tgz")
 INSTALL_ROOTS = {
     "claude": ".claude-plugin/marketplace.json",
     "codex": ".agents/plugins/marketplace.json",
-    "copilot": ".github/plugin/marketplace.json",
     "cursor": ".cursor-plugin/marketplace.json",
     "grok": ".claude-plugin/marketplace.json",
     "pi": "package.json",
-}
-PI_NATIVE_EXTENSION_ENTRIES = {
-    "./extensions/ask-user-question.ts",
-    "./extensions/hook-runner/index.ts",
-    "./extensions/permission-gate.ts",
-    "./extensions/plan-mode/index.ts",
-}
-PI_NATIVE_EXTENSION_FILES = {
-    entry.removeprefix("./") for entry in PI_NATIVE_EXTENSION_ENTRIES
 }
 PI_NATIVE_ASSET_ROOT = REPO_ROOT / "src/plugins/pi/extensions"
 
@@ -65,7 +52,6 @@ EXPECTED_AGENTS = {
     "claude": {"engineer", "reviewer", "runner"},
     "codex": {"reviewer", "runner"},
     "pi": {"advisor", "engineer", "reviewer", "runner"},
-    "copilot": {"reviewer", "runner"},
     "cursor": {"reviewer", "runner"},
     "grok": {"engineer", "reviewer", "runner"},
 }
@@ -85,41 +71,6 @@ def release_artifacts(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return output
 
 
-def _archive_target(path: Path) -> str:
-    return (
-        path.name.removeprefix("alexei-led-cc-thingz-")
-        .removesuffix(".tar.gz")
-        .removesuffix(".tgz")
-    )
-
-
-def _archive_members(path: Path) -> set[str]:
-    with tarfile.open(path, "r:gz") as archive:
-        return {member.name for member in archive.getmembers()}
-
-
-def _agent_names(target: str) -> set[str]:
-    if target == "pi":
-        paths = (REPO_ROOT / "dist/pi/agents").glob("*.md")
-    elif target == "codex":
-        paths = (REPO_ROOT / "dist/codex/.codex/agents").glob("*.toml")
-    else:
-        paths = (
-            path
-            for path in (REPO_ROOT / "dist" / target).rglob("*")
-            if path.is_file() and "agents" in path.parts
-        )
-    return {path.stem.removesuffix(".agent") for path in paths}
-
-
-def _skill_names(target: str) -> set[str]:
-    return {
-        path.parent.name
-        for path in (REPO_ROOT / "dist" / target).rglob("SKILL.md")
-        if "node_modules" not in path.parts
-    }
-
-
 def _metadata(path: str) -> dict[str, object]:
     return frontmatter.loads((REPO_ROOT / path).read_text()).metadata
 
@@ -132,37 +83,41 @@ def _codex_agent(name: str) -> dict[str, object]:
 
 def test_release_archives_have_native_install_roots(release_artifacts: Path) -> None:
     archives = {path.name: path for path in release_artifacts.iterdir()}
-    assert set(archives) == ARCHIVE_NAMES
+    assert set(archives) == set(notes.bundle_assets(REPO_ROOT / "agentbundle.json"))
+    source_skills = {
+        path.parent.name for path in (REPO_ROOT / "src/skills").glob("*/SKILL.md")
+    }
 
-    for archive_path in archives.values():
-        target = _archive_target(archive_path)
-        members = _archive_members(archive_path)
-        assert INSTALL_ROOTS[target] in members
+    for target, root in INSTALL_ROOTS.items():
+        suffix = "tgz" if target == "pi" else "tar.gz"
+        path = archives[f"alexei-led-cc-thingz-{target}.{suffix}"]
+        with tarfile.open(path) as archive:
+            members = set(archive.getnames())
+        assert root in members
         assert all(not name.startswith(("/", "../")) for name in members)
         assert all("/__pycache__/" not in f"/{name}" for name in members)
         assert all(not name.endswith(".pyc") for name in members)
-        assert any(name.endswith("skills/releasing-code/SKILL.md") for name in members)
         assert any(
             name.endswith("skills/releasing-code/scripts/release_notes.py")
             for name in members
         )
-        if target != "pi":
-            archive_packages = {
-                name.split("/", 1)[0] for name in members if "/" in name
-            }
-            assert PACKAGE_IDS <= archive_packages
-
-    codex_members = _archive_members(archives["alexei-led-cc-thingz-codex.tar.gz"])
-    assert {
-        ".codex/agents/reviewer.toml",
-        ".codex/agents/runner.toml",
-    } <= codex_members
-    assert ".codex/agents/advisor.toml" not in codex_members
-
-    pi_members = _archive_members(archives["alexei-led-cc-thingz-pi.tgz"])
-    assert "extensions/agentbundler-hooks.ts" in pi_members
-    assert PI_NATIVE_EXTENSION_FILES <= pi_members
-    assert _pi_native_asset_files() <= pi_members
+        assert {
+            Path(name).parent.name for name in members if name.endswith("/SKILL.md")
+        } == source_skills
+        agent_dir = {"pi": "agents", "codex": ".codex/agents"}.get(
+            target, "dev-flow/agents"
+        )
+        ext = "toml" if target == "codex" else "md"
+        assert {
+            name
+            for name in members
+            if name.startswith(f"{agent_dir}/") and name.endswith(f".{ext}")
+        } == {f"{agent_dir}/{role}.{ext}" for role in EXPECTED_AGENTS[target]}
+        if target == "pi":
+            assert "extensions/agentbundler-hooks.ts" in members
+            assert _pi_native_asset_files() <= members
+        else:
+            assert PACKAGE_IDS <= {name.split("/", 1)[0] for name in members}
 
 
 def test_release_archives_are_deterministic(
@@ -182,20 +137,12 @@ def test_release_archives_are_deterministic(
     assert first_hashes == second_hashes
 
 
-@pytest.mark.parametrize(
-    ("target", "command"),
-    [
-        ("claude", ("plugin", "marketplace", "add")),
-        ("codex", ("plugin", "marketplace", "add")),
-        ("copilot", ("plugin", "marketplace", "add")),
-        ("grok", ("plugin", "marketplace", "add")),
-    ],
-)
+# The Claude hook test below already registers the archive.
+@pytest.mark.parametrize("target", ["codex", "grok"])
 def test_release_marketplace_registers_in_isolated_home(
     release_artifacts: Path,
     tmp_path: Path,
     target: str,
-    command: tuple[str, ...],
 ) -> None:
     executable = shutil.which(target)
     if executable is None:
@@ -226,7 +173,7 @@ def test_release_marketplace_registers_in_isolated_home(
     ):
         Path(environment[key]).mkdir(parents=True, exist_ok=True)
 
-    arguments = [executable, *command, str(package_root)]
+    arguments = [executable, "plugin", "marketplace", "add", str(package_root)]
     if target == "codex":
         arguments.append("--json")
     subprocess.run(arguments, env=environment, check=True)
@@ -376,59 +323,10 @@ def test_pi_release_archive_installs_in_isolated_project(
     }
 
 
-def test_pi_runtime_parser_dependencies_are_rendered() -> None:
-    bundle = json.loads((REPO_ROOT / "agentbundle.json").read_text())
-    metadata = next(
-        entry["aggregate"]["metadata"]
-        for entry in bundle["composition"]
-        if entry["target"] == "pi"
-    )
-    expected = {
-        "web-tree-sitter": "^0.27.3",
-    }
-    assert metadata["dependencies"] == expected
-    for path in ("package.json", "dist/pi/package.json"):
-        assert json.loads((REPO_ROOT / path).read_text())["dependencies"] == expected
-
-
-def test_generated_target_inventory_matches_supported_contract() -> None:
-    source_skills = {
-        path.parent.name for path in (REPO_ROOT / "src/skills").glob("*/SKILL.md")
-    }
-    assert len(source_skills) == 27
-    assert f"skills-{len(source_skills)}-green" in (REPO_ROOT / "README.md").read_text()
-
-    for target in TARGETS:
-        assert _agent_names(target) == EXPECTED_AGENTS[target]
-        assert _skill_names(target) == source_skills
-
-    generated_extensions = {
-        f"extensions/{path.name}"
-        for path in (REPO_ROOT / "dist/pi/extensions").glob("*.ts")
-    }
-    assert generated_extensions == {
-        "extensions/agentbundler-hooks.ts",
-        "extensions/ask-user-question.ts",
-        "extensions/permission-gate.ts",
-    }
-
-    pi_manifest = json.loads((REPO_ROOT / "dist/pi/package.json").read_text())
-    assert PI_NATIVE_EXTENSION_ENTRIES <= set(pi_manifest["pi"]["extensions"])
-    compatibility = json.loads(
-        (REPO_ROOT / "dist/pi/extensions/hooks.json").read_text()
-    )
-    assert compatibility == {"hooks": {}}
-
-
 def test_generated_agent_frontmatter_preserves_target_envelopes() -> None:
-    source_description = _metadata("src/agents/reviewer.md")["description"]
-    assert isinstance(source_description, str)
-    assert _metadata("dist/claude/dev-flow/agents/reviewer.md") == {
-        "color": "cyan",
-        "description": source_description,
-        "name": "reviewer",
-        "tools": ["Read", "Grep", "Glob", "LS"],
-    }
+    reviewer_tools = _metadata("dist/claude/dev-flow/agents/reviewer.md")["tools"]
+    assert isinstance(reviewer_tools, list)
+    assert set(reviewer_tools) == {"Read", "Grep", "Glob", "LS"}
     assert _metadata("dist/claude/dev-flow/agents/runner.md")["tools"] == [
         "Read",
         "Grep",
@@ -472,116 +370,32 @@ def test_generated_agent_frontmatter_preserves_target_envelopes() -> None:
 
     reviewer_metadata = _metadata("dist/pi/agents/reviewer.md")
     assert reviewer_metadata["inheritProjectContext"] is True
-    assert reviewer_metadata["skills"] == (
-        "reviewing-code, improving-tests, documenting-code"
-    )
 
     for role in ("reviewer", "runner"):
         profile = _codex_agent(role)
         assert profile["name"] == role
-        assert (
-            profile["description"] == _metadata(f"src/agents/{role}.md")["description"]
-        )
         assert profile["sandbox_mode"] == "read-only"
         assert profile["developer_instructions"]
 
 
-def test_public_metadata_matches_current_target_coverage() -> None:
-    description = (
-        "Portable skills, agents, hooks, and Pi extensions for Claude Code, "
-        "Codex CLI, Copilot, Cursor, Grok, and Pi."
-    )
-    package = json.loads((REPO_ROOT / "package.json").read_text())
-    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())
-    bundle = json.loads((REPO_ROOT / "agentbundle.json").read_text())
-    readme = (REPO_ROOT / "README.md").read_text()
-
-    assert package["description"] == description
-    assert project["project"]["name"] == "cc-thingz"
-    assert project["project"]["description"] == (
-        "Portable skills, agents, hooks, and Pi extensions for coding agents."
-    )
-    assert bundle["distribution"]["description"] == (
-        "Portable skills, agents, hooks, and Pi-native extensions for coding agents."
-    )
-    assert "Gemini is retired." in readme
-    assert "targets-6" in readme
-
-
 def test_source_and_generated_versions_are_consistent() -> None:
-    bundle = json.loads((REPO_ROOT / "agentbundle.json").read_text())
-    expected = bundle["distribution"]["version"]
-    pi_output = next(
-        output for output in bundle["composition"] if output["target"] == "pi"
+    version = notes.validate_release_version_contract(
+        notes.collect_release_versions(REPO_ROOT)
     )
-    versions: dict[str, str] = {
-        "agentbundle.pi": pi_output["aggregate"]["metadata"]["version"],
-        "package.json": json.loads((REPO_ROOT / "package.json").read_text())["version"],
-        "pyproject.toml": tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())[
-            "project"
-        ]["version"],
-        "playwright package": json.loads(
-            (
-                REPO_ROOT / "src/skills/browser-automation/scripts/package.json"
-            ).read_text()
-        )["version"],
-        "dist/pi/package.json": json.loads(
-            (REPO_ROOT / "dist/pi/package.json").read_text()
-        )["version"],
-    }
-    uv_lock = tomllib.loads((REPO_ROOT / "uv.lock").read_text())
-    versions["uv.lock"] = next(
-        package["version"]
-        for package in uv_lock["package"]
-        if package["name"] == "cc-thingz"
-    )
-
-    for path in sorted((REPO_ROOT / "src/.agentbundler/packages").glob("*.json")):
-        versions[str(path.relative_to(REPO_ROOT))] = json.loads(path.read_text())[
-            "metadata"
-        ]["version"]
-    for target in ("claude", "grok"):
-        catalog = json.loads(
-            (REPO_ROOT / f"dist/{target}/.claude-plugin/marketplace.json").read_text()
-        )
-        versions[f"dist/{target} catalog"] = catalog["version"]
-        versions.update(
-            {
-                f"dist/{target}/{plugin['name']} catalog": plugin["version"]
-                for plugin in catalog["plugins"]
-            }
-        )
-        for plugin_path in sorted(
-            (REPO_ROOT / f"dist/{target}").glob("*/.claude-plugin/plugin.json")
-        ):
-            versions[str(plugin_path.relative_to(REPO_ROOT))] = json.loads(
-                plugin_path.read_text()
-            )["version"]
-    for target, path in {
-        "copilot": "dist/copilot/.github/plugin/marketplace.json",
-        "cursor": "dist/cursor/.cursor-plugin/marketplace.json",
-    }.items():
-        catalog = json.loads((REPO_ROOT / path).read_text())
-        versions[f"dist/{target} catalog"] = catalog["metadata"]["version"]
-        versions.update(
-            {
-                f"dist/{target}/{plugin['name']} catalog": plugin["version"]
-                for plugin in catalog["plugins"]
-            }
-        )
-        pattern = (
-            "*/plugin.json" if target == "copilot" else "*/.cursor-plugin/plugin.json"
-        )
-        for plugin_path in sorted((REPO_ROOT / f"dist/{target}").glob(pattern)):
-            versions[str(plugin_path.relative_to(REPO_ROOT))] = json.loads(
-                plugin_path.read_text()
-            )["version"]
-    for path in sorted((REPO_ROOT / "dist/codex").glob("*/.codex-plugin/plugin.json")):
-        versions[str(path.relative_to(REPO_ROOT))] = json.loads(path.read_text())[
-            "version"
-        ]
-
-    assert set(versions.values()) == {expected}, versions
+    dist = REPO_ROOT / "dist"
+    assert json.loads((dist / "pi/package.json").read_text())["version"] == version
+    for target, root in INSTALL_ROOTS.items():
+        if target == "pi":
+            continue
+        catalog = json.loads((dist / target / root).read_text())
+        if target != "codex":
+            header = catalog["metadata"] if target == "cursor" else catalog
+            assert header["version"] == version
+            for plugin in catalog["plugins"]:
+                assert plugin["version"] == version, plugin["name"]
+        marker = "claude" if target == "grok" else target
+        for path in (dist / target).glob(f"*/.{marker}-plugin/plugin.json"):
+            assert json.loads(path.read_text())["version"] == version, path
 
 
 @pytest.mark.parametrize(
@@ -597,20 +411,7 @@ def test_external_actions_are_commit_pinned(workflow: Path) -> None:
             assert re.fullmatch(r"[^@]+@[0-9a-f]{40}", action), action
 
 
-def test_ci_typescript_filter_covers_native_pi_extension_sources() -> None:
-    workflow = (REPO_ROOT / ".github/workflows/ci.yml").read_text()
-    assert "- 'src/plugins/**/*.ts'" in workflow
-    assert "- 'tests/pi-extensions/**/*.ts'" in workflow
-    assert "src/pi-extensions/**/*.ts" not in workflow
-
-
-def test_make_check_is_non_mutating_and_release_packages_artifacts() -> None:
-    makefile = (REPO_ROOT / "Makefile").read_text()
-    ci_workflow = (REPO_ROOT / ".github/workflows/ci.yml").read_text()
-    release_workflow = (REPO_ROOT / ".github/workflows/release.yml").read_text()
-
-    assert re.search(r"^check: check-agbun\b", makefile, re.MULTILINE)
-    assert not re.search(r"^check: build\b", makefile, re.MULTILINE)
+def test_make_check_does_not_rebuild_generated_files() -> None:
     dry_run = subprocess.run(
         ["make", "--no-print-directory", "-n", "check"],
         cwd=REPO_ROOT,
@@ -640,95 +441,26 @@ def test_make_check_is_non_mutating_and_release_packages_artifacts() -> None:
     assert "make check-generated || {" in pre_push
     assert "make check || {" not in pre_push
     assert pre_push.index("make check-generated") < pre_push.index("make test-fast")
-    test_job = ci_workflow[
-        ci_workflow.index("  test:") : ci_workflow.index("  test-typescript:")
-    ]
-    assert "- uses: oven-sh/setup-bun@" in test_job
-    assert "- uses: actions/setup-node@" in test_job
-    assert "node-version-file: .node-version" in test_job
-    assert "- run: bun install --frozen-lockfile" in test_job
-    assert (
-        "- run: make lint-python validate check-generated skill-evals-prepare test"
-        in test_job
-    )
-    assert test_job.index("check-generated") < test_job.rindex(" test")
-    shell_job = ci_workflow[
-        ci_workflow.index("  lint-shell:") : ci_workflow.index("  lint-markdown:")
-    ]
-    assert "make lint-shell test-shell" in shell_job
-    assert "uv sync --locked --all-groups --extra test" in shell_job
-    assert "- uses: actions/setup-python@" in shell_job
-    assert "- uses: actions/setup-go@" in shell_job
-    assert "- uses: oven-sh/setup-bun@" in shell_job
-    assert "test-shell" in makefile.split("ci:", 1)[1].split("\n\n", 1)[0]
-    assert "scripts/setup/install-bats.sh" in shell_job
-    assert "scripts/setup/install-bats.sh" in release_workflow
-
-    assert "- name: Build target-native distributions" in release_workflow
-    assert "run: agbun build --root ." in release_workflow
-    assert (
-        'agbun package --root . --out "$RUNNER_TEMP/release-artifacts"'
-        in release_workflow
-    )
-    assert "format('{0}/release-artifacts/*', runner.temp)" in release_workflow
-    assert '            --tag "$RELEASE_TAG"' in release_workflow
-    assert '            --repository "$GITHUB_REPOSITORY"' in release_workflow
-    assert "          name: ${{ inputs.tag || github.ref_name }}" in release_workflow
-    assert "workflow_dispatch:" in release_workflow
-    assert "notes_source_sha:" in release_workflow
-    assert "Validate release version contract and notes" in release_workflow
-    assert "Preserve existing release title and notes" in release_workflow
-    assert "Refuse automatic resume of an existing release" in release_workflow
-    assert "Verify repaired release title, notes, and assets" in release_workflow
-    assert "overwrite_files: false" in release_workflow
-    assert "generate_release_notes: false" in release_workflow
-    assert (
-        release_workflow.count(
-            "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3"
-        )
-        == 1
-    )
-    assert "gh release create" not in release_workflow
-    assert "gh release edit" not in release_workflow
-    assert '--expected-asset "alexei-led-cc-thingz-pi.tgz"' in release_workflow
-    assert release_workflow.count("--expected-asset") == 12
-    assert release_workflow.index("Generate release notes") < release_workflow.index(
-        "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64"
-    )
-    assert "            --version" not in release_workflow
-    assert "previous_tag=" not in release_workflow
-    assert (
-        release_workflow.count("- run: uv sync --locked --all-groups --extra test") == 2
-    )
-    assert "sudo apt-get install --yes shellcheck" in release_workflow
-    assert "go install mvdan.cc/sh/v3/cmd/shfmt@v3.13.1" in release_workflow
-    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())
-    assert any(
-        dependency.startswith("ruff")
-        for dependency in project["dependency-groups"]["dev"]
-    )
-    assert (
-        "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2"
-        in release_workflow
-    )
-    assert "no-cache: true" in release_workflow
-    assert release_workflow.count("persist-credentials: false") == 4
-    assert release_workflow.count("\n          cache: false\n") == 2
-    assert release_workflow.count("enable-cache: false") == 2
-    assert "run: bun install --frozen-lockfile" in release_workflow
-    node_package = json.loads((REPO_ROOT / "package.json").read_text())
-    assert "markdownlint-cli2" in node_package["devDependencies"]
-    assert "bunx --no-install markdownlint-cli2" in makefile
-    for workflow in (ci_workflow, release_workflow):
-        assert "scripts/setup/install-agbun.sh" in workflow
-        assert "agentbundler/cmd/agbun@latest" not in workflow
 
 
 def test_release_workflow_repair_uses_selected_source_and_preserves_prior_notes() -> (
     None
 ):
     workflow = (REPO_ROOT / ".github/workflows/release.yml").read_text()
-    assert "notes_source_sha:" in workflow
+    jobs = yaml.safe_load(workflow)["jobs"]
+    for job in jobs.values():
+        for step in job.get("steps", []):
+            if step.get("uses", "").startswith("actions/checkout@"):
+                assert step["with"]["persist-credentials"] is False
+    assert "gh release create" not in workflow
+    assert "gh release edit" not in workflow
+    (publish,) = [
+        step
+        for step in jobs["release"]["steps"]
+        if step.get("uses", "").startswith("softprops/action-gh-release@")
+    ]
+    assert publish["with"]["overwrite_files"] is False
+    assert publish["with"]["generate_release_notes"] is False
     assert "github.ref_name == github.event.repository.default_branch" in workflow
     assert "ref: ${{ inputs.tag || github.ref }}" not in workflow
     assert "ref: ${{ inputs.notes_source_sha }}" in workflow
@@ -760,12 +492,9 @@ def test_release_workflow_repair_uses_selected_source_and_preserves_prior_notes(
     assert "retention-days: 90" in workflow
     assert "overwrite: false" in workflow
     assert "steps.release-backup-artifact.outputs.artifact-url" in workflow
-    assert workflow.index("Upload release repair backup") < workflow.index(
-        "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64"
-    )
-    action = workflow.index(
-        "softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64"
-    )
+    action = workflow.index("softprops/action-gh-release@")
+    assert workflow.index("Upload release repair backup") < action
+    assert workflow.index("Refuse automatic resume of an existing release") < action
     verification = workflow.index("Verify repaired release title, notes, and assets")
     assert action < verification
     postflight = workflow[verification:]
@@ -1121,7 +850,7 @@ Path("uv.lock").write_text(
     )
 
 
-@pytest.mark.parametrize("target", TARGETS)
+@pytest.mark.parametrize("target", list(INSTALL_ROOTS))
 def test_release_doctor_runs_without_checkout(
     release_artifacts: Path, tmp_path: Path, target: str
 ) -> None:

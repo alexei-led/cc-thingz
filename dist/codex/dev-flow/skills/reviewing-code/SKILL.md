@@ -1,99 +1,41 @@
 ---
-{"description":"Use when reviewing changed code, PRs, diffs, or specific files. Finds evidence-backed defects in security, correctness, tests, reliability, performance, maintainability, and docs. Supports quick, standard, deep, team, and external-review modes, plus a simplify mode for over-engineering and \"what can we delete\" reviews. NOT for repo-wide architecture review, general codebase exploration, fixing issues (use fixing-code), or improving tests without a code review (use improving-tests).","name":"reviewing-code"}
+{"description":"Review diffs, PRs, or files for concrete defects, risks, or needless complexity. For fixes use fixing-code; for test-suite cleanup use improving-tests.","name":"reviewing-code"}
 ---
-<!-- Codex platform guidance -->
-<!-- Use this platform's installed tool names exactly for shell, file reads, and search. If a referenced helper or optional tool is unavailable, say so and continue with built-in tools. -->
-
 
 # Code Review
 
-Produce findings, not edits, for the requested diff, PR, changed files, or file
-list. Read `references/severity-rubric.md` before scoring or reporting: it owns
-the dimensions, severity, confidence, and score rules.
+Report findings without editing. Score only on request. Use the requested scope. If unclear, ask
+whether to review uncommitted changes, the branch diff, a PR, or named files.
+If nothing changed, say so.
 
-Load a language reference only when a finding needs language or framework
-semantics:
+## Focus
 
-- C#: `references/csharp.md`
-- Go: `references/go.md`
-- Java/Kotlin: `references/java-kotlin.md`
-- Python: `references/python.md`
-- Rust: `references/rust.md`
-- TypeScript: `references/typescript.md`
-- Web, HTML, CSS, JS, HTMX: `references/web.md`
+Review correctness, security, and the behavior at risk. Trace callers when
+needed. Flag a test gap only for a specific failure existing checks would
+miss. Prefer extending a case to adding a test. Skip style enforced by tools.
 
-Other languages: use the rubric alone and report reduced coverage if that
-limits the review.
+- **Quick**: changed lines and direct context. **Deep**: follow affected
+  contracts and failure paths across boundaries.
+- **Simplify**: report only what can be deleted, replaced with a native
+  feature, or shortened. Name the replacement and estimated net line savings.
+- **Team** or **external**: only on request. Merge duplicate findings and
+  mark unresolved disagreements. Never send private code to web search.
+  Get approval before sharing it with a remote reviewer. Report unavailable
+  reviewers. Use Revmux or Revdiff only when requested.
 
-## Workflow ownership
+Use [the rubric](references/severity-rubric.md) for severity disputes, deep
+reviews, or requested scores. For language-specific risks, consult only the
+relevant note: [C#](references/csharp.md), [Go](references/go.md),
+[Java/Kotlin](references/java-kotlin.md), [Python](references/python.md),
+[Rust](references/rust.md), [TypeScript](references/typescript.md),
+[Web](references/web.md).
 
-This skill owns the finding rubric and domain references; coding-posture owns
-the general review checklist. Use Revmux or Revdiff only when the user asks for
-multi-agent review or interactive annotations.
+## Findings
 
-## Scope
-
-Use the scope the user named. Otherwise ask one question offering:
-
-- uncommitted changes
-- branch compared to the default branch
-- specific files or a PR diff
-
-Without command access, work from the supplied diff and files. No changes in
-scope: report `Nothing to review.`
-
-## Modes
-
-Default is standard.
-
-- **Quick**: small, low-risk diffs. Security and correctness; changed lines plus direct context.
-- **Standard**: security, correctness, and tests; follow callers or callees when a finding needs them.
-- **Deep**: on request for a thorough, risk, or merge-safety review. All rubric dimensions, including boundary inputs and affected tests.
-- **Team**: on request for team, parallel, or multi-pass review, or offered for a large diff. Split by dimension or file group, then merge into one report: dedupe by `file:line` plus claim, keep the higher severity only when evidence supports it, and put disagreements under Needs review.
-- **External**: only when the user explicitly asks for an external, second-model, or second-opinion review. Keep private code local unless the bridge runs locally or the user approved sharing. Rate external output with the same rubric; claims you cannot verify go to Needs review. Report whether it completed, was unavailable, or was skipped and why.
-- **Simplify**: on request for an over-engineering or "what can we delete" review. Simplicity dimension only. Instead of the Output template, one line per finding: `file:line — <tag> <what>. <replacement>.`, with tags `delete`, `stdlib`/`native` (name the replacement), `yagni`, `shrink`. End with `net: -N lines possible.` or `Lean already. Ship.`
-
-## Evidence
-
-- Prove each claim from source or observed checks. A read-only reviewer reports checks to run; do not present a proposed check as a passing result.
-- Web research is for public facts only (CVEs, official docs). Never send private code or diffs to web tools.
-- Skip style that project tooling already enforces. List suspicious code outside scope as out of scope.
-- Review generated or vendored files only when source generation is in scope.
-
-## Output
-
-```markdown
-## Code Review Summary
-
-Scope: <description>
-Depth: quick | standard | deep | team | external
-Languages: <list>
-Coverage: complete | partial — <reason>
-External review: not requested | completed | unavailable | skipped — <reason>
-Score: <N/10 if requested> — confidence <high|medium|low>
-
-### Critical
-
-- `file:line` — <category>, confidence <level>. <issue> Scenario: <how it fails>. Fix: <concrete fix>.
-
-### Warnings
-
-- `file:line` — <category>, confidence <level>. <issue> Scenario: <how it fails>. Fix: <concrete fix>.
-
-### Suggestions
-
-- `file:line` — <category>, confidence <level>. <improvement>. Fix: <concrete fix>.
-
-### Needs review
-
-- `file:line or tool/context gap` — <missing context and why it matters>.
-
-### Summary
-
-<2-3 sentences: merge risk and next actions, or "No confirmed findings".>
-```
-
-Omit empty sections, except Needs review when it explains partial coverage.
+Lead with the highest impact. Give severity, `file:line`, a concrete failure
+scenario, evidence, and the smallest fix. Separate uncertain risks from
+confirmed defects. State any limits on scope or verification. If there are
+no confirmed findings, say so.
 
 ## Platform additions
 

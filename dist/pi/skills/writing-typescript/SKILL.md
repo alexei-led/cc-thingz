@@ -1,10 +1,6 @@
 ---
-{"description":"Idiomatic TypeScript development. Use when writing TypeScript code, Node.js services, React apps, or TypeScript design advice. Emphasizes strict typing, boundary validation, composition, fast feedback, behavior tests, and project-configured tooling. NOT for Go, Python, Rust, plain HTML/CSS/JS, or server-rendered templates (use writing-web).","name":"writing-typescript"}
+{"description":"Write TypeScript, Node.js services, and React components or tests. For plain HTML, CSS, or JS use writing-web.","name":"writing-typescript"}
 ---
-<!-- Pi platform guidance -->
-<!-- Use installed tool names. Discover callable tools before batching independent calls in codemode; model-only UI/orchestration tools must be called directly. -->
-<!-- Read required skill/instruction files through direct read when exposed or through Code Mode. If an optional pruning extension is installed, verify its output protection semantics; do not assume nested-path protection. Code Mode composes calls; subagents or controllers own durable workflows. Async subagents notify natively: yield rather than poll. -->
-
 
 # TypeScript Development
 
@@ -29,11 +25,11 @@ In a monorepo, work from the nearest `package.json` and `tsconfig.json` and name
 
 ## Tooling
 
-Typecheck with the project script or `tsc --noEmit`. Formatter and linter selection is in linting.md.
+Prefer the project typecheck script to a standalone `tsc --noEmit`.
 
 ## References
 
 - [testing.md](references/testing.md): read when adding or changing tests, including React component tests.
 - [linting.md](references/linting.md): read when choosing a formatter or linter, changing lint config, or diagnosing slow lint.
 
-Done when the typecheck and the tests covering the changed code pass, or you name each check that did not run and why.
+Check affected types and behavior in the changed package. Report gaps.

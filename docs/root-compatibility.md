@@ -15,14 +15,13 @@ only reads `package.json#pi` from the installed package root.
 - `.agents/plugins/marketplace.json` points to `dist/codex/<package>`.
 - `.codex/agents/*.toml` mirrors `dist/codex/.codex/agents/*.toml` because Codex
   discovers project-agent profiles by fixed path rather than marketplace source.
-- `.github/plugin/marketplace.json` points to `dist/copilot/<package>`.
 - `.cursor-plugin/marketplace.json` points to `dist/cursor/<package>`.
 - `package.json#pi` points to `dist/pi/{extensions,skills,agents}`.
 - No third-party Pi extension is bundled or registered by cc-thingz.
 
 All relative paths must stay inside the repository and resolve to existing
-package roots. `tests/test_root_compatibility.py` compares each wrapper with its
-canonical generated target manifest and checks every resolved plugin manifest.
+package roots. `tests/test_root_compatibility.py` checks that each marketplace
+entry resolves to a plugin manifest.
 
 ## Installation
 
@@ -87,22 +86,6 @@ agent definitions are metadata consumed by the separately installed
 `pi-subagents` runtime. Users who do not need those agents can omit
 `pi-subagents`; the rest of cc-thingz still loads.
 
-### GitHub Copilot CLI
-
-```bash
-copilot plugin marketplace add alexei-led/cc-thingz
-copilot plugin marketplace browse cc-thingz
-```
-
-For a checkout under development:
-
-```bash
-copilot plugin marketplace add "$PWD"
-```
-
-Install the required package IDs as `<package>@cc-thingz`, then verify them with
-`copilot plugin list`.
-
 ### Cursor
 
 The root `.cursor-plugin/marketplace.json` uses Cursor's native marketplace
@@ -139,13 +122,11 @@ Grok-specific package root.
 
 `tests/test_root_compatibility.py` checks:
 
-- root marketplace parity and prefixed paths for Claude, Codex, Copilot, and
-  Cursor;
-- all referenced plugin manifests exist;
+- plugin manifests resolve for Claude, Codex, and Cursor;
 - root Codex project-agent profiles byte-match the generated profiles;
-- root Pi fields preserve the development package and resolve every resource;
-- isolated local marketplace registration for installed Claude, Codex, Copilot,
-  and Grok CLIs;
+- root Pi resource paths resolve;
+- isolated local marketplace registration for installed Claude, Codex, and
+  Grok CLIs;
 - isolated Pi local installation followed by RPC command discovery;
 - standalone `pi-subagents` plus cc-thingz loading together, proving one package
   supplies `subagent` while cc-thingz supplies its agents, skills, and native

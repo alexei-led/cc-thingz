@@ -56,7 +56,6 @@ PLATFORM_DIRS = {
     "claude",
     "codex",
     "pi",
-    "copilot",
     "cursor",
     "openai",
     "openclaw",
@@ -103,7 +102,7 @@ class InstructionFile:
     rel: str
     kind: str  # agent, skill, instruction
     body: str = ""
-    description: str = ""
+    description: object = ""
     metadata: dict = field(default_factory=dict)
     entrypoint: bool = True
     origin: str = ""
@@ -240,7 +239,7 @@ def _load(
         rel=rel,
         kind=kind,
         body=body,
-        description=str(meta.get("description", "")),
+        description=meta.get("description", ""),
         metadata=meta,
         entrypoint=entrypoint,
         origin=origin,
@@ -324,10 +323,6 @@ def _is_likely_instruction_markdown(path: Path) -> bool:
     return score >= 6
 
 
-def _any(body: str, patterns: list[re.Pattern[str]]) -> bool:
-    return any(p.search(body) for p in patterns)
-
-
 # -------------------------------------------------------------------
 # Skill structure rules
 # -------------------------------------------------------------------
@@ -370,10 +365,12 @@ def check_skill_name_matches_dir(f: InstructionFile) -> Finding | None:
     return None
 
 
-def check_skill_description_length(f: InstructionFile) -> Finding | None:
-    """Skill descriptions stay within the agentskills.io limit."""
+def check_skill_description(f: InstructionFile) -> Finding | None:
+    """Check the description's shape, not its phrasing."""
     if f.kind != "skill" or not f.entrypoint:
         return None
+    if not isinstance(f.description, str) or not f.description.strip():
+        return Finding(f.rel, "K-DESC", "Skill description needs non-empty text.")
     length = len(f.description)
     if length <= SKILL_DESCRIPTION_MAX:
         return None
@@ -382,22 +379,6 @@ def check_skill_description_length(f: InstructionFile) -> Finding | None:
         "K-DESC-LEN",
         f"Skill description is {length} characters (max {SKILL_DESCRIPTION_MAX}).",
     )
-
-
-def check_skill_description_triggers(f: InstructionFile) -> Finding | None:
-    """Skill descriptions drive activation; they need trigger language."""
-    if f.kind != "skill" or not f.entrypoint:
-        return None
-    pats = [
-        _P(r"(?i)use\s+when"),
-        _P(r"(?i)use\s+for"),
-        _P(r"(?i)auto-?activates?"),
-        _P(r"(?i)triggers?"),
-        _P(r"(?i)when\s+(?:working|user|writing|running|creating)"),
-    ]
-    if _any(f.description, pats):
-        return None
-    return Finding(f.rel, "K-DESC", "Skill description lacks clear trigger language.")
 
 
 def check_progressive_disclosure(f: InstructionFile) -> Finding | None:
@@ -519,8 +500,7 @@ def check_f_no_model_pin(f: InstructionFile) -> Finding | None:
 ALL_CHECKS = [
     check_skill_name_clear,
     check_skill_name_matches_dir,
-    check_skill_description_length,
-    check_skill_description_triggers,
+    check_skill_description,
     check_progressive_disclosure,
     check_f_no_diagram,
     check_f_no_emphasis,

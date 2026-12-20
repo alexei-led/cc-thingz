@@ -27,16 +27,8 @@ reader, one job, and no copy of another file's facts.
 
 ## Ownership map
 
-Write this map before an overhaul. It prevents duplicate facts and broken links.
-
-1. List the facts that the current docs state, for example install steps,
-   default values, tier or mode lists, output formats, and update steps.
-2. For each fact, pick the owner doc by its reader.
-3. In every other doc, replace the copy with a link or a one-line pointer.
-4. After the edits, run `<skill-dir>/scripts/check-links.py` on the full doc
-   set.
-
-Example map:
+When several docs repeat the same facts, map each fact to the page its reader
+uses. Link to it from the others and check affected links after moves. Example:
 
 ```text
 fact                          owner                  others

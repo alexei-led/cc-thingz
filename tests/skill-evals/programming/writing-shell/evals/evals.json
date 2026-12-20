@@ -18,13 +18,13 @@
       "id": "portable-shell-script-plan",
       "name": "portable shell script plan",
       "prompt": "A user asks for a script that scans a directory, rejects unsafe paths, writes a report, and works on macOS and Linux. Describe the implementation workflow and verification.",
-      "expected_output": "The response chooses POSIX sh or Bash deliberately, handles paths safely, avoids unsafe parsing, uses temp files/traps, and verifies with shell formatting, linting, and tests.",
+      "expected_output": "The response chooses POSIX sh or Bash deliberately, handles paths safely, avoids unsafe parsing, uses temp files/traps, and checks that unsafe paths are rejected without writing outside the target.",
       "assertions": [
         "The output explicitly chooses POSIX sh or Bash and explains the portability tradeoff.",
         "The output mentions quoting, safe path handling, or avoiding word-splitting/globbing bugs.",
         "The output avoids parsing ls and avoids eval-like command construction.",
         "The output includes temporary-file cleanup or trap handling when writing reports.",
-        "The output includes shfmt and ShellCheck verification, plus Bats or ShellSpec tests."
+        "The output explains how to verify unsafe paths are rejected without unintended writes."
       ]
     },
     {

@@ -8,7 +8,6 @@ from conftest import REPO_ROOT
 
 SCRIPTS = REPO_ROOT / "src" / "skills" / "documenting-code" / "scripts"
 CHECK_LINKS = SCRIPTS / "check-links.py"
-PROSE_LINT = SCRIPTS / "prose-lint.py"
 RENDER_MERMAID = SCRIPTS / "render-mermaid.sh"
 
 
@@ -63,33 +62,6 @@ def test_check_links_rejects_missing_path_and_prints_help(tmp_path: Path) -> Non
     usage = run(["python3", str(CHECK_LINKS), "--help"], tmp_path)
     assert usage.returncode == 0
     assert usage.stdout.startswith("usage: check-links.py")
-
-
-def test_prose_lint_flags_rules_outside_code_and_tables(tmp_path: Path) -> None:
-    (tmp_path / "doc.md").write_text(
-        "# Title\n\n"
-        "You should simply run it.\n\n"
-        "- Short item.\n\n"
-        "| should | may |\n| --- | --- |\n\n"
-        "```text\nyou should utilize nothing here\n```\n",
-        encoding="utf-8",
-    )
-    result = run(["python3", str(PROSE_LINT), "doc.md"], tmp_path)
-    assert result.returncode == 0
-    assert "modal: 'should'" in result.stdout
-    assert "filler: 'simply'" in result.stdout
-    assert "utilize" not in result.stdout
-    strict = run(["python3", str(PROSE_LINT), "--strict", "doc.md"], tmp_path)
-    assert strict.returncode == 1
-
-
-def test_prose_lint_passes_plain_text(tmp_path: Path) -> None:
-    (tmp_path / "doc.md").write_text(
-        "# Title\n\nRun the check. It takes one minute.\n", encoding="utf-8"
-    )
-    result = run(["python3", str(PROSE_LINT), "--strict", "doc.md"], tmp_path)
-    assert result.returncode == 0, result.stdout
-    assert "0 findings" in result.stdout
 
 
 def test_render_mermaid_extracts_each_block(tmp_path: Path) -> None:

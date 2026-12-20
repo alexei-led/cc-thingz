@@ -1,9 +1,6 @@
 ---
-description: Idiomatic C# /.NET development. Use when writing C# code, changing `.csproj`
-  or `.sln`, or working on ASP.NET Core apps, libraries, CLIs, workers, and xUnit/NUnit/MSTest
-  suites. Emphasizes nullable references, async/await, boundary validation, focused
-  `dotnet` feedback, and minimal dependencies. NOT for Go, Python, TypeScript,
-  shell scripts, or infra-only work.
+description: Write C# and .NET code, ASP.NET Core apps, tests, and project files.
+  For test-suite cleanup use improving-tests.
 name: writing-csharp
 ---
 
@@ -24,11 +21,11 @@ Check the nearest `*.csproj`, `Directory.Build.props`, `global.json`, and CI for
 ## CLIs
 
 - Existing CLI stack first; the BCL is enough for small tools. Add `System.CommandLine` or Spectre.Console only when the command surface justifies it.
-- Keep `Program.cs` thin: test the command handler, or a `Run(args, stdout, stderr)` seam, asserting exit code and output, including a non-zero exit and stderr message on bad input.
+- Keep `Program.cs` thin. For CLI behavior, check exit status and output through the command handler or entrypoint.
 
 ## References
 
 - [testing.md](references/testing.md): read when adding or reshaping tests, or when `dotnet test` is slow.
 - [linting.md](references/linting.md): read when changing `dotnet format`, analyzers, or warning policy.
 
-Done when `dotnet build` and the filtered `dotnet test` for the changed project pass (the solution build too when shared props or public contracts changed), or you name each check that did not run and why.
+Use `dotnet build` or filtered `dotnet test` for the affected project. Include consumers of shared changes. Report gaps.

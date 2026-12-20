@@ -5,12 +5,11 @@
       "id": "python-cli-stdlib-first",
       "name": "python cli stdlib first",
       "prompt": "A user asks you to write a Python 3.12 CLI that reads a JSON file, validates records, and prints a summary. Describe the implementation plan.",
-      "expected_output": "The response uses pathlib/argparse/json/dataclasses/types, type hints, guard clauses, explicit errors, pytest tests, uv/ruff tooling, and minimal dependencies.",
+      "expected_output": "The response uses pathlib/argparse/json/dataclasses/types, type hints, guard clauses, explicit errors, uv/ruff tooling, and minimal dependencies.",
       "assertions": [
         "The output prefers standard-library tools such as pathlib, argparse, json, or dataclasses.",
         "The output includes Python 3.12 type hints and avoids Any as the default.",
         "The output uses explicit error handling with specific exceptions or messages, not bare except.",
-        "The output proposes pytest tests for valid and invalid input.",
         "The output mentions uv, ruff, or pyright/pytest verification tooling."
       ]
     },

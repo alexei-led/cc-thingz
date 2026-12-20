@@ -1,5 +1,5 @@
 ---
-{"description":"Idiomatic modern Java and Kotlin JVM development. Use when writing `.java`, `.kt`, or `.kts` code; changing Gradle or Maven builds; or working on Spring, Micronaut, Quarkus, Ktor, Android JVM modules, JUnit, Mockito, Kotest, ktlint, detekt, or JVM CLI/services. Emphasizes JDK toolchains, null-safety, fast focused Gradle/Maven feedback, deterministic formatting, and minimal dependencies. NOT for JavaScript/TypeScript, C#/.NET, Python, shell scripts, or infra-only work.","name":"writing-java-kotlin","user-invocable":false}
+{"description":"Write Java and Kotlin for the JVM, including Spring, Ktor, Gradle, Maven, Android JVM modules, and tests. For test-suite cleanup use improving-tests.","name":"writing-java-kotlin","user-invocable":false}
 ---
 
 # Java and Kotlin Development
@@ -25,4 +25,4 @@
 - [testing.md](references/testing.md): read when adding or reshaping tests, or when Gradle/Maven test runs are slow.
 - [linting.md](references/linting.md): read when changing formatters, ktlint, detekt, Spotless, or static analysis.
 
-Done when the changed module's tests and its Spotless/ktlint/detekt checks pass, or you name each check that did not run and why.
+Run relevant checks in the changed module. Report gaps.

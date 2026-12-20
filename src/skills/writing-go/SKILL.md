@@ -1,9 +1,6 @@
 ---
-description: Idiomatic Go development. Use when writing Go code, designing APIs, reviewing
-  Go implementations, or changing Go tests. Follow the module's target Go version.
-  Prefer stdlib, concrete types, explicit errors, goroutine ownership, fast feedback,
-  and behavior tests. NOT for Python, Rust, TypeScript, shell scripts, or infra-only
-  work.
+description: Write or review Go code, APIs, and tests against the module’s Go version.
+  For test-suite cleanup use improving-tests.
 name: writing-go
 ---
 
@@ -38,4 +35,4 @@ Check `go.mod` (`go` and `toolchain` lines) and CI before using version-gated AP
 - [testing.md](references/testing.md): read when adding or reshaping tests, or when the test loop is slow.
 - [linting.md](references/linting.md): read when changing lint commands or golangci-lint config.
 
-Done when `go build ./...`, the affected package tests (with `-race` for concurrency changes), and the configured golangci-lint set pass, or you name each check that did not run and why.
+Run checks for affected packages, including `-race` for concurrency changes. Report gaps.

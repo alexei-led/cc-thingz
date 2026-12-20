@@ -1,10 +1,6 @@
 ---
 {"description":"Push committed work and merge its pull request after CI passes. Use when asked to ship or merge a branch. NOT for creating commits (committing-code), removing worktrees (cleanup-git), publishing releases (releasing-code), or coordinating developers (crew-net).","name":"shipping-pr"}
 ---
-<!-- Pi platform guidance -->
-<!-- Use installed tool names. Discover callable tools before batching independent calls in codemode; model-only UI/orchestration tools must be called directly. -->
-<!-- Read required skill/instruction files through direct read when exposed or through Code Mode. If an optional pruning extension is installed, verify its output protection semantics; do not assume nested-path protection. Code Mode composes calls; subagents or controllers own durable workflows. Async subagents notify natively: yield rather than poll. -->
-
 
 # Ship a Pull Request
 

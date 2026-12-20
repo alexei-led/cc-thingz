@@ -32,8 +32,8 @@ need judgment.
 
 - Result: the file states the result, the constraints, and a testable done
   criterion. Steps are numbered only where order is a constraint.
-- Routing: the description says what, when, and NOT-for with named neighbor
-  skills; one trigger per branch.
+- Routing: the description identifies the task and distinguishes ambiguous
+  alternatives.
 - Consistency: each rule appears once; no conflict with the file's overlays,
   references, or neighboring skills.
 - Hard constraints: risky actions (secrets, deletes, prod apply, publishing,

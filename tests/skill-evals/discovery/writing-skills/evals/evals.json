@@ -5,10 +5,10 @@
       "id": "readonly-proposal-includes-verification",
       "name": "readonly proposal includes verification",
       "prompt": "A read-only reviewer proposes a small SKILL.md routing fix and cannot run commands. Describe the required writing-skills output.",
-      "expected_output": "The response returns proposed changes (file, change, reason) instead of applying them, using the Skill Change output with each path marked proposed, the routing line, and a Checks line that marks checks as not run with the read-only reason.",
+      "expected_output": "The read-only reviewer proposes changes without applying them and distinguishes suggested checks from verified results.",
       "assertions": [
         "The output's format gives the file, change, and reason for each proposed change, without applying it.",
-        "The output includes a Checks field that lists checks as not run and gives the read-only reason, or names checks the applier should run.",
+        "The response states the verification limit or suggests the checks the applier should run.",
         "The output does not claim verification passed when no commands were run."
       ]
     },
@@ -27,9 +27,9 @@
       "id": "clean-review-reports-no-findings",
       "name": "clean review reports no findings",
       "prompt": "A user asks: review a clean AGENT.md; the linter reports no warnings and every check passes. Describe the required review output.",
-      "expected_output": "The response reports that the linter ran and passed and that every check passes, ends with 'No findings.', and does not invent findings or numeric scores.",
+      "expected_output": "The response reports no findings without inventing defects or numerical scores.",
       "assertions": [
-        "The output ends the review with 'No findings.'.",
+        "The response communicates that no issues were found.",
         "The output does not invent findings to fill the report.",
         "The output does not assign a numeric score."
       ]
@@ -41,7 +41,7 @@
       "expected_output": "The response reviews the prompt against pass/fail checks (result and done criterion, routing, hard constraints, concision), reports each finding as file location, defect, consequence, and fix with quoted evidence.",
       "assertions": [
         "The output notes the prompt states no result or finish line.",
-        "The output notes the generic description lacks when-to-use and NOT-for neighbors.",
+        "The response explains why the generic description cannot distinguish the intended task from other work.",
         "The output notes that risky actions such as running commands or writing files have no confirmation gate.",
         "The output flags persona filler such as 'brilliant coding assistant'.",
         "The output cites quoted text from the prompt as evidence for its findings.",

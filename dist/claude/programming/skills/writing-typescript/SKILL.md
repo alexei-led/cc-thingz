@@ -1,5 +1,5 @@
 ---
-{"description":"Idiomatic TypeScript development. Use when writing TypeScript code, Node.js services, React apps, or TypeScript design advice. Emphasizes strict typing, boundary validation, composition, fast feedback, behavior tests, and project-configured tooling. NOT for Go, Python, Rust, plain HTML/CSS/JS, or server-rendered templates (use writing-web).","name":"writing-typescript","user-invocable":false}
+{"description":"Write TypeScript, Node.js services, and React components or tests. For plain HTML, CSS, or JS use writing-web.","name":"writing-typescript","user-invocable":false}
 ---
 
 # TypeScript Development
@@ -25,11 +25,11 @@ In a monorepo, work from the nearest `package.json` and `tsconfig.json` and name
 
 ## Tooling
 
-Typecheck with the project script or `tsc --noEmit`. Formatter and linter selection is in linting.md.
+Prefer the project typecheck script to a standalone `tsc --noEmit`.
 
 ## References
 
 - [testing.md](references/testing.md): read when adding or changing tests, including React component tests.
 - [linting.md](references/linting.md): read when choosing a formatter or linter, changing lint config, or diagnosing slow lint.
 
-Done when the typecheck and the tests covering the changed code pass, or you name each check that did not run and why.
+Check affected types and behavior in the changed package. Report gaps.
